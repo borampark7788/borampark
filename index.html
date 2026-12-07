@@ -122,7 +122,8 @@ const preprintOrderKey=p=>p.firstSubmitted||`${p.year}-${String(p.month||0).padS
 const publicationOrderKey=p=>p.publishedDate||`${p.year}-${String(p.month||0).padStart(2,'0')}-00`;
 const categoryOrder=p=>p.id!=null?(/online first|early view|ahead of print|advance online/i.test(p.detail||'')?0:1):2;
 const sortP=(a,b)=>categoryOrder(a)-categoryOrder(b)||(a.id==null&&b.id==null?(b.year-a.year||preprintOrderKey(b).localeCompare(preprintOrderKey(a))):publicationOrderKey(b).localeCompare(publicationOrderKey(a)))||((b.id||0)-(a.id||0));
-const pubs=[...D.papers].sort(sortP),edu=[...D.education].sort(sortP);
+const sortPreprints=(a,b)=>Number(b.year)-Number(a.year)||preprintOrderKey(b).localeCompare(preprintOrderKey(a));
+const pubs=[...D.papers.filter(p=>p.id!=null).sort(sortP),...D.papers.filter(p=>p.id==null).sort(sortPreprints)],edu=[...D.education].sort(sortP);
 const topicOrder=['Graph Coloring','Domination','Connectivity','Cycles and Paths','Structural Graph Theory','Competition Graphs','Digraphs','Game Theory','Algebraic and Topological Combinatorics','Safe Sets','Algorithms','Other Combinatorics'];
 const topics=['All',...topicOrder.filter(t=>pubs.some(p=>p.tags.includes(t))),...Array.from(new Set(pubs.flatMap(p=>p.tags))).filter(t=>!topicOrder.includes(t))];
 let activeTopic='All',activeStatus='All',query='';
