@@ -43,11 +43,3 @@ committees. The latest list identifies her affiliation as Seoul National
 University. The combined service range is therefore recorded as `2022 – 2027`.
 The source gives years only; exact start/end months or days are not asserted.
 
-### KMS Discrete Mathematics committee
-
-The owner confirmed continuation into another term on December 9, 2026. The exact
-new term dates have not been verified. The existing start date is retained, and
-the range is now `Jan 2024 – present` to reflect the confirmed continuation.
-Do not infer a March end date or a 2029 end date from the tentative recollection
-of a three-year term. Replace `present` with an exact end date only when a
-confirmed appointment period is supplied or located.

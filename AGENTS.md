@@ -104,6 +104,10 @@ listed under `Conferences and Workshops Organized` or converted into a talk.
 Use the role established by the supplied material or verified evidence; if it is
 unclear, resolve the missing fact rather than inventing a role to fit a section.
 
+The owner has asked to defer the KMS Discrete Mathematics committee renewal.
+Keep its existing service dates until a future owner request authorizes updating
+the confirmed term. This does not defer the separately verified KSIAM term update.
+
 Preserve supplied or verified dates and status. Mark a planned event as scheduled
 when appropriate; remove or revise that status only when completion, cancellation,
 or a date change is supported by new information. A date passing by itself does
