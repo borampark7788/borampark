@@ -205,7 +205,7 @@ function render(){
  $('paper-list').innerHTML=(notes.length?'<div class="year-filter-note">'+notes.join(' · ')+' <button type="button" id="clear-selection">Clear selection</button></div>':'')+(result||'<p class="muted">No matching publications. Try another topic or search term.</p>');
 }
 function resetPublicationFilters(){activeTopic='All';activeStatus='All';query='';activeYear=null;activeAuthor=null;activePaper=null;$('search').value='';render();}
-function clearPublicationUrl(){if(location.pathname==='/publications.html'&&(location.search||/^#published-\d{4}$/.test(location.hash)))history.replaceState(null,'','/publications.html');}
+function clearPublicationUrl(){if(location.pathname==='/publications.html'&&(location.search||location.hash))history.replaceState(null,'','/publications.html');}
 
 $('search').addEventListener('input',e=>{query=e.target.value;render()});
 $('publications').addEventListener('click',e=>{
@@ -214,14 +214,15 @@ $('publications').addEventListener('click',e=>{
  if(e.target.closest('#reset-publications')){resetPublicationFilters();clearPublicationUrl();return;}
  if(e.target.closest('#clear-selection')){activeYear=null;activeAuthor=null;activePaper=null;clearPublicationUrl();render();return;}
  const b=e.target.closest('button[data-topic],button[data-status]');if(!b)return;
- if(b.dataset.status==='All'||b.dataset.topic==='All'){clearPublicationUrl();resetPublicationFilters();window.scrollTo({top:0,behavior:'instant'});return;}
+ if(b.dataset.status==='All'||b.dataset.topic==='All'){clearPublicationUrl();resetPublicationFilters();window.scrollTo({top:0,behavior:'instant'});return;});return;}
  if(b.dataset.topic)activeTopic=b.dataset.topic;
  else{const wasCoauthor=activeStatus==='List of coauthors';activeStatus=b.dataset.status;if(activeStatus==='List of coauthors'||wasCoauthor){activeYear=null;activeAuthor=null;activePaper=null;query='';$('search').value='';clearPublicationUrl();}}
  render();if(b.classList.contains('tag'))$('topics').scrollIntoView({behavior:'smooth',block:'start'});
 });
 
-function openPublicationSelection(year=null,title=''){
- window.location.href='/publications.html'+(year===null?'':'?year='+encodeURIComponent(year));
+function openPublicationSelection(year=null){
+ if(year===null){window.location.assign('/publications.html');return;}
+ window.location.assign('/publications.html?year='+encodeURIComponent(year)+'&filter=20261209');
 }
 function renderHomeResearch(){
  const published=pubs.filter(p=>p.id!=null),counts=new Map();
@@ -229,7 +230,7 @@ function renderHomeResearch(){
  const start=Math.min(...counts.keys()),end=Math.max(...counts.keys()),max=Math.max(...counts.values());
  const years=Array.from({length:end-start+1},(_,i)=>start+i);
  $('publication-timeline').innerHTML='<div class="timeline-bars" style="grid-template-columns:repeat('+years.length+',minmax(36px,1fr))">'+years.map(y=>{const n=counts.get(y)||0;return '<button type="button" class="timeline-year" data-year="'+y+'" '+(n===0?'disabled ':'')+'aria-label="'+y+': '+n+' published or accepted mathematics papers"><span class="bar-area"><span class="bar-count">'+n+'</span><span class="bar" style="height:'+Math.round(n/max*88)+'px;'+(n===0?'visibility:hidden':'')+'"></span></span><span class="year-label">'+y+'</span></button>';}).join('')+'</div>';
- $('publication-timeline').addEventListener('click',e=>{const b=e.target.closest('[data-year]');if(b)openPublicationSelection(Number(b.dataset.year));});
+ $('publication-timeline').addEventListener('click',e=>{const b=e.target.closest('[data-year]');if(b&&!b.disabled)openPublicationSelection(Number(b.dataset.year));});
 }
 renderHomeResearch();
 
@@ -302,7 +303,7 @@ function route(){
 }
 function initPublicationUrl(){
  const params=new URLSearchParams(location.search),paper=params.get('paper'),anchor=location.hash.match(/^#published-(\d{4})$/),y=params.get('year')||params.get('jump')||(anchor?anchor[1]:null);
- if(y&&/^\d{4}$/.test(y)&&!paper){activeYear=Number(y);activeStatus='Published / accepted';history.replaceState(null,'','/publications.html?year='+encodeURIComponent(y));}
+ if(y&&/^\d{4}$/.test(y)&&!paper){activeYear=Number(y);activeStatus='Published / accepted';history.replaceState(null,'','/publications.html?year='+encodeURIComponent(y)+'&filter=20261209');}
  if(paper)activePaper=paper;
 }
 
