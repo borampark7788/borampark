@@ -14,6 +14,7 @@ consistent so a fix or new paper cannot reach only one page.
 | Source | Purpose |
 | --- | --- |
 | `data/site.json` | Publications, author profiles, appointments, grants, students, activities, talks, and Short CV selections |
+| `data/sources.md` | Public source references and verification notes for activity updates |
 | `src/site.js` | Shared filtering, routing, rendering, citations, CV, and existing visitor-statistics behavior |
 | `src/styles.css` | Existing screen, mobile, and print styles |
 | `src/template.html` | Shared page markup and site metadata |

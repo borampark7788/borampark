@@ -564,6 +564,8 @@ def regression(browser, site, base, output):
             assert printed["html"]==canonical_modes[kind], f"CV mode contaminated by previous selection: {kind}"
         else:
             canonical_modes[kind]=printed["html"]
+            # Keep PDFs from current data as well as the immutable design baseline.
+            page.pdf(path=str(output / f"cv-{kind}.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
         if kind=="full": full_without_talks=without_talks_snapshot(page)["html"]
         if kind=="full-without-talks":
             assert printed["html"]==full_without_talks, "Without Talks changed content beyond the Presentations section"

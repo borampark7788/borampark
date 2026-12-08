@@ -1,0 +1,53 @@
+# Verified activity sources
+
+These notes preserve the evidence for content updates. The website and CVs still
+read only `site.json`; this file is a maintenance reference, not a second dataset.
+
+## 2026-12-09 update
+
+### KMS mathematics-education symposium
+
+- Date: October 31, 2026.
+- Event: 36th KMS Symposium on Mathematics Education, GIST, Gwangju.
+- Role: designated discussant, explicitly listed as 박보람 교수(서울대).
+- Title: 이공계 기초학력 저하와 고교-대학 수학교육의 과제.
+- Sources: [KMS symposium archive](https://www.kms.or.kr/conference/sub17.html)
+  and its [official invitation and programme](https://www.kms.or.kr/sp/%EB%8C%80%ED%95%9C%EC%88%98%ED%95%99%ED%9A%8C_%EC%8B%AC%ED%8F%AC%EC%A7%80%EC%97%84_%EC%9B%B9%EC%B4%88%EC%B2%AD%EC%9E%A5_%EC%B5%9C%EC%A2%85_261022.pdf).
+
+The title is preserved in Korean as published. This is a presentation record in
+`talks`, not an education-publication record or an organizing role. It belongs in
+Full CV's Presentations section and is excluded from Full CV without Talks and
+Short CV under their existing rules.
+
+### DMA workshops
+
+- [DMA2026](https://onolab.github.io/dma2026/): March 16–18, 2026,
+  Kunibiki Messe, Matsue, Japan. Boram Park is listed on the Organizing Committee.
+  The existing activity link to the [programme](https://onolab.github.io/dma2026/program.html)
+  is retained; the previously month-only date is made precise.
+- [DMA2027](https://onolab.github.io/dma2027/): March 16–20, 2027,
+  Jeju Shinhwa World, Jeju, Korea. Boram Park is listed among the organizers.
+  The existing link, dates, and scheduled status are retained. Use the visible
+  header and Venue section: the external site's Open Graph description still
+  contains the previous Matsue venue and must not be copied into this website.
+
+The organizers' published HTML sources were also checked in
+[onolab/dma2026](https://github.com/onolab/dma2026/blob/main/index.html) and
+[onolab/dma2027](https://github.com/onolab/dma2027/blob/main/index.html).
+
+### KSIAM Combinatorics committee
+
+The [official academic-committee page](https://ksiam.org/intro/sub_intro03.asp)
+lists Boram Park in each of the 2022–2023, 2024–2025, and 2026–2027 Combinatorics
+committees. The latest list identifies her affiliation as Seoul National
+University. The combined service range is therefore recorded as `2022 – 2027`.
+The source gives years only; exact start/end months or days are not asserted.
+
+### KMS Discrete Mathematics committee
+
+The owner confirmed continuation into another term on December 9, 2026. The exact
+new term dates have not been verified. The existing start date is retained, and
+the range is now `Jan 2024 – present` to reflect the confirmed continuation.
+Do not infer a March end date or a 2029 end date from the tentative recollection
+of a three-year term. Replace `present` with an exact end date only when a
+confirmed appointment period is supplied or located.
