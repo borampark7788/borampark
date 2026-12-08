@@ -6,6 +6,11 @@ python tests/browser.py capture --site ../baseline --output ../browser-baseline
 python tests/browser.py compare --reference ../browser-baseline --output ../browser-current
 
 Requires Python Playwright and Chromium. Set CHROMIUM_EXECUTABLE if needed.
+
+Visual comparisons normalize only the text and datetime attribute of the one
+`.home-updated time` element to the captured baseline date. A content update may
+change that date intentionally; all surrounding text, layout and pixels remain
+subject to exact comparison. This affects test DOMs only, never site files.
 """
 from __future__ import annotations
 
@@ -121,7 +126,7 @@ def assert_year(page, data, year):
     assert page.locator('#status [data-status="Published / accepted"]').get_attribute("aria-pressed") == "true"
 
 
-def capture(browser, site, base, output, baseline=False):
+def capture(browser, site, base, output, baseline=False, comparison_date=None):
     output.mkdir(parents=True, exist_ok=True)
     result = {}
     for viewport_name, viewport in VIEWPORTS.items():
@@ -133,6 +138,17 @@ def capture(browser, site, base, output, baseline=False):
             # document's existing hash route to record its intended visual design.
             visit(page, base, ("/#" + name if name != "home" else "/") if baseline else path)
             expect(page.locator(f"#{name}")).to_be_visible()
+            if name == "home":
+                updated = page.locator(".home-updated time")
+                expect(updated).to_have_count(1)
+                if comparison_date is not None:
+                    updated.evaluate("(el,date)=>{el.textContent=date.text;el.setAttribute('datetime',date.datetime)}", comparison_date)
+                if viewport_name == "desktop":
+                    date = updated.evaluate("el=>({text:el.textContent,datetime:el.getAttribute('datetime')})")
+                    (output / "comparison-metadata.json").write_text(json.dumps({
+                        "home_updated_date": date,
+                        "normalization": "Only .home-updated time text and datetime use the baseline date; surrounding content and all other pixels are compared exactly.",
+                    }, ensure_ascii=False, indent=2))
             page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
             page.screenshot(path=str(output / f"{viewport_name}-{name}.png"), full_page=True, animations="disabled")
             result[f"{viewport_name}-{name}"] = page.locator(f"#{name}").evaluate("e=>({text:e.innerText,html:e.innerHTML})")
@@ -492,10 +508,15 @@ def main():
                 result["passed"].append(future_content_regression(browser, args.site.resolve()))
                 (args.output / "browser-results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
             else:
-                result = capture(browser, args.site.resolve(), base, args.output, baseline=args.action == "capture")
                 if args.action == "compare":
                     if not args.reference:
                         parser.error("compare requires --reference")
+                    comparison_date = json.loads((args.reference / "comparison-metadata.json").read_text())["home_updated_date"]
+                else:
+                    comparison_date = None
+                result = capture(browser, args.site.resolve(), base, args.output,
+                                 baseline=args.action == "capture", comparison_date=comparison_date)
+                if args.action == "compare":
                     result = compare_capture(result, args.reference, args.output)
                 else:
                     result = {"captured": len(result), "directory": str(args.output)}
