@@ -84,6 +84,7 @@ export function validateData(data) {
       if (paper.firstSubmitted !== undefined) date(paper.firstSubmitted, `${path}.firstSubmitted`, true);
       if (paper.arxivPending !== undefined && typeof paper.arxivPending !== 'boolean') fail(`${path}.arxivPending`, 'must be a boolean');
       if (paper.arxivPending && paper.arxiv) fail(path, 'an announced arXiv ID and arxivPending cannot both be set');
+      if (paper.id === null && paper.arxiv && paper.venue === 'Manuscript') fail(`${path}.venue`, 'an announced arXiv preprint must not retain the Manuscript label; update venue to arXiv preprint');
       if (paper.venue === 'arXiv preprint' && !paper.arxiv && !paper.arxivPending) fail(path, 'an arXiv preprint needs an arXiv ID or explicit announcement-pending status');
       if (collection === 'papers') {
         if (string(paper.key, `${path}.key`) && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(paper.key)) fail(`${path}.key`, 'must be a stable lowercase permalink key using letters, digits and hyphens');

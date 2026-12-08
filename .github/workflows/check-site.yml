@@ -50,13 +50,19 @@ jobs:
           import json, os, re
           from pathlib import Path
           root = Path(os.environ['RUNNER_TEMP'])
-          # Explicitly approved visible text change; no arbitrary screenshot mask.
+          # Explicitly approved phone/footer changes; no arbitrary screenshot mask.
           old_phone = '<a href="tel:+8228807737">02 880 7737</a>'
           new_phone = '<a href="tel:+8228807737">+82-2-880-7737</a>'
+          old_footer = '<span><strong>Boram Park</strong> · Seoul National University</span>'
+          new_footer = '<span><a class="footer-home" href="/" aria-label="Boram Park · SNU homepage"><strong>Boram Park</strong> · SNU</a></span>'
+          footer_styles = '.foot .footer-home{color:inherit;text-decoration:none}\n.foot .footer-home:hover{text-decoration:underline}\n.foot .footer-home:focus-visible{outline:2px solid currentColor;outline-offset:4px}\n'
           for source in (root / 'original-site').glob('*.html'):
               original = source.read_text()
               assert original.count(old_phone) == 1, f'Unexpected baseline phone markup: {source.name}'
-              source.write_text(original.replace(old_phone, new_phone))
+              assert original.count(old_footer) == 1, f'Unexpected baseline footer markup: {source.name}'
+              assert original.count('</style>') == 1, f'Unexpected baseline stylesheet: {source.name}'
+              approved = original.replace(old_phone, new_phone).replace(old_footer, new_footer)
+              source.write_text(approved.replace('</style>', footer_styles + '</style>'))
           html = (root / 'original-site/index.html').read_text()
           data = json.loads(re.search(r'<script id="site-data" type="application/json">(.*?)</script>', html, re.S)[1])
           (root / 'baseline-data.json').write_text(json.dumps(data, ensure_ascii=False))

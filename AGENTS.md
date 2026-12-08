@@ -69,6 +69,34 @@ made during maintenance. The browser does not call an AI service. Keep selection
 references synchronized and report whether a new item is in Full CV, Short CV,
 or both after a content update.
 
+### arXiv announcement updates
+
+When a pending preprint receives its verified arXiv identifier, update the same
+paper record: set `arxiv`, remove `arxivPending` (or set it to `false`), and change
+`venue` from `Manuscript` to `arXiv preprint`. Preserve its `key`, original
+`firstSubmitted`, and unpublished `id: null`. The validator rejects an announced
+ID combined with pending status or a stale Manuscript label. Check the website,
+BibTeX, and Full CV; Short CV continues to select published/accepted papers only.
+
+### Student updates
+
+Current students, project members, and alumni are displayed on the Education
+page. The current Full/Short CV rules do not include student sections; do not
+promise that a student-list edit will add one to either CV.
+
+When a student changes degree status or graduates, update the appropriate current
+group and alumni record together, using only supplied or verified degree, date,
+and thesis information. Check the old and new groups for unintended duplicate or
+missing entries. A former student may legitimately also be a project member.
+
+The existing alumni heading in `src/template.html` is explicitly `Ajou University`.
+Before adding a Seoul National University graduate, review that institutional
+label and the displayed grouping. Simply moving an SNU student into the current
+`alumni` array would incorrectly place them under Ajou University. Do not make
+that move without adjusting the relevant attribution to match the real records.
+Institution-aware objects and named record fields remain structural improvement
+proposals, not changes to apply implicitly during unrelated maintenance.
+
 ## Required validation
 
 Run `npm run build`, `npm test`, and `npm run test:browser` for a runtime change.

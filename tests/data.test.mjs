@@ -90,3 +90,30 @@ test('promoting a preprint preserves its permalink while validating its new publ
   const embedded = JSON.parse(pages['publications.html'].match(/<script id="site-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(embedded.papers.find(p => p.id === paper.id).key, stableKey);
 });
+
+test('announcing a preprint rejects stale pending state and manuscript labels', () => {
+  const data = fresh();
+  const paper = data.papers.find(p => p.id === null);
+  const stableKey = paper.key;
+  const firstSubmitted = paper.firstSubmitted;
+  paper.arxiv = '';
+  paper.arxivPending = true;
+  paper.venue = 'Manuscript';
+  assert.doesNotThrow(() => validateData(data));
+
+  paper.arxiv = '2612.00001'; // Test fixture only; never written to the live dataset.
+  assert.throws(() => validateData(data), /announced arXiv ID and arxivPending cannot both be set/);
+  delete paper.arxivPending;
+  assert.throws(() => validateData(data), /must not retain the Manuscript label/);
+  paper.venue = 'arXiv preprint';
+  assert.doesNotThrow(() => validateData(data));
+
+  for (const html of Object.values(buildPages({ ...sources, data }))) {
+    const embedded = JSON.parse(html.match(/<script id="site-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+    const announced = embedded.papers.find(p => p.key === stableKey);
+    assert.equal(announced.arxiv, '2612.00001');
+    assert.equal(announced.venue, 'arXiv preprint');
+    assert.equal(announced.arxivPending, undefined);
+    assert.equal(announced.firstSubmitted, firstSubmitted);
+  }
+});

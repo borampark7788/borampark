@@ -131,12 +131,17 @@ def screen_geometry(page):
     return page.evaluate("""()=>Array.from(document.body.querySelectorAll('*'))
       .filter(el=>{const r=el.getBoundingClientRect();return el.namespaceURI==='http://www.w3.org/1999/xhtml'&&el.checkVisibility({checkVisibilityCSS:true})&&r.width>0&&r.height>0})
       .map(el=>{const r=el.getBoundingClientRect();return {
-        tag:el.tagName,id:el.id,classes:el.getAttribute('class'),rect:[r.x,r.y,r.width,r.height].map(n=>Math.round(n*64)/64)
+        tag:el.tagName,id:el.id,classes:el.getAttribute('class'),rect:[r.x+scrollX,r.y+scrollY,r.width,r.height].map(n=>Math.round(n*64)/64)
       }})""")
 
 
 def geometry_differences(before, after):
-    """Show mismatches on the 1/64 CSS-pixel layout grid; SVG stays pixel-tested."""
+    """Compare full-document positions on the 1/64 CSS-pixel layout grid.
+
+    A full-page screenshot can restore different scroll offsets after capture;
+    document coordinates preserve exact layout without treating scrolling as drift.
+    SVG stays pixel-tested.
+    """
     differences = []
     if len(before) != len(after):
         differences.append({"before_elements":len(before),"after_elements":len(after)})
@@ -375,7 +380,14 @@ def regression(browser, site, base, output):
         assert page.locator(".page:visible").inner_text().strip()
         if name == "home":
             expect(page.locator("#research-profiles a")).to_have_count(len(data["links"]))
+        footer_home=page.locator(".foot .footer-home")
+        expect(footer_home).to_have_text("Boram Park · SNU")
+        expect(footer_home).to_have_attribute("href", "/")
+        footer_home.click()
+        expect(page.locator("#home")).to_be_visible()
+        assert urlparse(page.url).path == "/"
     results.append("Five independent page URLs load without page errors and with correct navigation")
+    results.append("All five desktop footers show Boram Park · SNU and clicking the complete phrase opens Home")
 
     years = sorted({p["year"] for p in published})
     for year in years:
@@ -559,13 +571,18 @@ def regression(browser, site, base, output):
         expect(page.locator(f"#{name}")).to_be_visible()
         overflow = page.evaluate("document.documentElement.scrollWidth > innerWidth + 1")
         assert not overflow, f"Mobile document overflows: {name}"
+        footer_home=page.locator(".foot .footer-home")
+        expect(footer_home).to_have_text("Boram Park · SNU")
+        footer_home.tap()
+        expect(page.locator("#home")).to_be_visible()
+        assert urlparse(page.url).path == "/"
     visit(page, base, "/")
     page.locator(f'#publication-timeline [data-year="{focus_year}"]').tap()
     assert_year(page, data, focus_year)
     page.locator('#status [data-status="All"]').tap()
     assert_papers(page, papers)
     mobile.close()
-    results.append("All five mobile layouts avoid document overflow; touch year selection and reset work")
+    results.append("All five mobile layouts avoid overflow; footer Home links, touch year selection and reset work")
     assert not errors, "Browser errors: " + json.dumps(errors)
     result = {"passed": results, "browser_errors": errors, "published": len(published), "preprints": len(preprints), "years": list(range(min(years), max(years) + 1)), "populated_years": years}
     (output / "browser-results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))

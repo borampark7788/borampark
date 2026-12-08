@@ -104,7 +104,11 @@ This is documentation only; never copy the example into the live dataset.
 - Keep existing topic names and exact author spellings. Add a verified personal
   homepage to `profiles` when appropriate; external links use HTTP(S) only.
 - For a preprint awaiting announcement, use `arxivPending: true` without an
-  invented arXiv identifier. Replace the pending status when its ID is known.
+  invented arXiv identifier. Once its ID is verified, update that same record:
+  set `arxiv`, remove `arxivPending` (or set it to `false`), and change `venue`
+  from `Manuscript` to `arXiv preprint`. Preserve the stable `key`, original
+  `firstSubmitted`, and `id: null`. The validator rejects a stale pending flag
+  or Manuscript label alongside an announced arXiv ID.
 
 Published/accepted mathematics papers supply the timeline and coauthor counts.
 Preprints and mathematics-education publications are excluded from those counts
@@ -148,6 +152,20 @@ service. When asked to add a paper or research activity, review the Short CV
 selection as part of that task and preserve the owner's existing intent. Do not
 automatically turn Short CV into a second Full CV. Both CVs use updated titles,
 authors, venues, and dates directly from shared records.
+
+## Student and alumni maintenance
+
+`students` and `alumni` supply the Education page. Full and Short CV do not
+currently contain student sections. Update a student's current group and alumni
+record together when their degree status changes; review both views for missing
+or unintended duplicate entries. Keep legitimate project-member affiliations.
+
+The current alumni section has an `Ajou University` label in `src/template.html`.
+A future SNU graduate must not be appended under that label without reviewing
+and correcting the institutional attribution. This is a known maintenance
+constraint of the present array structure, not an automatic school-classification
+feature. More explicit student/activity objects and selection keys remain
+possible future structural improvements; the existing display rules are retained.
 
 ## Release verification
 
