@@ -88,19 +88,14 @@
 @media screen{#mathematics-education .education-publication-items{padding-left:1.25em;margin:8px 0}#mathematics-education .education-publication-items>li{margin:8px 0;padding-left:2px}#mathematics-education .textbook-links{margin:5px 0}#education-research{display:block}#education-research .paper{display:block;padding:0}#education-research .paper-num{display:none}}
 @media screen{.page>.pagehead{border-bottom:2px solid var(--blue);padding-bottom:12px;margin-bottom:26px}.page>.pagehead h1{margin-bottom:0}}
 @media screen{#education-research .paper-title{font-weight:400}}
-/* Screen-only rules: one separator between major sections, including CV wrapper boundaries. */
+/* Screen-only: use whitespace rather than internal horizontal rules. */
 @media screen {
-  #home > .section:not(:last-child), #education > .section:not(:last-child),
-  #academic-profile-sections > .section:not(:last-child),
-  #cv-sections > .section, #cv-papers > .section,
-  #cv-tail > .section:not(:last-child) {border-bottom:1px solid var(--line)}
-  #cv.short-cv #cv-papers > .section:last-child {border-bottom:0}
-  #cv-sections > .section:has(+ .cv-thesis) {border-bottom:0;padding-bottom:4px}
-  #cv-sections > .cv-thesis {padding-bottom:22px;margin-bottom:0;border-bottom:1px solid var(--line)}
-  #academic-profile-sections .record-list > li:last-child,
-  #education .record-list > li:last-child,
-  #cv .record-list > li:last-child {border-bottom:0}
-  #publications #paper-list > h2:not(:first-child) {border-top:1px solid var(--line);padding-top:24px}
+  .page .section, .page .hero, .page .paper, .page .record-list li,
+  .page .education, .page .cv-thesis, #publications #paper-list > h2 {
+    border-top:0; border-bottom:0;
+  }
+  #cv-sections > .section:has(+ .cv-thesis) {padding-bottom:4px}
+  #cv-sections > .cv-thesis {margin-bottom:0;padding-bottom:22px}
 }
 </style>
 </head>
