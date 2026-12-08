@@ -221,7 +221,7 @@ $('publications').addEventListener('click',e=>{
 });
 
 function openPublicationSelection(year=null,title=''){
- window.location.href='/publications.html'+(year===null?'':'#published-'+encodeURIComponent(year));
+ window.location.href='/publications.html'+(year===null?'':'?jump='+encodeURIComponent(year));
 }
 function renderHomeResearch(){
  const published=pubs.filter(p=>p.id!=null),counts=new Map();
@@ -292,13 +292,13 @@ renderCV('full');
 const pagePaths={home:'/',publications:'/publications.html',profile:'/profile.html',education:'/education.html',cv:'/cv.html'};
 function route(){
  const wasCV=!$('cv').hidden,hash=location.hash.slice(1),pathPage=Object.keys(pagePaths).find(k=>pagePaths[k]===location.pathname)||'home';
- const yearAnchor=/^published-\d{4}$/.test(hash);const requested=yearAnchor?'publications':(hash&&hash!=='main'?hash:pathPage);
+ const jumpParam=new URLSearchParams(location.search).get('jump');const yearTarget=/^\d{4}$/.test(jumpParam||'')?'published-'+jumpParam:(/^published-\d{4}$/.test(hash)?hash:null);const yearAnchor=yearTarget!==null;const requested=yearAnchor?'publications':(hash&&hash!=='main'?hash:pathPage);
  const p=requested==='mathematics-education'?'education':requested==='people'?'profile':requested==='teaching'?'education':(Object.hasOwn(pagePaths,requested)?requested:pathPage);
  if(p==='cv'&&!wasCV)renderCV('full');
  document.querySelectorAll('.page').forEach(el=>el.hidden=el.id!==p);
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===pagePaths[p]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.title=(p==='home'?'Boram Park | Graph Theory and Combinatorics':({publications:'Publications',profile:'Academic Profile',education:'Education & Students',cv:'Curriculum Vitae'}[p]+' | Boram Park'))+' | Seoul National University';
- if(yearAnchor){requestAnimationFrame(()=>{const target=$(hash);if(target)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);});}else if(requested==='mathematics-education')requestAnimationFrame(()=>$('mathematics-education').scrollIntoView());else if(hash!=='main')window.scrollTo(0,0);
+ if(yearAnchor){const jump=()=>{const target=$(yearTarget);if(!target)return;const y=target.getBoundingClientRect().top+window.scrollY-24;window.scrollTo({top:Math.max(0,y),behavior:'instant'});};requestAnimationFrame(()=>requestAnimationFrame(jump));if(document.readyState!=='complete')window.addEventListener('load',()=>requestAnimationFrame(jump),{once:true});}else if(requested==='mathematics-education')requestAnimationFrame(()=>$('mathematics-education').scrollIntoView());else if(hash!=='main')window.scrollTo(0,0);
 }
 function initPublicationUrl(){
  const params=new URLSearchParams(location.search),y=params.get('year'),paper=params.get('paper');
