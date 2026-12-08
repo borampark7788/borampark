@@ -220,7 +220,7 @@ $('publications').addEventListener('click',e=>{
 });
 
 function openPublicationSelection(year=null,title=''){
- window.location.href='/publications.html'+(year===null?'':'?year='+encodeURIComponent(year));
+ window.location.href='/publications.html?view=filter'+(year===null?'':'&year='+encodeURIComponent(year));
 }
 function renderHomeResearch(){
  const published=pubs.filter(p=>p.id!=null),counts=new Map();
