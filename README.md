@@ -138,6 +138,14 @@ Preprints and mathematics-education publications are excluded from those counts
 under the current rules. Publication display retains online-first priority and
 the existing date ordering. Preprints retain their original-submission ordering.
 
+Selecting Published, Preprints / manuscripts, Coauthors, or either All starts a
+fresh list and clears the previous year, author, paper, topic, and search text.
+This also applies when the selected tab is clicked again. A specific topic or
+search query instead adds a constraint to the current selection. Home years,
+coauthor counts, and paper links start their own selection. Reload and browser
+history restore the visited URL, including a prior year only when that URL
+explicitly contains it.
+
 Changing the shared paper record updates the publication list, filter results,
 coauthor counts, permalink content, BibTeX, Full CV, and Full CV without Talks in
 one build. For education articles, verify the Education page and shared CV

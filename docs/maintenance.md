@@ -52,6 +52,16 @@ ranking service. Explain whether the selection changed or was retained. Short CV
 never includes grants, organized-event lists, or presentations. Both Full variants
 include all mathematics publications and all grants.
 
+### Publication navigation contract
+
+Published, Preprints / manuscripts, Coauthors, and both All controls clear the
+previous year, author, paper, topic, and search text before opening their list.
+Clicking an already active list tab has the same effect. Specific topics and
+search input add constraints to the current selection; home years, coauthor
+counts, and paper links begin a new selection. Reload and Back/Forward use only
+the visited URL. In particular, Home 2013 → Preprints must display all preprints,
+and reload must not restore the cleared 2013 selection.
+
 ## Named activity and presentation records
 
 Activities use `key`, `date`, and `description`; `url` is optional. Appointment
@@ -141,6 +151,9 @@ If the degree completion is confirmed but the title is not, record the confirmed
 graduation with `thesisTitle: null` and report the missing title honestly. Do not
 invent a title, copy a project title into a thesis field, or substitute another
 person's work.
+
+A verified thesis URL with an unknown title uses the neutral link label `Thesis`;
+it must never produce an empty link or an invented title.
 
 ## Evidence and update record
 

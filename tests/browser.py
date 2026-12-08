@@ -34,7 +34,7 @@ import shutil
 import subprocess
 import tempfile
 import threading
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlencode, urlparse
 
 from playwright.sync_api import sync_playwright, expect
 
@@ -208,6 +208,27 @@ def assert_year(page, data, year):
     expect(page.locator("#paper-list .year-filter-note")).to_contain_text(f"Year: {year}")
     assert_papers(page, [p for p in data["papers"] if p["id"] is not None and p["year"] == year])
     assert page.locator('#status [data-status="Published / accepted"]').get_attribute("aria-pressed") == "true"
+
+
+def assert_unfiltered_status(page,data,status):
+    """A status tab starts its complete list; selections are never inherited."""
+    expect(page.locator("#search")).to_have_value("")
+    expect(page.locator('#topics [data-topic="All"]')).to_have_attribute("aria-pressed","true")
+    expect(page.locator(f'#status [data-status="{status}"]')).to_have_attribute("aria-pressed","true")
+    assert page.locator("#paper-list .year-filter-note").count()==0
+    codes={"Published / accepted":"published","Preprints / manuscripts":"preprints","List of coauthors":"coauthors"}
+    assert parse_qs(urlparse(page.url).query)==({"status":[codes[status]]} if status!="All" else {})
+    if status=="List of coauthors":
+        counts={}
+        for paper in data["papers"]:
+            if paper["id"] is not None:
+                for author in set(paper["authors"])-{"Boram Park"}:
+                    counts[author]=counts.get(author,0)+1
+        actual=page.locator(".coauthor-count").evaluate_all("els=>Object.fromEntries(els.map(e=>[e.dataset.author,Number(e.textContent.replace(/[()]/g,''))]))")
+        assert actual==counts
+    else:
+        records=data["papers"] if status=="All" else [paper for paper in data["papers"] if (paper["id"] is not None)==(status=="Published / accepted")]
+        assert_papers(page,records)
 
 
 def assert_cv_buttons(page):
@@ -476,6 +497,55 @@ def regression(browser, site, base, output):
     assert_year(page, data, focus_year)
     results.append(f"Empty years {zero_years}: disabled timeline, direct URL and reload give zero results; back/forward restore screen/filter")
 
+    status_tabs=("Published / accepted","Preprints / manuscripts","List of coauthors","All")
+    for year in range(min(years),max(years)+1):
+        for status in status_tabs:
+            # Inline scripts finish before load; no extra network-idle delay is needed.
+            page.goto(base+f"/publications.html?year={year}",wait_until="load")
+            assert_year(page,data,year)
+            page.locator(f'#status [data-status="{status}"]').click()
+            assert_unfiltered_status(page,data,status)
+    results.append(f"Every year {min(years)}–{max(years)} switches to each complete status list, including clicking already-active Published")
+
+    regression_year=2013
+    visit(page,base,"/")
+    page.locator(f'#publication-timeline [data-year="{regression_year}"]').click()
+    assert_year(page,data,regression_year)
+    page.locator('#status [data-status="Preprints / manuscripts"]').click()
+    assert_unfiltered_status(page,data,"Preprints / manuscripts")
+    page.reload(wait_until="networkidle")
+    assert_unfiltered_status(page,data,"Preprints / manuscripts")
+    page.go_back(wait_until="networkidle")
+    expect(page.locator("#home")).to_be_visible()
+    page.go_forward(wait_until="networkidle")
+    assert_unfiltered_status(page,data,"Preprints / manuscripts")
+    results.append("Home 2013 → Preprints shows all preprints and stays unfiltered through reload and Back/Forward")
+
+    selected=next(p for p in published if p["year"]==regression_year)
+    selected_author=next(a for p in published for a in p["authors"] if a!="Boram Park")
+    selection_contexts=[{"year":regression_year},{"author":selected_author},{"paper":selected["key"]},
+                        {"year":regression_year,"author":selected_author,"paper":selected["key"]}]
+    for selection in selection_contexts:
+        initial={**selection,"topic":selected["tags"][0],"q":"previous selection query"}
+        for status in status_tabs:
+            page.goto(base+"/publications.html?"+urlencode(initial),wait_until="load")
+            expect(page.locator("#search")).to_have_value("previous selection query")
+            page.locator(f'#status [data-status="{status}"]').click()
+            assert_unfiltered_status(page,data,status)
+    results.append("Year/author/paper plus topic/search selections are fully cleared by every status tab")
+
+    visit(page,base,f"/publications.html?year={regression_year}")
+    selected_topic=selected["tags"][0]
+    page.locator(f'#topics [data-topic="{selected_topic}"]').click()
+    within_year=[p for p in published if p["year"]==regression_year and selected_topic in p["tags"]]
+    assert_papers(page,within_year)
+    assert parse_qs(urlparse(page.url).query).get("year")==[str(regression_year)]
+    page.locator("#search").fill(selected["title"])
+    assert_papers(page,[p for p in within_year if selected["title"].lower() in p["title"].lower()])
+    assert parse_qs(urlparse(page.url).query).get("year")==[str(regression_year)]
+    expect(page.locator(".year-filter-note")).to_contain_text(f"Year: {regression_year}")
+    results.append("Specific topic and search refine the selected year without clearing it")
+
     for selector in ('#topics [data-topic="All"]', '#status [data-status="All"]', '#reset-publications'):
         visit(page, base, f"/publications.html?year={focus_year}")
         page.locator("#search").fill("competition")
@@ -664,8 +734,14 @@ def regression(browser, site, base, output):
     assert_year(page, data, focus_year)
     page.locator('#status [data-status="All"]').tap()
     assert_papers(page, papers)
+    visit(page,base,"/")
+    page.locator('#publication-timeline [data-year="2013"]').tap()
+    page.locator('#status [data-status="Preprints / manuscripts"]').tap()
+    assert_unfiltered_status(page,data,"Preprints / manuscripts")
+    page.reload(wait_until="networkidle")
+    assert_unfiltered_status(page,data,"Preprints / manuscripts")
     mobile.close()
-    results.append("All five mobile layouts avoid overflow; footer Home links, touch year selection and reset work")
+    results.append("All mobile layouts and footer links work; 2013 → Preprints clears the year and survives reload")
     assert not errors, "Browser errors: " + json.dumps(errors)
     result = {"passed": results, "browser_errors": errors, "published": len(published), "preprints": len(preprints), "years": list(range(min(years), max(years) + 1)), "populated_years": years}
     (output / "browser-results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
@@ -824,9 +900,19 @@ def student_lifecycle_regression(browser, site):
             assert enrollment["status"]=="graduated" and enrollment["thesisTitle"]=="Regression fixture thesis"
             check_existing_alumni()
             check_no_student_cv()
+
+            # A verified URL can exist before a title is known; keep a usable link.
+            enrollment.update({"thesisTitle":None,"thesisUrl":"https://example.org/verified-thesis"})
+            build()
+            visit(page,base,"/education.html")
+            alumnus=page.locator(f'#alumni ul[data-institution="snu"] [data-enrollment="{enrollment["key"]}"]')
+            thesis_link=alumnus.get_by_role("link",name="Thesis",exact=True)
+            expect(thesis_link).to_be_visible()
+            expect(thesis_link).to_have_attribute("href","https://example.org/verified-thesis")
+            check_existing_alumni()
             assert not errors,errors
             context.close()
-    return "Synthetic student: SNU enrollment and project roles are independent; graduation preserves Ajou alumni, project end preserves SNU graduation, all three CV modes omit student sections"
+    return "Synthetic student: independent enrollment/project lifecycle, separated SNU/Ajou alumni, usable Thesis link without a known title, and no student sections in all three CV modes"
 
 
 def main():

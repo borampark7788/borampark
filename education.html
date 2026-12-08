@@ -370,8 +370,14 @@ $('publications').addEventListener('click',e=>{
  if(e.target.closest('#clear-selection')){activeYear=null;activeAuthor=null;activePaper=null;commitPublicationFilters();return;}
  const b=e.target.closest('button[data-topic],button[data-status]');if(!b)return;
  if(b.dataset.status==='All'||b.dataset.topic==='All'){resetPublicationFilters();commitPublicationFilters();window.scrollTo({top:0,behavior:'instant'});return;}
- if(b.dataset.topic)activeTopic=b.dataset.topic;
- else{const wasCoauthor=activeStatus==='List of coauthors';activeStatus=b.dataset.status;if(activeStatus==='List of coauthors'||wasCoauthor){activeYear=null;activeAuthor=null;activePaper=null;query='';$('search').value='';}}
+ // Status tabs start a fresh list, including a click on the already active tab.
+ // A specific topic narrows the current list and keeps its other filters.
+ if (b.dataset.status) {
+  resetPublicationFilters();
+  activeStatus = b.dataset.status;
+ } else if (b.dataset.topic) {
+  activeTopic = b.dataset.topic;
+ }
  commitPublicationFilters();if(b.classList.contains('tag'))$('topics').scrollIntoView({behavior:'smooth',block:'start'});
 });
 
@@ -421,7 +427,7 @@ function alumniList(records, institutionKey) {
   const graduationDate = formatPartialDate(record.endDate);
   const degree = degreeLabel(record.degree) + (graduationDate ? ', ' + graduationDate : '');
   const thesis = record.thesisUrl
-   ? ext(record.thesisUrl, record.thesisTitle)
+   ? ext(record.thesisUrl, record.thesisTitle || 'Thesis')
    : esc(record.thesisTitle);
   return `<li data-person="${esc(person.key)}" data-enrollment="${esc(record.key)}">` +
    `<span class="name">${esc(person.name)}</span>` +

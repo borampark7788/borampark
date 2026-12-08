@@ -181,6 +181,14 @@ URLs; do not publish private email bodies, message IDs, or access credentials.
 
 ## Required validation
 
+Publication list tabs (`Published`, `Preprints / manuscripts`, `Coauthors`, and
+either `All`) start a fresh selection. Clear the previous year, author, paper,
+topic, and search text before selecting the requested list, including when the
+active tab is clicked again. Specific topics and search input add constraints to
+the current selection. Home years, coauthor counts, and paper permalinks start
+their own selection. Reload and browser history restore only the visited URL;
+do not revive cleared filters from hidden state.
+
 Run `npm run build`, `npm test`, and `npm run test:browser` for a runtime change.
 For content changes, also run the same checks to catch malformed data and stale
 generated pages. Use CI with a working Chromium when the local environment cannot
@@ -196,6 +204,8 @@ The owner's explicit regression checklist is:
 - Reload after each reset, and confirm the old year/selection does not return.
 - Test browser Back and Forward between home and year-selected publications.
 - Test switching between coauthor and year filtering without stale selection.
+- Test every year followed by each list tab, especially Home 2013 → Preprints,
+  including reload and Back/Forward. Topics and search must still add constraints.
 - Test desktop and mobile sizes, including horizontal timeline navigation.
 - Preserve Full CV content and output, Short CV selection and output, and Full
   CV without Talks with only `Presentations` omitted. Switch among all three
