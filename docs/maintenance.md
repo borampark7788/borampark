@@ -1,0 +1,180 @@
+# Content maintenance guide
+
+## Purpose and source of truth
+
+This site is updated frequently through plain-language requests. Translate each
+request into an explicit change to `data/site.json`, validate it, generate every
+page, and check the affected website and CV views. The accepted design is fixed.
+Do not create new facts to complete a record or turn an illustrative example into
+an actual update.
+
+`schemaVersion` is **2**. Stable `key` values identify records; array position does
+not. Keep a key when a title, date, status, affiliation, or publication venue
+changes. A new key is for a genuinely new record. The legacy migration is a
+one-time tool and a test-baseline adapter, not a content-update command.
+
+## Choose the correct collection
+
+| Information | Collection and relevant fields | Resulting views |
+| --- | --- | --- |
+| Mathematics paper | `papers`: existing stable `key`, publication `id`, authors, title, venue, date, DOI/arXiv | Publications, applicable Home counts, both Full CVs; selected published/accepted papers in Short |
+| Mathematics-education article | `education`: article fields and Mathematics Education tag | Education and the existing education-publication section in all CVs |
+| Textbook | `textbooks`: `key`, `label`, `url` | Education and existing CV education-publication sections |
+| Appointment, degree, award, editorial role, committee service | `positions`, `degrees`, `awards`, `editorial`, `service`: `key`, `date`, `description`, optional `url` and `details` | Academic Profile and all three CVs |
+| Grant | `grants`: named activity fields | Both Full CVs; no grants in Short |
+| Organized event | `seminarSeries`, `conferences`, `miniWorkshops`: named activity fields | Academic Profile and both Full CVs; omitted from Short |
+| Presentation or designated discussion | `talks`: `key`, `date`, `event`, `title`, `role` | Presentations in Full CV only |
+| Person's display name | `people`: `key`, `name`, optional verified `aliases` | Every linked student/project/alumni entry |
+| Degree enrollment or graduation | `enrollments`: person, institution, degree, state, dates, thesis | Current Students or institution-specific Former Graduate Students on Education |
+| Research-project participation | `projectMemberships`: person, institution, state, dates | Active Research Project Members on Education; past records remain in data |
+
+Attendance, organizing, and speaking are different facts. Do not put simple
+attendance into the organized-events lists or invent a presentation title. A
+person can both organize and speak, but each role needs evidence. Match existing
+planned records before adding a completed event so the event is not duplicated.
+
+## Updating publications
+
+Match the title and authors, then DOI/arXiv identifiers and the stable key. When a
+preprint is accepted or published, edit the existing record in place. Preserve its
+key and the original arXiv `firstSubmitted` timestamp. Assign a unique positive
+publication `id` for published/accepted mathematics papers; preprints and
+manuscripts use `id: null`. Preserve existing publication numbers.
+
+Keep the actual publication year/month and verified exact dates. Unknown month is
+`0`; unknown exact dates are omitted. An announced arXiv ID replaces pending
+status and the Manuscript venue label. DOI comparisons ignore letter case, and
+arXiv versions belong to the same paper; duplicate identifiers fail validation.
+
+Review `shortPublicationIds` as an editorial part of the requested update. It is
+an explicit selection of published/accepted mathematics papers, not a browser AI
+ranking service. Explain whether the selection changed or was retained. Short CV
+never includes grants, organized-event lists, or presentations. Both Full variants
+include all mathematics publications and all grants.
+
+## Named activity and presentation records
+
+Activities use `key`, `date`, and `description`; `url` is optional. Appointment
+subrecords use the same named fields under `details`. Dates retain their existing
+human-readable labels, including an explicit scheduled label where appropriate.
+Most profile arrays are newest first; talks remain chronological. The printed CV
+retains its established year/month ordering and source order for equal months.
+Check same-month entries when inserting an activity; do not assume a different
+day-level print-order policy.
+
+Talks separate `event` from `title` and from `role`. Allowed roles are:
+
+| Value | Printed event suffix |
+| --- | --- |
+| `speaker` | No suffix |
+| `invited` | `(invited)` |
+| `plenary` | `(plenary)` |
+| `designated-discussant` | `(designated discussant)` |
+
+Do not repeat the role suffix inside `event`. Keep an original Korean talk title
+when no verified English title is available; a translation must be identified as
+a translation rather than presented as an official English title.
+
+## People, degrees, and project roles
+
+The identity of a person is separate from their role. `people` is the only source
+of their display name. `enrollments` and `projectMemberships` reference that
+person's `key` through `personKey`. `institutionKey` references an entry in
+`institutions`. Never use an array index or a matching first name as identity.
+Different people may have the same name; use degree, institution, and known dates
+to disambiguate. Aliases must be verified names, not guessed romanizations.
+
+### Enrollment fields
+
+| Field | Meaning |
+| --- | --- |
+| `key` | Permanent identity of this degree record |
+| `personKey` | Person whose degree this is |
+| `institutionKey` | University awarding or supervising this degree |
+| `degree` | `masters` or `doctoral` |
+| `status` | `current`, `graduated`, or `inactive` |
+| `startDate` | Known start date; `null` for unknown historical starts |
+| `endDate` | Actual graduation/end date; current students use `null` |
+| `thesisTitle` | Verified title or `null` while unknown |
+| `thesisUrl` | Optional public institutional-repository URL |
+| `note` | Optional verified explanatory display text |
+
+Dates use `YYYY`, `YYYY-MM`, or `YYYY-MM-DD`, retaining the precision actually
+known. A year alone must not turn into an invented January date. A planned
+graduation is not a completed degree; keep the student current until completion
+is confirmed. A confirmed expected date may be described explicitly in `note`
+when requested, without treating it as the actual graduation date.
+
+For graduation, edit the **existing enrollment**, set `status: "graduated"`, set
+its verified `endDate`, and supply the thesis title/URL when verified. Keep its
+institution. It then leaves Current Students and appears in that university's
+alumni group automatically. Do not create an additional alumni row or a new
+person. For a later degree, create a new enrollment for the same person.
+
+An `inactive` enrollment is not a confirmed completed degree, so it is retained in
+data but is not displayed as a graduate. Current students and active projects
+must belong to `studentInstitutionKey`, which supplies the current group heading;
+the validator rejects mismatches rather than silently assigning the wrong school.
+Alumni can belong to any declared institution, with empty groups omitted.
+
+### Project membership fields and transitions
+
+Project records have `key`, `personKey`, `institutionKey`, `status`, `startDate`,
+and `endDate`, with optional `note`. Status is `active` or `past`. A verified future
+end date can be recorded while status stays active. Closing a confirmed finished
+membership sets `past` and its end date; it leaves the active display but remains
+in data. Never delete or change the person's independent degree record as a side
+effect. Conversely, graduation does not end project participation.
+
+For example, a **synthetic** person may have an SNU master's enrollment and an
+active project membership. Graduating that enrollment must add an SNU alumni
+entry while retaining the project role. Ending the project later must leave the
+SNU graduate record intact. The browser tests run this full sequence with a
+synthetic person; no real student's data is changed for demonstrations.
+
+### Verifying a thesis
+
+When asked to find a thesis, prefer the official university repository or the
+specifically relevant material supplied or connected for the task. Match author,
+university, degree, and date. A similarly named author is insufficient evidence.
+If the degree completion is confirmed but the title is not, record the confirmed
+graduation with `thesisTitle: null` and report the missing title honestly. Do not
+invent a title, copy a project title into a thesis field, or substitute another
+person's work.
+
+## Evidence and update record
+
+Supported records can have `sourceUrls` containing public HTTP(S) references and
+`verificationNote` describing the verified fact briefly. Keep a concise source
+entry in `data/sources.md` for substantive researched updates. The source JSON,
+generated pages, and relevant documentation must be committed together.
+
+The repository and embedded page data are public. Record verified public-facing
+facts; do not include private email bodies, message IDs, private attachment links,
+credentials, or unrelated personal details. A supplied fact may be attributed to
+the owner without reproducing the private message.
+
+Each maintenance task should leave a clear commit description of the actual
+change, the stable records affected, the views/CV variants affected, and the
+validation performed. Explain unverified or deliberately deferred items in the
+task response. KMS Discrete Mathematics renewal is currently deferred at the
+owner's request; keep the existing published service dates until a new request.
+
+## Required checks before publishing
+
+1. Compare the changed records with the request and sources; preserve unrelated
+   people, papers, dates, and selection decisions. Check for an existing record
+   before adding one.
+2. Run `npm run build` and `npm test`. Unknown field names, broken references,
+   invalid states/dates, duplicate keys and publication identifiers must be fixed.
+3. Run the real browser suite locally or in CI. It includes navigation, all
+   timeline years, both All buttons, reload/history, mobile layouts, all CV modes,
+   future publication/activity records, and the synthetic student lifecycle.
+4. Inspect affected screen/PDF output. Full without Talks excludes only
+   Presentations; Short excludes all research support. Verify exact inclusion and
+   omission, as well as layout and pagination.
+5. After deployment, verify the public website. Distinguish a saved commit,
+   successful deployment, and a verified public interaction.
+
+These procedures apply when the owner requests an update. They do not start
+background monitoring or turn a tentative conversation into permission to publish.

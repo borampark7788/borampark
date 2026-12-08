@@ -46,8 +46,8 @@ export function checkHtmlSyntax(html, filename) {
 
 export function buildPages({ data, template, script, styles }) {
   validateData(data);
-  new Script(script, { filename: 'src/site.js' });
-  if (/<\/script\s*>/i.test(script)) throw new Error('src/site.js must not contain an unescaped closing script tag');
+  new Script(script, { filename: 'application:content-model.js+site.js' });
+  if (/<\/script\s*>/i.test(script)) throw new Error('Application sources must not contain an unescaped closing script tag');
   if (/<\/style\s*>/i.test(styles)) throw new Error('src/styles.css must not contain a closing style tag');
   let common = replaceExactlyOnce(template, '{{STYLES}}', styles.trimEnd(), 'styles placeholder');
   common = replaceExactlyOnce(common, '{{SITE_DATA}}', inlineJson(data), 'data placeholder');
@@ -71,10 +71,14 @@ export function buildPages({ data, template, script, styles }) {
 }
 
 export async function readSources(dataFile = path.join(ROOT, 'data/site.json')) {
-  const [data, template, script, styles] = await Promise.all([
+  const [data, template, contentModel, application, styles] = await Promise.all([
     readFile(dataFile, 'utf8'), readFile(path.join(ROOT, 'src/template.html'), 'utf8'),
+    readFile(path.join(ROOT, 'src/content-model.js'), 'utf8'),
     readFile(path.join(ROOT, 'src/site.js'), 'utf8'), readFile(path.join(ROOT, 'src/styles.css'), 'utf8'),
   ]);
+  new Script(contentModel, { filename: 'src/content-model.js' });
+  new Script(application, { filename: 'src/site.js' });
+  const script = `'use strict';\n${contentModel.trimEnd()}\n\n${application.trimEnd()}\n`;
   return { data: JSON.parse(data), template, script, styles };
 }
 

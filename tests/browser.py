@@ -15,6 +15,8 @@ subject to exact comparison. This affects test DOMs only, never site files.
 The approved PDF-only changes are a first-page SNU logo, blue divider rules and
 2.5pt section gaps. PDF text/order and typography remain invariant; first-page
 image placement, actual blue rules and page-bounded text replace old pixel equality.
+The legacy Short CV baseline additionally removes only its Selected Research
+Support section, as approved; both Full modes retain all research grants.
 """
 from __future__ import annotations
 
@@ -132,7 +134,8 @@ def screen_geometry(page):
     return page.evaluate("""()=>Array.from(document.body.querySelectorAll('*'))
       .filter(el=>{const r=el.getBoundingClientRect();return el.namespaceURI==='http://www.w3.org/1999/xhtml'&&el.checkVisibility({checkVisibilityCSS:true})&&r.width>0&&r.height>0})
       .map(el=>{const r=el.getBoundingClientRect();return {
-        tag:el.tagName,id:el.id,classes:el.getAttribute('class'),rect:[r.x+scrollX,r.y+scrollY,r.width,r.height].map(n=>Math.round(n*64)/64)
+        tag:el.tagName,id:['student-institution','alumni-institution','alumni-section'].includes(el.id)?'':el.id,
+        classes:el.getAttribute('class'),rect:[r.x+scrollX,r.y+scrollY,r.width,r.height].map(n=>Math.round(n*64)/64)
       }})""")
 
 
@@ -142,6 +145,8 @@ def geometry_differences(before, after):
     A full-page screenshot can restore different scroll offsets after capture;
     document coordinates preserve exact layout without treating scrolling as drift.
     SVG stays pixel-tested.
+    Three new student-region IDs are metadata only; their text, tags, classes,
+    geometry and pixels are still compared against the unchanged baseline.
     """
     differences = []
     if len(before) != len(after):
@@ -219,6 +224,18 @@ def without_talks_snapshot(page):
     }""")
 
 
+def normalize_legacy_short_support(page):
+    """Apply only the approved Short CV support-section removal to the old DOM."""
+    page.evaluate("""()=>{
+      const headings=Array.from(document.querySelectorAll('#cv-print-content h2'))
+        .filter(el=>el.textContent.trim()==='Selected Research Support');
+      if(headings.length!==1)throw Error('Expected exactly one legacy Short CV Selected Research Support section');
+      headings[0].closest('.section').remove();
+      const content=document.getElementById('cv-print-content');
+      Object.assign(window.__printed.at(-1),{html:content.innerHTML,text:content.innerText});
+    }""")
+
+
 def print_metrics(page):
     """Capture actual print CSS; only logo, blue rules and section gaps may change."""
     page.emulate_media(media="print")
@@ -286,6 +303,7 @@ def capture(browser, site, base, output, baseline=False, comparison_date=None):
                     (output / "comparison-metadata.json").write_text(json.dumps({
                         "home_updated_date": date,
                         "normalization": "Only .home-updated time text and datetime use the baseline date; surrounding content and all other pixels are compared exactly.",
+                        "approved_short_cv_change": "Remove only the legacy Selected Research Support section from Short CV; both Full modes preserve grants.",
                     }, ensure_ascii=False, indent=2))
             prepare_capture(page, viewport)
             page.screenshot(path=str(output / f"{viewport_name}-{name}.png"), full_page=True, animations="disabled")
@@ -294,6 +312,8 @@ def capture(browser, site, base, output, baseline=False, comparison_date=None):
             result[f"{viewport_name}-{name}"]["layout"] = screen_geometry(page)
             if name == "cv":
                 page.locator("#short-cv").click()
+                if baseline:
+                    normalize_legacy_short_support(page)
                 result[f"{viewport_name}-cv-short-print"] = page.evaluate("window.__printed.at(-1)")
                 result[f"{viewport_name}-cv-short-print"]["metrics"] = print_metrics(page)
                 if viewport_name == "desktop":
@@ -580,15 +600,23 @@ def regression(browser, site, base, output):
             assert page.locator("#cv-print-content .cv-talks").count()==0
         else:
             assert page.locator("#cv-print-content .cv-talks").count()==1
-            for _, _, title in data["talks"]:
-                assert title in printed["text"]
+            for talk in data["talks"]:
+                assert talk["title"] in printed["text"]
+        if kind=="short":
+            headings=page.locator("#cv-print-content h2").all_text_contents()
+            assert "Selected Research Support" not in headings and "Research Grants and Fellowships" not in headings
+            for grant in data["grants"]:
+                assert grant["description"] not in printed["text"], "Grant remains in Short CV"
+        else:
+            for grant in data["grants"]:
+                assert grant["description"] in printed["text"], f"Grant missing from {kind} CV"
     page.emulate_media(media="print")
     expect(page.locator("#cv-print-content")).to_be_visible()
     assert page.locator("#home").is_hidden()
     assert page.locator("nav").is_hidden()
     page.emulate_media(media="null")
     assert not page.evaluate("matchMedia('print').matches"), "Print media override was not cleared"
-    results.append("Three CV modes preserve contents; Without Talks differs only by Presentations; repeated mode switches do not contaminate subsequent output")
+    results.append("Three CV modes preserve contents and repeated switches; two Full modes retain every grant, Short contains no research-support section")
 
     page.locator("#visitor-stats-open").click()
     expect(page.locator("#visitor-stats-dialog")).to_be_visible()
@@ -658,10 +686,12 @@ def future_content_regression(browser, site):
         "publishedDate": f"{next_year}-01-01",
     }
     data["papers"].append(paper)
-    activity = [f"Jan 2, {next_year}", "Regression fixture conference", "Regression fixture research talk"]
+    activity = {"key":"regression-future-talk","date":f"Jan 2, {next_year}","event":"Regression fixture conference","title":"Regression fixture research talk","role":"speaker"}
     data["talks"].append(activity)
-    service = [f"{next_year}", "Regression fixture research service"]
+    service = {"key":"regression-future-service","date":str(next_year),"description":"Regression fixture research service"}
     data["service"].append(service)
+    grant = {"key":"regression-future-grant","date":f"{next_year}–{next_year+2}","description":"Regression fixture research funding"}
+    data["grants"].append(grant)
     with tempfile.TemporaryDirectory(prefix="boram-site-future-") as tmp:
         temp = Path(tmp)
         source = temp / "site.json"
@@ -689,22 +719,24 @@ def future_content_regression(browser, site):
             page.locator('#status [data-status="List of coauthors"]').click()
             expect(page.locator('[data-author="Regression Coauthor"]')).to_have_text("(1)")
             visit(page, base, "/profile.html")
-            expect(page.locator("#academic-profile-sections")).to_contain_text(service[1])
+            expect(page.locator("#academic-profile-sections")).to_contain_text(service["description"])
             visit(page, base, "/cv.html")
             page.locator("#full-cv").click()
             full = page.evaluate("window.__printed.at(-1).text")
-            for text in (paper["title"], activity[2], service[1]):
+            for text in (paper["title"], activity["title"], service["description"], grant["description"]):
                 assert text in full, f"Future Full CV did not receive {text}"
             expected_without_talks=without_talks_snapshot(page)["html"]
             page.locator("#full-cv-without-talks").click()
             without_talks=page.evaluate("window.__printed.at(-1)")
             assert without_talks["html"]==expected_without_talks
-            assert paper["title"] in without_talks["text"] and service[1] in without_talks["text"]
-            assert activity[2] not in without_talks["text"]
+            assert paper["title"] in without_talks["text"] and service["description"] in without_talks["text"]
+            assert grant["description"] in without_talks["text"]
+            assert activity["title"] not in without_talks["text"]
             page.locator("#short-cv").click()
             short = page.evaluate("window.__printed.at(-1).text")
             assert paper["title"] not in short, "Short CV unexpectedly changed curated paper selection"
-            assert service[1] in short
+            assert service["description"] in short
+            assert grant["description"] not in short
 
             # An explicit future Short CV selection must propagate from the same record.
             data["shortPublicationIds"].append(next_id)
@@ -715,7 +747,86 @@ def future_content_regression(browser, site):
             assert paper["title"] in page.evaluate("window.__printed.at(-1).text")
             assert not errors, errors
             context.close()
-    return "Future paper/activity updates Full and Without Talks CV consistently, excluding only talks in the latter, plus explicitly selected Short CV"
+    return "Future papers, activities and grants reach both Full modes; talks stay excluded in Without Talks and grants stay excluded in Short"
+
+
+def student_lifecycle_regression(browser, site):
+    """Use one synthetic person only; keep real student/alumni histories intact."""
+    data=copy.deepcopy(dataset(site))
+    institution=data["studentInstitutionKey"]
+    assert institution=="snu", "This fixture covers SNU separately from legacy Ajou graduates"
+    person={"key":"regression-student-person","name":"Regression Student Fixture"}
+    enrollment={"key":"regression-student-enrollment","personKey":person["key"],"institutionKey":institution,
+                "degree":"masters","status":"current","startDate":"2027-03","endDate":None,
+                "thesisTitle":None}
+    membership={"key":"regression-student-project","personKey":person["key"],"institutionKey":institution,
+                "status":"active","startDate":"2027-03","endDate":None}
+    graduates={}
+    for record in data["enrollments"]:
+        if record["status"]=="graduated":
+            graduates.setdefault(record["institutionKey"],set()).add(record["key"])
+    assert "ajou" in graduates, "Expected legacy Ajou alumni for institution separation test"
+    data["people"].append(person)
+    data["enrollments"].append(enrollment)
+    data["projectMemberships"].append(membership)
+
+    with tempfile.TemporaryDirectory(prefix="boram-site-student-") as tmp:
+        temp=Path(tmp)
+        source=temp/"site.json"
+        output=temp/"site"
+        def build():
+            source.write_text(json.dumps(data,ensure_ascii=False))
+            subprocess.run(["node","scripts/build.mjs","--data",str(source),"--out-dir",str(output)],
+                           cwd=site,check=True,capture_output=True,text=True)
+        build()
+        with serve(output) as base:
+            context=browser.new_context(viewport=VIEWPORTS["desktop"],reduced_motion="reduce")
+            configure(context)
+            page=context.new_page()
+            errors=[]
+            page.on("pageerror",lambda error:errors.append(str(error)))
+
+            def check_no_student_cv():
+                visit(page,base,"/cv.html")
+                for button in CV_BUTTONS:
+                    page.locator(f"#{button}").click()
+                    assert person["name"] not in page.evaluate("window.__printed.at(-1).text")
+                    headings=page.locator("#cv-print-content h2").all_text_contents()
+                    assert not ({"Students","Current Students","Alumni","Project Members"}&set(headings))
+
+            def check_existing_alumni():
+                for key, expected in graduates.items():
+                    actual=page.locator(f'#alumni ul[data-institution="{key}"] [data-enrollment]').evaluate_all("els=>els.map(el=>el.dataset.enrollment)")
+                    expected_keys=expected|({enrollment["key"]} if key==institution and enrollment["status"]=="graduated" else set())
+                    assert set(actual)==expected_keys, f"Existing {key} alumni changed"
+
+            visit(page,base,"/education.html")
+            expect(page.locator(f'#masters [data-enrollment="{enrollment["key"]}"]')).to_contain_text(person["name"])
+            expect(page.locator(f'#project-members [data-membership="{membership["key"]}"]')).to_contain_text(person["name"])
+            assert page.locator(f'#alumni [data-person="{person["key"]}"]').count()==0
+            check_existing_alumni()
+            check_no_student_cv()
+
+            enrollment.update({"status":"graduated","endDate":"2029-02","thesisTitle":"Regression fixture thesis"})
+            build()
+            visit(page,base,"/education.html")
+            assert page.locator(f'#masters [data-person="{person["key"]}"]').count()==0
+            expect(page.locator(f'#alumni ul[data-institution="snu"] [data-enrollment="{enrollment["key"]}"]')).to_contain_text("Regression fixture thesis")
+            assert page.locator(f'#alumni ul[data-institution="ajou"] [data-person="{person["key"]}"]').count()==0
+            expect(page.locator(f'#project-members [data-membership="{membership["key"]}"]')).to_be_visible()
+            check_existing_alumni()
+
+            membership.update({"status":"past","endDate":"2029-03"})
+            build()
+            visit(page,base,"/education.html")
+            assert page.locator(f'#project-members [data-person="{person["key"]}"]').count()==0
+            expect(page.locator(f'#alumni ul[data-institution="snu"] [data-enrollment="{enrollment["key"]}"]')).to_contain_text(person["name"])
+            assert enrollment["status"]=="graduated" and enrollment["thesisTitle"]=="Regression fixture thesis"
+            check_existing_alumni()
+            check_no_student_cv()
+            assert not errors,errors
+            context.close()
+    return "Synthetic student: SNU enrollment and project roles are independent; graduation preserves Ajou alumni, project end preserves SNU graduation, all three CV modes omit student sections"
 
 
 def main():
@@ -732,6 +843,7 @@ def main():
             if args.action == "test":
                 result = regression(browser, args.site.resolve(), base, args.output)
                 result["passed"].append(future_content_regression(browser, args.site.resolve()))
+                result["passed"].append(student_lifecycle_regression(browser,args.site.resolve()))
                 (args.output / "browser-results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
             else:
                 if args.action == "compare":

@@ -27,10 +27,16 @@ publication, grant, and organized-event record with the same ordering and print
 style. This button and variant are an authorized exception to the earlier
 no-new-features constraint; they do not authorize other interface changes.
 
+The owner subsequently requested that Short CV omit research support entirely,
+and authorized the schema 2 maintenance structure for frequent content updates.
+Both Full variants retain every grant. Preserve the existing visible design;
+institution-aware alumni groups appear only when actual records require them.
+
 ## Edit the source, then generate every entry point
 
 - Content lives in `data/site.json`.
 - Runtime logic lives in `src/site.js`.
+- Shared record/date presentation helpers live in `src/content-model.js`.
 - The existing visual rules live in `src/styles.css`.
 - Shared page markup lives in `src/template.html`.
 - The verified SNU emblem used in the printed header lives in `snu-logo.png`.
@@ -76,8 +82,8 @@ session authorization.
 6. Review `shortPublicationIds` whenever publications or research activity change.
    Preserve the current curated selection unless the new information warrants a
    revision under the owner's existing intent. Full CV contains all qualifying
-   records; Short CV contains the selected published mathematics papers, the first
-   grant, and the existing shared profile/education sections. Do not silently
+   records; Short CV contains the selected published mathematics papers and the
+   existing shared profile/education sections, with no research-support section. Do not silently
    replace this with an invented importance score or include every paper.
    Consider whether the new work belongs in the existing curated selection;
    report a justified selection change or that the selection was reviewed and
@@ -86,8 +92,8 @@ session authorization.
    CV section rather than the mathematics-paper selection list.
 7. Update activity arrays in their intended display order. Most profile arrays
    are newest first, presentations retain chronological order, and printed CV
-   records follow the current print sorter. Keep the most recent selected grant
-   first because Short CV uses `grants[0]`.
+   records follow the current print sorter. Both Full variants include all grants;
+   grant ordering has no effect on Short CV because it includes none.
 8. If substantive public content changes, update the visible `Last updated` date
    in `src/template.html` and matching `sitemap.xml` dates using the owner's local
    date. A code-only repair need not change the content date.
@@ -96,6 +102,9 @@ session authorization.
 
 Classify supplied appointments, awards, service, grants, organized seminars/
 conferences/workshops, and presentations into their existing data collections.
+Schema 2 uses named fields and stable `key` values. Never restore positional
+records or regenerate keys when editing titles, dates, status, or affiliations.
+See `docs/maintenance.md` for the record contracts and update procedures.
 An organizing role belongs in the relevant activity collection; a presentation
 with a talk title belongs in `talks`. Match an existing planned record before
 adding a completed one, and keep distinct roles only when both are supported.
@@ -115,8 +124,8 @@ not establish that the activity occurred. Keep unspecified dates unspecified.
 
 Check the existing destination page and Full CV for every relevant update.
 Full CV without Talks includes all Full CV activity except the `Presentations`
-section. Short CV retains its existing scope: shared profile/service sections and
-the selected grant, without the long organized-events or presentations lists.
+section. Short CV retains shared profile/service sections and selected papers,
+without grants, long organized-events lists, or presentations.
 Do not add a separate activity page or broaden a CV's scope implicitly.
 
 The wording that Short CV is selected by AI describes the editorial selection
@@ -136,22 +145,39 @@ published/accepted mathematics papers only.
 
 ### Student updates
 
-Current students, project members, and alumni are displayed on the Education
-page. None of the three current CV variants includes student sections; do not
-promise that a student-list edit will add one to a CV.
+Current students, project members, and alumni are displayed on Education. None of
+the three CV variants includes student sections. The schema separates `people`
+(identity), `enrollments` (degree records), `projectMemberships` (project roles),
+and `institutions`. Names come from `people`; do not maintain separate copies of
+the same person's name in degree and project records.
 
-When a student changes degree status or graduates, update the appropriate current
-group and alumni record together, using only supplied or verified degree, date,
-and thesis information. Check the old and new groups for unintended duplicate or
-missing entries. A former student may legitimately also be a project member.
+Match the person's key, institution, and degree before editing. Different people
+may share a name. A person can have several degree records and can be an Ajou
+graduate while participating in an SNU project. Never infer that ending one role
+ends another. Keep all existing stable keys.
 
-The existing alumni heading in `src/template.html` is explicitly `Ajou University`.
-Before adding a Seoul National University graduate, review that institutional
-label and the displayed grouping. Simply moving an SNU student into the current
-`alumni` array would incorrectly place them under Ajou University. Do not make
-that move without adjusting the relevant attribution to match the real records.
-Institution-aware objects and named record fields remain structural improvement
-proposals, not changes to apply implicitly during unrelated maintenance.
+Graduation updates the existing enrollment: set `status: "graduated"`, record the
+verified `endDate`, and add the verified thesis title and public thesis URL when
+available. Its institution stays attached to that degree. Rendering then removes
+it from current students and places it in the correct university's alumni group.
+Do not create a second alumni copy. `inactive` is for a degree record that ended
+without a confirmed degree; it must not be represented as graduation.
+
+Project membership has its own `active`/`past` status and start/end dates. A known
+future end date can be recorded while a membership remains active; do not invent
+completion merely because an estimated date passes. Retain past records when
+closing a role. Dates may use YYYY, YYYY-MM, or YYYY-MM-DD according to the evidence;
+unknown dates and unverified thesis titles stay `null`, not guessed text.
+
+The owner's examples of a student's future graduation or a project member's end
+date were illustrative, not instructions to change those real records. Apply
+only an explicit actual update request. Test lifecycle changes with synthetic
+people in isolated fixtures, never by altering real students as a demonstration.
+
+For a requested thesis lookup, use the official university repository or the
+specifically relevant supplied/connected material, then match author, degree,
+institution, and date. Store only verified public-facing facts and public source
+URLs; do not publish private email bodies, message IDs, or access credentials.
 
 ## Required validation
 
@@ -176,6 +202,11 @@ The owner's explicit regression checklist is:
   print buttons and verify that choosing one never changes the next variant's
   content. Use temporary publication/activity fixtures to verify shared updates;
   presentations must appear only in Full CV. Never publish fixture data.
+- Test adding a synthetic current student/project member, graduating the SNU
+  enrollment while retaining project participation, and closing the project
+  while retaining the graduate record. Existing Ajou alumni must remain intact.
+- Test that Short CV has no grant section or grant text while both Full variants
+  retain every grant.
 
 Also check direct visits to all five pages, topic/status/search intersections,
 `Clear selection`, individual permalinks, citation copy, and print buttons.

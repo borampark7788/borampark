@@ -147,72 +147,224 @@ function renderHomeResearch(){
  $('publication-timeline').addEventListener('click',e=>{const b=e.target.closest('[data-year]');if(b&&!b.disabled)openPublicationSelection(Number(b.dataset.year));});
 }
 
-function profilesHtml(links){return links.map(([n,u])=>`<a class="profile" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}<span class="external" aria-hidden="true">↗</span></a>`).join('')}
+function profilesHtml(links) {
+ return links.map(({ label, url }) =>
+  `<a class="profile" href="${esc(url)}" target="_blank" rel="noopener noreferrer">` +
+  `${esc(label)}<span class="external" aria-hidden="true">↗</span></a>`
+ ).join('');
+}
+
+const peopleByKey = new Map(D.people.map(person => [person.key, person]));
+const institutionsByKey = new Map(D.institutions.map(institution => [institution.key, institution]));
+
+function studentList(records, recordType) {
+ const items = records.map(record => {
+  const person = peopleByKey.get(record.personKey);
+  const period = formatPeriod(record.startDate, record.endDate);
+  const note = record.note ? `<span class="student-note">${esc(record.note)}</span>` : '';
+  return `<li data-person="${esc(person.key)}" data-${recordType}="${esc(record.key)}">` +
+   `<span class="name">${esc(person.name)}</span>` +
+   `<span class="date">${esc(period)}</span>${note}</li>`;
+ });
+ return '<ul class="compact-list">' + items.join('') + '</ul>';
+}
+
+function alumniList(records, institutionKey) {
+ const items = records.map(record => {
+  const person = peopleByKey.get(record.personKey);
+  const graduationDate = formatPartialDate(record.endDate);
+  const degree = degreeLabel(record.degree) + (graduationDate ? ', ' + graduationDate : '');
+  const thesis = record.thesisUrl
+   ? ext(record.thesisUrl, record.thesisTitle)
+   : esc(record.thesisTitle);
+  return `<li data-person="${esc(person.key)}" data-enrollment="${esc(record.key)}">` +
+   `<span class="name">${esc(person.name)}</span>` +
+   `<span class="date">${esc(degree)}</span><span class="thesis">${thesis}</span></li>`;
+ });
+ return `<ul class="compact-list alumni-list" data-institution="${esc(institutionKey)}">` +
+  items.join('') + '</ul>';
+}
+
+function renderAlumni() {
+ const groups = D.institutions.map(institution => ({
+  institution,
+  records: D.enrollments.filter(record =>
+   record.status === 'graduated' && record.institutionKey === institution.key
+  )
+ })).filter(group => group.records.length > 0);
+
+ // Keep the first heading in its existing position to preserve today's layout.
+ $('alumni-section').hidden = groups.length === 0;
+ $('alumni-institution').textContent = groups[0]?.institution.name || '';
+ $('alumni').innerHTML = groups.map(({ institution, records }, index) => {
+  const heading = index === 0 ? '' :
+   `<p class="compact-note muted">${esc(institution.name)}</p>`;
+  return heading + alumniList(records, institution.key);
+ }).join('');
+}
+
 function renderEducation() {
-$('education-research').innerHTML=edu.map(p=>paperCard(p,true)).join('');
-$('alumni').innerHTML='<ul class="compact-list alumni-list">'+D.alumni.map(([n,d,t])=>`<li><span class="name">${esc(n)}</span><span class="date">${esc(d)}</span><span class="thesis">${esc(t)}</span></li>`).join('')+'</ul>';
-function studentList(arr){return '<ul class="compact-list">'+arr.map(([n,d,t])=>`<li><span class="name">${esc(n)}</span><span class="date">${esc(d)}</span>${t?`<span class="student-note">${esc(t)}</span>`:''}</li>`).join('')+'</ul>'}
-for(const [key,rows] of Object.entries(D.students))$(key).innerHTML=studentList(rows);
+ $('education-research').innerHTML = edu.map(p => paperCard(p, true)).join('');
+ $('student-institution').textContent = institutionsByKey.get(D.studentInstitutionKey).name;
 
-$('textbooks').innerHTML=D.textbooks.map(([n,u])=>ext(u,n)).join('');
-}
-
-function listRecords(arr){return `<ul class="record-list academic-list">${arr.map(([date,text,url,sub])=>`<li><span class="date">${esc(date)}</span><div>${url?ext(url,text):esc(text)}${sub?`<ul class="appointment-sublist">${sub.map(([d,t])=>`<li><span>${esc(t)}</span> <span class="appointment-subdate">(${esc(d)})</span></li>`).join('')}</ul>`:''}</div></li>`).join('')}</ul>`}
-const profileSections=[['Academic Appointments',D.positions],['Education',D.degrees],['Awards and Honors',D.awards],['Editorial Service',D.editorial],['Academic and Professional Service',D.service],['SNU Mathematics Seminar Series',D.seminarSeries],['Conferences and Workshops Organized',D.conferences],['Mini Workshops and Seminars',D.miniWorkshops]];
-function sectionsHtml(sections){return sections.map(([h,a])=>`<div class="section"><h2>${h}</h2>${listRecords(a)}</div>`).join('')}
-function renderProfile() {
- $('academic-profile-sections').innerHTML=sectionsHtml(profileSections);
-}
-const cvModes=Object.freeze({
- full:'Curriculum Vitae',
- 'full-without-talks':'Curriculum Vitae (without Talks)',
- short:'Curriculum Vitae'
-});
-let cvVersion='full';
-const shortIds=new Set(D.shortPublicationIds);
-const researchHtml=`<div class="section"><h2>Research Interests</h2><p>Graph coloring, domination, connectivity, structural graph theory, competition graphs, game theory, algebraic combinatorics, and mathematics education.</p></div>`;
-const educationPublicationsHtml=()=>'<div class="section cvpub cv-education-publications"><h2>Publications in Mathematics Education</h2><ul class="cv-education-items"><li>High school mathematics textbooks for the 2022 revised national curriculum, Jihaksa (지학사): '+D.textbooks.map(([n,u])=>ext(u,n)).join(', ')+'.</li>'+edu.map(p=>'<li>'+citation(p)+'</li>').join('')+'</ul></div>';
-const talksHtml=()=>'<div class="section cv-talks"><h2>Presentations</h2><ul class="record-list academic-list">'+D.talks.map(([date,event,title])=>'<li><span class="date">'+esc(date)+'</span><div><span class="talk-title">'+esc(title)+'</span><br>'+esc(event)+'</div></li>').join('')+'</ul></div>';
-const publicationList=(arr,numbered=false)=>'<ol>'+arr.map(p=>`<li${numbered&&p.id?' value="'+p.id+'"':''}>${citation(p)}</li>`).join('')+'</ol>';
-// Full variants share every activity except the optional Presentations section.
-function cvActivitiesHtml(version){
- if(version==='short')return '';
- const organized=sectionsHtml([['Conferences, Workshops and Seminars Organized',[...D.seminarSeries,...D.conferences,...D.miniWorkshops]]]);
- return organized+(version==='full'?talksHtml():'');
-}
-function renderPrintCV(){
- const printContent=$('cv-print-content');
- const math= cvVersion==='short'?publicationList(pubs.filter(p=>shortIds.has(p.id))):'<h3>Published and Accepted</h3>'+publicationList(pubs.filter(p=>p.id),true)+'<h3>Preprints and Manuscripts</h3>'+publicationList(pubs.filter(p=>!p.id));
- const education=educationPublicationsHtml();
- const workshops=cvActivitiesHtml(cvVersion);
- printContent.innerHTML=$('cv-sections').innerHTML+'<div class="section cvpub"><h2>'+(cvVersion==='short'?'Selected Publications in Mathematics':'Publications in Mathematics')+'</h2>'+math+'</div>'+education+workshops;
- const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
- const dateKey=li=>{
-  const label=li.querySelector(':scope > .date, :scope > .appointment-subdate')?.textContent||'';
-  const year=Number(label.match(/(?:19|20)\d{2}/)?.[0]||9999);
-  const monthNumber=label.match(/(?:19|20)\d{2}[.-](\d{1,2})/)?.[1];
-  const monthName=label.match(/\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/i)?.[0].toLowerCase();
-  return year*12+(monthNumber?Number(monthNumber):monthName?months.indexOf(monthName)+1:1);
- };
- for(const list of [...printContent.querySelectorAll('.record-list, .appointment-sublist'),...$('cv-tail').querySelectorAll('.record-list')]){
-  if(list.closest('.cv-talks'))continue;
-  const items=[...list.children].map((li,i)=>({li,i}));
-  items.sort((a,b)=>dateKey(a.li)-dateKey(b.li)||a.i-b.i);
-  list.replaceChildren(...items.map(({li})=>li));
+ const currentEnrollments = D.enrollments.filter(record =>
+  record.status === 'current' && record.institutionKey === D.studentInstitutionKey
+ );
+ for (const degree of ['masters', 'doctoral']) {
+  $(degree).innerHTML = studentList(
+   currentEnrollments.filter(record => record.degree === degree), 'enrollment'
+  );
  }
- for(const list of printContent.querySelectorAll('.cvpub ol'))list.replaceChildren(...[...list.children].reverse());
-}
-function renderCV(version){
- if(!Object.hasOwn(cvModes,version))throw new Error('Unknown CV format: '+version);
- initializedPages.add('cv');
- cvVersion=version;const isShort=version==='short';
- $('cv-print-kind').textContent=cvModes[version];
- $('cv-sections').innerHTML=researchHtml+sectionsHtml([['Education',D.degrees]])+sectionsHtml([['Academic Appointments',D.positions],['Awards and Honors',D.awards],['Editorial Service',D.editorial],['Academic and Professional Service',D.service],[isShort?'Selected Research Support':'Research Grants and Fellowships',isShort?D.grants.slice(0,1):D.grants]]);
- $('cv-papers').innerHTML='<div class="section"><h2>'+(isShort?'Selected Publications in Mathematics':'Publications in Mathematics')+'</h2>'+(isShort?publicationList(pubs.filter(p=>shortIds.has(p.id))):'<h3>Published and Accepted</h3>'+publicationList(pubs.filter(p=>p.id),true)+'<h3>Preprints and Manuscripts</h3>'+publicationList(pubs.filter(p=>!p.id)))+'</div>'+educationPublicationsHtml();
- $('cv-tail').innerHTML=cvActivitiesHtml(version);
+ const activeMemberships = D.projectMemberships.filter(record =>
+  record.status === 'active' && record.institutionKey === D.studentInstitutionKey
+ );
+ $('project-members').innerHTML = studentList(activeMemberships, 'membership');
+ renderAlumni();
 
- $('cv-print-ai-note').hidden=!isShort;
- $('cv').classList.toggle('short-cv',isShort);
+ $('textbooks').innerHTML = D.textbooks.map(({ label, url }) => ext(url, label)).join('');
+}
+
+function listRecords(records) {
+ const items = records.map(record => {
+  const description = record.url ? ext(record.url, record.description) : esc(record.description);
+  const details = record.details?.length
+   ? '<ul class="appointment-sublist">' + record.details.map(detail =>
+    `<li><span>${esc(detail.description)}</span> ` +
+    `<span class="appointment-subdate">(${esc(detail.date)})</span></li>`
+   ).join('') + '</ul>'
+   : '';
+  return `<li><span class="date">${esc(record.date)}</span>` +
+   `<div>${description}${details}</div></li>`;
+ });
+ return '<ul class="record-list academic-list">' + items.join('') + '</ul>';
+}
+
+const profileSections = [
+ ['Academic Appointments', D.positions],
+ ['Education', D.degrees],
+ ['Awards and Honors', D.awards],
+ ['Editorial Service', D.editorial],
+ ['Academic and Professional Service', D.service],
+ ['SNU Mathematics Seminar Series', D.seminarSeries],
+ ['Conferences and Workshops Organized', D.conferences],
+ ['Mini Workshops and Seminars', D.miniWorkshops]
+];
+
+function sectionsHtml(sections) {
+ return sections.map(([heading, records]) =>
+  `<div class="section"><h2>${esc(heading)}</h2>${listRecords(records)}</div>`
+ ).join('');
+}
+
+function renderProfile() {
+ $('academic-profile-sections').innerHTML = sectionsHtml(profileSections);
+}
+const cvModes = Object.freeze({
+ full: 'Curriculum Vitae',
+ 'full-without-talks': 'Curriculum Vitae (without Talks)',
+ short: 'Curriculum Vitae'
+});
+let cvVersion = 'full';
+const shortIds = new Set(D.shortPublicationIds);
+const researchHtml=`<div class="section"><h2>Research Interests</h2><p>Graph coloring, domination, connectivity, structural graph theory, competition graphs, game theory, algebraic combinatorics, and mathematics education.</p></div>`;
+function educationPublicationsHtml() {
+ const textbooks = D.textbooks.map(({ label, url }) => ext(url, label)).join(', ');
+ const papers = edu.map(p => '<li>' + citation(p) + '</li>').join('');
+ return '<div class="section cvpub cv-education-publications">' +
+  '<h2>Publications in Mathematics Education</h2><ul class="cv-education-items">' +
+  '<li>High school mathematics textbooks for the 2022 revised national curriculum, ' +
+  'Jihaksa (지학사): ' + textbooks + '.</li>' + papers + '</ul></div>';
+}
+
+function talksHtml() {
+ const talks = D.talks.map(record =>
+  `<li><span class="date">${esc(record.date)}</span><div>` +
+  `<span class="talk-title">${esc(record.title)}</span><br>` +
+  `${esc(presentationEvent(record))}</div></li>`
+ ).join('');
+ return '<div class="section cv-talks"><h2>Presentations</h2>' +
+  '<ul class="record-list academic-list">' + talks + '</ul></div>';
+}
+function publicationList(papers, numbered = false) {
+ const items = papers.map(paper => {
+  const number = numbered && paper.id ? ` value="${paper.id}"` : '';
+  return `<li${number}>${citation(paper)}</li>`;
+ });
+ return '<ol>' + items.join('') + '</ol>';
+}
+
+function mathematicsPublicationsHtml(version) {
+ if (version === 'short') {
+  return publicationList(pubs.filter(paper => shortIds.has(paper.id)));
+ }
+ return '<h3>Published and Accepted</h3>' +
+  publicationList(pubs.filter(paper => paper.id !== null), true) +
+  '<h3>Preprints and Manuscripts</h3>' +
+  publicationList(pubs.filter(paper => paper.id === null));
+}
+
+// Full variants share every activity except the optional Presentations section.
+function cvActivitiesHtml(version) {
+ if (version === 'short') return '';
+ const organized = sectionsHtml([
+  ['Conferences, Workshops and Seminars Organized', [
+   ...D.seminarSeries, ...D.conferences, ...D.miniWorkshops
+  ]]
+ ]);
+ return organized + (version === 'full' ? talksHtml() : '');
+}
+
+function renderPrintCV() {
+ const printContent = $('cv-print-content');
+ const heading = cvVersion === 'short'
+  ? 'Selected Publications in Mathematics'
+  : 'Publications in Mathematics';
+ printContent.innerHTML = $('cv-sections').innerHTML +
+  `<div class="section cvpub"><h2>${heading}</h2>` +
+  mathematicsPublicationsHtml(cvVersion) + '</div>' +
+  educationPublicationsHtml() + cvActivitiesHtml(cvVersion);
+
+ const dateKey = item => {
+  const label = item.querySelector(':scope > .date, :scope > .appointment-subdate')?.textContent || '';
+  return recordDateKey(label);
+ };
+ const lists = [
+  ...printContent.querySelectorAll('.record-list, .appointment-sublist'),
+  ...$('cv-tail').querySelectorAll('.record-list')
+ ];
+ for (const list of lists) {
+  if (list.closest('.cv-talks')) continue;
+  const items = [...list.children].map((item, index) => ({ item, index }));
+  items.sort((a, b) => dateKey(a.item) - dateKey(b.item) || a.index - b.index);
+  list.replaceChildren(...items.map(({ item }) => item));
+ }
+ for (const list of printContent.querySelectorAll('.cvpub ol')) {
+  list.replaceChildren(...[...list.children].reverse());
+ }
+}
+
+function renderCV(version) {
+ if (!Object.hasOwn(cvModes, version)) throw new Error('Unknown CV format: ' + version);
+ initializedPages.add('cv');
+ cvVersion = version;
+ const isShort = version === 'short';
+ $('cv-print-kind').textContent = cvModes[version];
+ const sections = [
+  ['Education', D.degrees],
+  ['Academic Appointments', D.positions],
+  ['Awards and Honors', D.awards],
+  ['Editorial Service', D.editorial],
+  ['Academic and Professional Service', D.service]
+ ];
+ if (!isShort) sections.push(['Research Grants and Fellowships', D.grants]);
+ $('cv-sections').innerHTML = researchHtml + sectionsHtml(sections);
+ const heading = isShort ? 'Selected Publications in Mathematics' : 'Publications in Mathematics';
+ $('cv-papers').innerHTML = `<div class="section"><h2>${heading}</h2>` +
+  mathematicsPublicationsHtml(version) + '</div>' + educationPublicationsHtml();
+ $('cv-tail').innerHTML = cvActivitiesHtml(version);
+
+ $('cv-print-ai-note').hidden = !isShort;
+ $('cv').classList.toggle('short-cv', isShort);
  renderPrintCV();
 }
 // Preserve the selected mode for browser printing after the dialog closes.

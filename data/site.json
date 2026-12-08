@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "papers": [
     {
       "id": 68,
@@ -1597,330 +1598,323 @@
     "Shinya Fujita": "https://researcher.yokohama-cu.ac.jp/html/100000996_en.html"
   },
   "positions": [
-    [
-      "Sep 2025 – present",
-      "Professor, Department of Mathematics Education, Seoul National University"
-    ],
-    [
-      "Sep 2014 – Aug 2025",
-      "Professor, Department of Mathematics, Ajou University (Assistant Professor until Aug 2018, Associate Professor until Aug 2023)",
-      null,
-      [
-        [
-          "Mar 2023 – Feb 2025",
-          "Chair, Department of Mathematics, Ajou University"
-        ],
-        [
-          "Mar 2021 – Feb 2022",
-          "Visiting Professor, University of Victoria"
-        ]
+    {
+      "key": "positions-001",
+      "date": "Sep 2025 – present",
+      "description": "Professor, Department of Mathematics Education, Seoul National University"
+    },
+    {
+      "key": "positions-002",
+      "date": "Sep 2014 – Aug 2025",
+      "description": "Professor, Department of Mathematics, Ajou University (Assistant Professor until Aug 2018, Associate Professor until Aug 2023)",
+      "details": [
+        {
+          "key": "positions-002-detail-001",
+          "date": "Mar 2023 – Feb 2025",
+          "description": "Chair, Department of Mathematics, Ajou University"
+        },
+        {
+          "key": "positions-002-detail-002",
+          "date": "Mar 2021 – Feb 2022",
+          "description": "Visiting Professor, University of Victoria"
+        }
       ]
-    ],
-    [
-      "May 2013 – Aug 2014",
-      "Senior Researcher, National Institute for Mathematical Sciences (NIMS)"
-    ],
-    [
-      "Mar 2013 – Apr 2013",
-      "Research Fellow, Korea Institute for Advanced Study (KIAS)"
-    ],
-    [
-      "Dec 2011 – Jan 2013",
-      "Postdoctoral Researcher, DIMACS, Rutgers University"
-    ],
-    [
-      "Oct 2011 – Nov 2011",
-      "BK21 Postdoctoral Researcher, Department of Economics, Seoul National University"
-    ]
+    },
+    {
+      "key": "positions-003",
+      "date": "May 2013 – Aug 2014",
+      "description": "Senior Researcher, National Institute for Mathematical Sciences (NIMS)"
+    },
+    {
+      "key": "positions-004",
+      "date": "Mar 2013 – Apr 2013",
+      "description": "Research Fellow, Korea Institute for Advanced Study (KIAS)"
+    },
+    {
+      "key": "positions-005",
+      "date": "Dec 2011 – Jan 2013",
+      "description": "Postdoctoral Researcher, DIMACS, Rutgers University"
+    },
+    {
+      "key": "positions-006",
+      "date": "Oct 2011 – Nov 2011",
+      "description": "BK21 Postdoctoral Researcher, Department of Economics, Seoul National University"
+    }
   ],
   "degrees": [
-    [
-      "Aug 2011",
-      "Ph.D. in Mathematics, Seoul National University (Advisor: Suh-Ryung Kim)"
-    ],
-    [
-      "Aug 2006",
-      "B.S. in Mathematics, Seoul National University"
-    ]
+    {
+      "key": "degrees-001",
+      "date": "Aug 2011",
+      "description": "Ph.D. in Mathematics, Seoul National University (Advisor: Suh-Ryung Kim)"
+    },
+    {
+      "key": "degrees-002",
+      "date": "Aug 2006",
+      "description": "B.S. in Mathematics, Seoul National University"
+    }
   ],
   "awards": [
-    [
-      "Mar 2021",
-      "Teaching Award (교육우수 교수), Ajou University"
-    ],
-    [
-      "2014",
-      "Sangsan Prize for Young Mathematicians (상산 젊은수학자상), Korean Mathematical Society"
-    ],
-    [
-      "2011",
-      "Future Talent Award (미래인재상), Korea Federation of Women’s Science and Technology Associations"
-    ]
+    {
+      "key": "awards-001",
+      "date": "Mar 2021",
+      "description": "Teaching Award (교육우수 교수), Ajou University"
+    },
+    {
+      "key": "awards-002",
+      "date": "2014",
+      "description": "Sangsan Prize for Young Mathematicians (상산 젊은수학자상), Korean Mathematical Society"
+    },
+    {
+      "key": "awards-003",
+      "date": "2011",
+      "description": "Future Talent Award (미래인재상), Korea Federation of Women’s Science and Technology Associations"
+    }
   ],
   "service": [
-    [
-      "Jan 2025 – Dec 2027",
-      "Executive Board Member, Korean Women in Mathematical Sciences (KWMS)"
-    ],
-    [
-      "Jan 2024 – Dec 2026",
-      "Scientific Committee in Discrete Mathematics, Korean Mathematical Society (KMS)"
-    ],
-    [
-      "2022 – 2027",
-      "Scientific Committee in Combinatorics, Korean Society for Industrial and Applied Mathematics (KSIAM)"
-    ]
-  ],
-  "alumni": [
-    [
-      "Hyemin Kwon (권혜민)",
-      "Ph.D., 2024",
-      "Relaxations of square coloring"
-    ],
-    [
-      "Hyungjune Seo (서형준)",
-      "M.S., 2022",
-      "A study on partitioning planar graphs without 4-cycles and 5-cycles"
-    ],
-    [
-      "Sungsik Kang (강성식)",
-      "M.S., 2019",
-      "A study on list incidence coloring of cubic graphs"
-    ],
-    [
-      "Jaehyun Kim (김재현)",
-      "M.S., 2018",
-      "On interval edge-coloring problem in hypergraphs"
-    ]
+    {
+      "key": "service-001",
+      "date": "Jan 2025 – Dec 2027",
+      "description": "Executive Board Member, Korean Women in Mathematical Sciences (KWMS)"
+    },
+    {
+      "key": "service-002",
+      "date": "Jan 2024 – Dec 2026",
+      "description": "Scientific Committee in Discrete Mathematics, Korean Mathematical Society (KMS)"
+    },
+    {
+      "key": "service-003",
+      "date": "2022 – 2027",
+      "description": "Scientific Committee in Combinatorics, Korean Society for Industrial and Applied Mathematics (KSIAM)"
+    }
   ],
   "links": [
-    [
-      "Google Scholar",
-      "https://scholar.google.com/citations?user=7jwyHUMAAAAJ"
-    ],
-    [
-      "MathSciNet",
-      "https://mathscinet.ams.org/mathscinet/search/author.html?mrauthname=Park%2C+Boram"
-    ],
-    [
-      "zbMATH",
-      "https://zbmath.org/authors/?q=park.boram"
-    ],
-    [
-      "arXiv",
-      "https://arxiv.org/search/?query=Park%2C+Boram&searchtype=author"
-    ],
-    [
-      "Scopus",
-      "https://www.scopus.com/authid/detail.uri?authorId=36145379400"
-    ],
-    [
-      "DBLP",
-      "https://dblp.org/pid/63/8048.html"
-    ],
-    [
-      "SNU Research",
-      "https://snu.elsevierpure.com/en/persons/boram-park/"
-    ],
-    [
-      "SNU Faculty",
-      "https://mathed.snu.ac.kr/snu__professor/%EB%B0%95%EB%B3%B4%EB%9E%8C/"
-    ],
-    [
-      "ORCID",
-      "https://orcid.org/0000-0003-4102-1206"
-    ]
+    {
+      "key": "links-001",
+      "label": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=7jwyHUMAAAAJ"
+    },
+    {
+      "key": "links-002",
+      "label": "MathSciNet",
+      "url": "https://mathscinet.ams.org/mathscinet/search/author.html?mrauthname=Park%2C+Boram"
+    },
+    {
+      "key": "links-003",
+      "label": "zbMATH",
+      "url": "https://zbmath.org/authors/?q=park.boram"
+    },
+    {
+      "key": "links-004",
+      "label": "arXiv",
+      "url": "https://arxiv.org/search/?query=Park%2C+Boram&searchtype=author"
+    },
+    {
+      "key": "links-005",
+      "label": "Scopus",
+      "url": "https://www.scopus.com/authid/detail.uri?authorId=36145379400"
+    },
+    {
+      "key": "links-006",
+      "label": "DBLP",
+      "url": "https://dblp.org/pid/63/8048.html"
+    },
+    {
+      "key": "links-007",
+      "label": "SNU Research",
+      "url": "https://snu.elsevierpure.com/en/persons/boram-park/"
+    },
+    {
+      "key": "links-008",
+      "label": "SNU Faculty",
+      "url": "https://mathed.snu.ac.kr/snu__professor/%EB%B0%95%EB%B3%B4%EB%9E%8C/"
+    },
+    {
+      "key": "links-009",
+      "label": "ORCID",
+      "url": "https://orcid.org/0000-0003-4102-1206"
+    }
   ],
   "editorial": [
-    [
-      "Oct 2026 – present",
-      "Editorial Board Member, Discrete Applied Mathematics (Elsevier)",
-      "https://www.sciencedirect.com/journal/discrete-applied-mathematics/about/editorial-board"
-    ],
-    [
-      "2023 – present",
-      "Editor, Theoretical Mathematics and Pedagogical Mathematics (Journal of the Korean Society of Mathematical Education, Series B; 이론수학과 교직수학)",
-      "https://accesson.kr/pam/"
-    ]
+    {
+      "key": "editorial-001",
+      "date": "Oct 2026 – present",
+      "description": "Editorial Board Member, Discrete Applied Mathematics (Elsevier)",
+      "url": "https://www.sciencedirect.com/journal/discrete-applied-mathematics/about/editorial-board"
+    },
+    {
+      "key": "editorial-002",
+      "date": "2023 – present",
+      "description": "Editor, Theoretical Mathematics and Pedagogical Mathematics (Journal of the Korean Society of Mathematical Education, Series B; 이론수학과 교직수학)",
+      "url": "https://accesson.kr/pam/"
+    }
   ],
   "conferences": [
-    [
-      "Mar 16–20, 2027 (scheduled)",
-      "Co-organizer, International Workshop on Discrete Mathematics and Algorithms (DMA2027), Jeju",
-      "https://onolab.github.io/dma2027/"
-    ],
-    [
-      "Oct 20–22, 2026",
-      "Organized, 2026 Combinatorics Workshop, Konjiam Resort",
-      "https://cw2026.combinatorics.kr/en/"
-    ],
-    [
-      "Oct 16, 2026",
-      "Organizing committee member, 2026 KWMS Leaders Forum, Korea University",
-      "https://www.kwms.or.kr/index.php?BID=2855&cmd=view&mp=3_4_2&oxid=43"
-    ],
-    [
-      "Jul 13–16, 2026",
-      "Organized, 2026 KWMS–KIAS Summer School on Probabilistic Combinatorics, Seoul National University",
-      "https://sites.google.com/view/sspc2026/home"
-    ],
-    [
-      "Mar 16–18, 2026",
-      "Organized, International Workshop on Discrete Mathematics and Algorithms (DMA2026), Matsue, Japan",
-      "https://onolab.github.io/dma2026/program.html"
-    ],
-    [
-      "Nov 8, 2025",
-      "Organized, 5th SNU International Symposium on Mathematics Education: Mathematics of Connections — Focusing on Combinatorics and Topology, Seoul National University",
-      "https://sites.google.com/view/snuismev/home"
-    ],
-    [
-      "Jun 30 – Jul 1, 2025",
-      "Organizing committee member, 19th KWMS International Conference, KIAS",
-      "https://www.kwms.or.kr/index.php?mp=ic"
-    ],
-    [
-      "Sep 27–29, 2024",
-      "Organized, 2024 Ajou–Kyushu–NIMS Joint Workshop on Industrial and Applied Mathematics, Suwon",
-      "https://sites.google.com/ajou.ac.kr/2024ajou-kyushu-nims/"
-    ],
-    [
-      "Jul 2–12, 2024",
-      "Organized, 2024 Ajou–Kyushu Summer School on Applied Mathematics, Kyushu University, Japan",
-      "https://www.ajou.ac.kr/math/intro/bk21_record.do?articleNo=323023&mode=view"
-    ],
-    [
-      "Jun 29–30, 2018",
-      "Organized, 14th KWMS International Conference, KIAS"
-    ],
-    [
-      "2013 – 2017",
-      "Organized, KIAS Combinatorics Workshop Series",
-      "https://events.kias.re.kr/h/combinatorics/"
-    ],
-    [
-      "Oct 30, 2015",
-      "Organized, KWMS Leaders Forum, Ajou University"
-    ],
-    [
-      "Oct 31 – Nov 1, 2014",
-      "Organized, 2014 Combinatorics Workshop, Ajou University",
-      "https://cw2014.combinatorics.kr/"
-    ],
-    [
-      "Aug 7–9, 2013",
-      "Organized, 2013 Combinatorics Workshop, NIMS",
-      "https://cw2024.combinatorics.kr/en/history.html"
-    ],
-    [
-      "May 30 – Jun 1, 2013",
-      "Organized, KIAS Workshop on Combinatorics"
-    ]
+    {
+      "key": "conferences-001",
+      "date": "Mar 16–20, 2027 (scheduled)",
+      "description": "Co-organizer, International Workshop on Discrete Mathematics and Algorithms (DMA2027), Jeju",
+      "url": "https://onolab.github.io/dma2027/"
+    },
+    {
+      "key": "conferences-002",
+      "date": "Oct 20–22, 2026",
+      "description": "Organized, 2026 Combinatorics Workshop, Konjiam Resort",
+      "url": "https://cw2026.combinatorics.kr/en/"
+    },
+    {
+      "key": "conferences-003",
+      "date": "Oct 16, 2026",
+      "description": "Organizing committee member, 2026 KWMS Leaders Forum, Korea University",
+      "url": "https://www.kwms.or.kr/index.php?BID=2855&cmd=view&mp=3_4_2&oxid=43"
+    },
+    {
+      "key": "conferences-004",
+      "date": "Jul 13–16, 2026",
+      "description": "Organized, 2026 KWMS–KIAS Summer School on Probabilistic Combinatorics, Seoul National University",
+      "url": "https://sites.google.com/view/sspc2026/home"
+    },
+    {
+      "key": "conferences-005",
+      "date": "Mar 16–18, 2026",
+      "description": "Organized, International Workshop on Discrete Mathematics and Algorithms (DMA2026), Matsue, Japan",
+      "url": "https://onolab.github.io/dma2026/program.html"
+    },
+    {
+      "key": "conferences-006",
+      "date": "Nov 8, 2025",
+      "description": "Organized, 5th SNU International Symposium on Mathematics Education: Mathematics of Connections — Focusing on Combinatorics and Topology, Seoul National University",
+      "url": "https://sites.google.com/view/snuismev/home"
+    },
+    {
+      "key": "conferences-007",
+      "date": "Jun 30 – Jul 1, 2025",
+      "description": "Organizing committee member, 19th KWMS International Conference, KIAS",
+      "url": "https://www.kwms.or.kr/index.php?mp=ic"
+    },
+    {
+      "key": "conferences-008",
+      "date": "Sep 27–29, 2024",
+      "description": "Organized, 2024 Ajou–Kyushu–NIMS Joint Workshop on Industrial and Applied Mathematics, Suwon",
+      "url": "https://sites.google.com/ajou.ac.kr/2024ajou-kyushu-nims/"
+    },
+    {
+      "key": "conferences-009",
+      "date": "Jul 2–12, 2024",
+      "description": "Organized, 2024 Ajou–Kyushu Summer School on Applied Mathematics, Kyushu University, Japan",
+      "url": "https://www.ajou.ac.kr/math/intro/bk21_record.do?articleNo=323023&mode=view"
+    },
+    {
+      "key": "conferences-010",
+      "date": "Jun 29–30, 2018",
+      "description": "Organized, 14th KWMS International Conference, KIAS"
+    },
+    {
+      "key": "conferences-011",
+      "date": "2013 – 2017",
+      "description": "Organized, KIAS Combinatorics Workshop Series",
+      "url": "https://events.kias.re.kr/h/combinatorics/"
+    },
+    {
+      "key": "conferences-012",
+      "date": "Oct 30, 2015",
+      "description": "Organized, KWMS Leaders Forum, Ajou University"
+    },
+    {
+      "key": "conferences-013",
+      "date": "Oct 31 – Nov 1, 2014",
+      "description": "Organized, 2014 Combinatorics Workshop, Ajou University",
+      "url": "https://cw2014.combinatorics.kr/"
+    },
+    {
+      "key": "conferences-014",
+      "date": "Aug 7–9, 2013",
+      "description": "Organized, 2013 Combinatorics Workshop, NIMS",
+      "url": "https://cw2024.combinatorics.kr/en/history.html"
+    },
+    {
+      "key": "conferences-015",
+      "date": "May 30 – Jun 1, 2013",
+      "description": "Organized, KIAS Workshop on Combinatorics"
+    }
   ],
   "textbooks": [
-    [
-      "공통수학 1 · 2 (Common Mathematics 1 & 2)",
-      "https://textbook.jihak.co.kr/book-hi-mat.php"
-    ],
-    [
-      "대수 (Algebra)",
-      "https://textbook.jihak.co.kr/book-hi-matalg.php"
-    ],
-    [
-      "미적분 I (Calculus I)",
-      "https://textbook.jihak.co.kr/book-hi-matcal1.php"
-    ],
-    [
-      "미적분 II (Calculus II)",
-      "https://textbook.jihak.co.kr/book-hi-matcal2.php"
-    ],
-    [
-      "확률과 통계 (Probability and Statistics)",
-      "https://textbook.jihak.co.kr/book-hi-matstat.php"
-    ],
-    [
-      "기하 (Geometry)",
-      "https://textbook.jihak.co.kr/book-hi-matgeo.php"
-    ]
+    {
+      "key": "textbooks-001",
+      "label": "공통수학 1 · 2 (Common Mathematics 1 & 2)",
+      "url": "https://textbook.jihak.co.kr/book-hi-mat.php"
+    },
+    {
+      "key": "textbooks-002",
+      "label": "대수 (Algebra)",
+      "url": "https://textbook.jihak.co.kr/book-hi-matalg.php"
+    },
+    {
+      "key": "textbooks-003",
+      "label": "미적분 I (Calculus I)",
+      "url": "https://textbook.jihak.co.kr/book-hi-matcal1.php"
+    },
+    {
+      "key": "textbooks-004",
+      "label": "미적분 II (Calculus II)",
+      "url": "https://textbook.jihak.co.kr/book-hi-matcal2.php"
+    },
+    {
+      "key": "textbooks-005",
+      "label": "확률과 통계 (Probability and Statistics)",
+      "url": "https://textbook.jihak.co.kr/book-hi-matstat.php"
+    },
+    {
+      "key": "textbooks-006",
+      "label": "기하 (Geometry)",
+      "url": "https://textbook.jihak.co.kr/book-hi-matgeo.php"
+    }
   ],
-  "students": {
-    "masters": [
-      [
-        "장규성",
-        "Mar 2026 – present"
-      ],
-      [
-        "정지윤",
-        "Mar 2026 – present"
-      ],
-      [
-        "허원주",
-        "Mar 2026 – present"
-      ],
-      [
-        "김동건",
-        "Sep 2026 – present"
-      ],
-      [
-        "김형준",
-        "Sep 2026 – present"
-      ]
-    ],
-    "doctoral": [
-      [
-        "Taehee Hong (홍태희)",
-        "Sep 2025 – present",
-        "Previously a doctoral student of Suh-Ryung Kim."
-      ]
-    ],
-    "project-members": [
-      [
-        "Myungho Choi (최명호)",
-        "Mar 2026 – present"
-      ],
-      [
-        "Hyemin Kwon (권혜민)",
-        "Sep 2026 – present"
-      ]
-    ]
-  },
   "grants": [
-    [
-      "Mar 2025 – Feb 2030",
-      "Mid-career Research Project, National Research Foundation of Korea (NRF; principal investigator)"
-    ],
-    [
-      "Aug 2023 – Jul 2025",
-      "Joint research project, NRF (Korea) and NSFC (China)"
-    ],
-    [
-      "Jun 2022 – Feb 2025",
-      "Basic Science Program, NRF"
-    ],
-    [
-      "Mar 2018 – Feb 2023",
-      "Young Researchers Program, NRF"
-    ],
-    [
-      "Nov 2015 – Oct 2018",
-      "Young Researchers Program, NRF"
-    ],
-    [
-      "Dec 2011 – Nov 2012",
-      "Fostering Next-Generation Program, NRF"
-    ],
-    [
-      "Mar 2010 – Aug 2011",
-      "Lecture-Research Support Scholarship, Seoul National University"
-    ],
-    [
-      "Mar 2009 – Aug 2009",
-      "Seoul Fellowship, Seoul Scholarship Foundation"
-    ],
-    [
-      "Mar 2008 – Feb 2009",
-      "Lecture-Research Support Scholarship, Seoul National University"
-    ]
+    {
+      "key": "grants-001",
+      "date": "Mar 2025 – Feb 2030",
+      "description": "Mid-career Research Project, National Research Foundation of Korea (NRF; principal investigator)"
+    },
+    {
+      "key": "grants-002",
+      "date": "Aug 2023 – Jul 2025",
+      "description": "Joint research project, NRF (Korea) and NSFC (China)"
+    },
+    {
+      "key": "grants-003",
+      "date": "Jun 2022 – Feb 2025",
+      "description": "Basic Science Program, NRF"
+    },
+    {
+      "key": "grants-004",
+      "date": "Mar 2018 – Feb 2023",
+      "description": "Young Researchers Program, NRF"
+    },
+    {
+      "key": "grants-005",
+      "date": "Nov 2015 – Oct 2018",
+      "description": "Young Researchers Program, NRF"
+    },
+    {
+      "key": "grants-006",
+      "date": "Dec 2011 – Nov 2012",
+      "description": "Fostering Next-Generation Program, NRF"
+    },
+    {
+      "key": "grants-007",
+      "date": "Mar 2010 – Aug 2011",
+      "description": "Lecture-Research Support Scholarship, Seoul National University"
+    },
+    {
+      "key": "grants-008",
+      "date": "Mar 2009 – Aug 2009",
+      "description": "Seoul Fellowship, Seoul Scholarship Foundation"
+    },
+    {
+      "key": "grants-009",
+      "date": "Mar 2008 – Feb 2009",
+      "description": "Lecture-Research Support Scholarship, Seoul National University"
+    }
   ],
   "shortPublicationIds": [
     68,
@@ -1937,492 +1931,881 @@
   ],
   "thesis": "A study on the competition numbers of graphs: focusing on problems derived from Opsut’s conjecture.",
   "miniWorkshops": [
-    [
-      "Aug 21, 2026",
-      "Organized, One-Day Workshop on Graph Theory, Seoul National University",
-      "https://sites.google.com/view/mssnume/home"
-    ],
-    [
-      "May 8, 2026",
-      "Organized, Mini-Workshop on Matroids, Seoul National University",
-      "https://sites.google.com/view/matroid?usp=sharing"
-    ],
-    [
-      "Jan 2026",
-      "Organized, Winter Workshop in Combinatorics, Konjiam Resort",
-      "https://sites.google.com/view/wwc2023/home"
-    ],
-    [
-      "Sep 2014 – Aug 2025",
-      "Organized, Ajou TC (Topology and Combinatorics) Seminar"
-    ],
-    [
-      "Jan 15, 2025",
-      "Organized, One Day Seminar on Graph Theory, Ajou University",
-      "https://sites.google.com/ajou.ac.kr/1daygraph/"
-    ],
-    [
-      "Summer 2017 – Winter 2020",
-      "Organized, Korean Early Career Researcher Workshop in Combinatorics (including the 2nd workshop, Jan 21–Feb 3, 2018)"
-    ]
+    {
+      "key": "mini-workshops-001",
+      "date": "Aug 21, 2026",
+      "description": "Organized, One-Day Workshop on Graph Theory, Seoul National University",
+      "url": "https://sites.google.com/view/mssnume/home"
+    },
+    {
+      "key": "mini-workshops-002",
+      "date": "May 8, 2026",
+      "description": "Organized, Mini-Workshop on Matroids, Seoul National University",
+      "url": "https://sites.google.com/view/matroid?usp=sharing"
+    },
+    {
+      "key": "mini-workshops-003",
+      "date": "Jan 2026",
+      "description": "Organized, Winter Workshop in Combinatorics, Konjiam Resort",
+      "url": "https://sites.google.com/view/wwc2023/home"
+    },
+    {
+      "key": "mini-workshops-004",
+      "date": "Sep 2014 – Aug 2025",
+      "description": "Organized, Ajou TC (Topology and Combinatorics) Seminar"
+    },
+    {
+      "key": "mini-workshops-005",
+      "date": "Jan 15, 2025",
+      "description": "Organized, One Day Seminar on Graph Theory, Ajou University",
+      "url": "https://sites.google.com/ajou.ac.kr/1daygraph/"
+    },
+    {
+      "key": "mini-workshops-006",
+      "date": "Summer 2017 – Winter 2020",
+      "description": "Organized, Korean Early Career Researcher Workshop in Combinatorics (including the 2nd workshop, Jan 21–Feb 3, 2018)"
+    }
   ],
   "seminarSeries": [
-    [
-      "2026 – present",
-      "Organizer, Math Seminar, Department of Mathematics Education, Seoul National University",
-      "https://sites.google.com/view/mssnume/home"
-    ]
+    {
+      "key": "seminar-series-001",
+      "date": "2026 – present",
+      "description": "Organizer, Math Seminar, Department of Mathematics Education, Seoul National University",
+      "url": "https://sites.google.com/view/mssnume/home"
+    }
   ],
   "talks": [
-    [
-      "Feb 11, 2009",
-      "6th Japan–Korea Workshop on Algebra and Combinatorics / 1st Kumjung Seminar, Pusan National University",
-      "Balancedness of integer edge covering games"
-    ],
-    [
-      "Mar 3, 2009",
-      "40th Southeastern International Conference on Combinatorics, Graph Theory, and Computing, Florida Atlantic University",
-      "Cycles and p-competition graphs"
-    ],
-    [
-      "Mar 20, 2009",
-      "NIMS Hot Topic Workshop ‘Discovering Patterns in Biology’, Gyeongju (poster)",
-      "Cycles and p-competition graphs"
-    ],
-    [
-      "Apr 25, 2009",
-      "Korean Mathematical Society Spring Meeting, Ajou University",
-      "The competition numbers of Hamming graphs (in Korean)"
-    ],
-    [
-      "Aug 20, 2009",
-      "Combinatorics Workshop, KAIST",
-      "A dice rolling game on a set of toruses"
-    ],
-    [
-      "Aug 23, 2009",
-      "Waseda Game Theory Workshop, Waseda University, Japan",
-      "Monotonicity and fair-ranking properties of a core selection for TU games"
-    ],
-    [
-      "Nov 28, 2009",
-      "35th PNU–PMI Algebraic Combinatorics, POSTECH",
-      "Variants of competition graphs of doubly partial orders"
-    ],
-    [
-      "Dec 18, 2009",
-      "Joint Meeting of KMS and AMS, Ewha Womans University",
-      "A gap between everyday logic and formal logic"
-    ],
-    [
-      "Jun 12, 2010",
-      "Korean Econometric Society, Sungkyunkwan University",
-      "Population solidarity, population fair-ranking, and the egalitarian value (in Korean)"
-    ],
-    [
-      "Jul 13, 2010",
-      "Algebraic Geometric Combinatorics Conference, Gyeongju",
-      "On the cores of games arising from integer edge covering functions of graphs"
-    ],
-    [
-      "Aug 20, 2010",
-      "Combinatorics Workshop, Yeungnam University",
-      "The competition numbers of circulant graphs"
-    ],
-    [
-      "Aug 24, 2010",
-      "Chinese Game Theory and Experimental Economics Association, University of International Business and Economics, China",
-      "Fair-ranking property of a core selection and the Shapley value"
-    ],
-    [
-      "Jan 24, 2011",
-      "9th Japan–Korea Algebra and Combinatorics Workshop, Tohoku University",
-      "On Opsut’s conjecture for hypercompetition numbers of hypergraphs"
-    ],
-    [
-      "Apr 30, 2011",
-      "Korean Mathematical Society Spring Meeting, Korea University",
-      "The competition number of a graph and the dimension of its hole space"
-    ],
-    [
-      "Aug 17, 2011",
-      "Combinatorics Workshop, Kangwon University",
-      "The competition number of a graph and the dimension of its hole space"
-    ],
-    [
-      "Feb 13, 2012",
-      "DIMACS/CCICADA Interdisciplinary Seminar Series, Rutgers University",
-      "Recent results on competition graphs and competition numbers"
-    ],
-    [
-      "Jun 20, 2012",
-      "SIAM Conference on Discrete Mathematics, Dalhousie University",
-      "The competition graphs of powers of digraphs"
-    ],
-    [
-      "Nov 20, 2012",
-      "Discrete Mathematics Seminar, Rutgers University",
-      "A matrix sequence {Γ(A^m)} may converge even if the matrix A is not primitive"
-    ],
-    [
-      "Mar 23, 2013",
-      "55th KPPY Combinatorics Seminar, Yeungnam University (invited)",
-      "The hypercompetition number of a hypergraph"
-    ],
-    [
-      "Apr 2, 2013",
-      "NIMS Seminar",
-      "Shapley value and core of cooperative TU games, and fair-ranking principles"
-    ],
-    [
-      "Jun 21, 2013",
-      "10th KWMS International Conference, KIAS",
-      "Coloring of the square of Kneser graphs"
-    ],
-    [
-      "Jul 3, 2013",
-      "Asian Mathematical Conference, Busan",
-      "Elimination procedure of the hypercompetition number of a hypergraph"
-    ],
-    [
-      "Sep 11, 2013",
-      "Graph Theory Conference in honor of Yoshimi Egawa, Tokyo University of Science",
-      "Counterexamples to the List Square Coloring Conjecture"
-    ],
-    [
-      "Oct 16, 2013",
-      "KAIST Discrete Mathematics Seminar",
-      "Counterexamples to the List Square Coloring Conjecture"
-    ],
-    [
-      "Jan 24, 2014",
-      "12th Korea–Japan Workshop on Algebra and Combinatorics, KAIST",
-      "Chromatic-choosability of the power of graphs"
-    ],
-    [
-      "Mar 6, 2014",
-      "3rd KIAS Combinatorics Workshop (invited)",
-      "Coloring of the square of Kneser graphs"
-    ],
-    [
-      "Apr 4–6, 2014",
-      "Enumerative Combinatorics School, NIMS (invited)",
-      "List coloring of graphs and Alon-Tarsi’s Theorem"
-    ],
-    [
-      "Jun 12, 2014",
-      "Ajou University Colloquium",
-      "Coloring and list coloring of squares of graphs"
-    ],
-    [
-      "Jul 2, 2014",
-      "MYNT 2014, Gyeongju (invited)",
-      "Coloring and list coloring of squares of graphs"
-    ],
-    [
-      "Aug 5, 2014",
-      "ICM Satellite Conference on Extremal and Structural Graph Theory, Gyeongju",
-      "Bipartite graphs whose squares are not chromatic-choosable"
-    ],
-    [
-      "Aug 9, 2014",
-      "ILAS 2014, Sungkyunkwan University",
-      "Matrix decomposition induced by competition-realizable graphs"
-    ],
-    [
-      "Oct 25, 2014",
-      "KMS Annual Meeting, Yonsei University",
-      "Bipartite graphs whose squares are not chromatic-choosable"
-    ],
-    [
-      "Oct 31, 2014",
-      "Combinatorics Workshop, Ajou University (invited)",
-      "Coloring square of graphs"
-    ],
-    [
-      "Apr 25, 2015",
-      "KMS Spring Meeting, Pusan National University (invited)",
-      "On the List Square Coloring Conjecture"
-    ],
-    [
-      "Jul 3, 2015",
-      "11th KWMS International Conference, KAIST",
-      "Coloring of the squares of graphs whose maximum average degrees are less than four"
-    ],
-    [
-      "Nov 20, 2015",
-      "Korea University Colloquium",
-      "Coloring and list coloring of squares of graphs"
-    ],
-    [
-      "Dec 28, 2015",
-      "3rd Korea Toric Topology Winter Workshop, Gyeongju",
-      "Real toric manifolds over pseudograph associahedra"
-    ],
-    [
-      "May 25, 2016",
-      "Japanese Conference on Combinatorics and its Applications, Kyoto University (plenary)",
-      "Coloring and List coloring of the square of a graph"
-    ],
-    [
-      "Jul 1, 2016",
-      "12th KWMS International Conference, KIAS",
-      "The airport problem with capacity constraints"
-    ],
-    [
-      "Oct 30, 2016",
-      "International Conference on Graph Theory, Combinatorics and Applications, Zhejiang Normal University",
-      "Coloring digraphs having no cycles with two blocks"
-    ],
-    [
-      "Nov 10, 2016",
-      "Inha University Colloquium",
-      "Coloring and orientation of a graph"
-    ],
-    [
-      "Nov 12, 2016",
-      "KSIAM Annual Meeting, Jeju",
-      "Coloring digraphs having no cycles with two blocks"
-    ],
-    [
-      "Dec 19, 2016",
-      "14th KIAS Combinatorics Workshop, Busan",
-      "Coloring digraphs having no cycles with two blocks"
-    ],
-    [
-      "Jul 8, 2017",
-      "NACA2017, Hokkaido",
-      "Weighted information graph games"
-    ],
-    [
-      "Aug 16, 2017",
-      "Combinatorics Workshop, Sungkyunkwan University",
-      "Shellability of a poset from even-subgraphs of a graph"
-    ],
-    [
-      "Aug 27 – Sep 1, 2017",
-      "European Conference on Combinatorics, Graph Theory and Applications, TU Wien",
-      "Shellable posets arising from a multigraph"
-    ],
-    [
-      "Nov 3–5, 2017",
-      "KSIAM Annual Meeting, Special Session on Algebraic Graph Theory",
-      "Weighted safe sets and subgraph component polynomials"
-    ],
-    [
-      "Jan 4–7, 2018",
-      "International Graph Theory Workshop, Ewha Womans University",
-      "Weighted safe sets and network stability"
-    ],
-    [
-      "May 23, 2018",
-      "Japanese Conference on Combinatorics and its Applications, Sendai",
-      "Unavoidable trees in graphs with large star chromatic number"
-    ],
-    [
-      "Jun 15, 2018",
-      "87th KPPY Seminar, Kyungpook National University",
-      "Trees in a graph with large acyclic chromatic number"
-    ],
-    [
-      "Jul 12, 2018",
-      "10th International Colloquium for Graph Theory, Lyon, France",
-      "Incidence choosability of cubic graphs"
-    ],
-    [
-      "Oct 11, 2018",
-      "10th International Symposium on Natural Sciences, Incheon National University",
-      "On toric ideals from signed graphs"
-    ],
-    [
-      "Nov 2–4, 2018",
-      "4th Japan–Sino Symposium on Graph Theory, Combinatorics, and Their Applications, Tokyo University of Science",
-      "Largest 2-regular subgraphs in subcubic graphs"
-    ],
-    [
-      "2018 (date unrecorded)",
-      "SUNY Korea Discrete Mathematics Seminar",
-      "Largest 2-regular subgraphs in subcubic graphs"
-    ],
-    [
-      "Dec 19–22, 2018",
-      "22nd KIAS Combinatorics Workshop, Busan",
-      "On toric ideals from signed graphs"
-    ],
-    [
-      "Jan 9, 2019",
-      "Guangzhou Discrete Mathematics Seminar, Sun Yat-sen University",
-      "Unavoidable subgraphs in a graph with large matching number"
-    ],
-    [
-      "Feb 11–12, 2019",
-      "IBS Workshop on Graph Theory, Daejeon",
-      "On sum-free problem and its generalization"
-    ],
-    [
-      "Apr 26, 2019",
-      "Guangzhou Discrete Mathematics Seminar, Sun Yat-sen University",
-      "On sum-free problem and its generalization"
-    ],
-    [
-      "Apr 29 – May 3, 2019",
-      "Workshop on Structural Graph Theory and Graph Coloring, Sanya",
-      "On 5-star coloring of some sparse graph"
-    ],
-    [
-      "Jun 17–21, 2019",
-      "International Conference on Graph Theory and Combinatorics, Kaohsiung",
-      "On induced saturation problem"
-    ],
-    [
-      "Jun 28, 2019",
-      "Xi'an International Workshop on Graphs and Combinatorics, Northwestern Polytechnical University",
-      "The weighted safe set problem on bipartite graphs"
-    ],
-    [
-      "Oct 31 – Nov 4, 2019",
-      "2nd East Asia Workshop on Extremal and Structural Graph Theory, Jeju",
-      "5-star coloring of some sparse graphs"
-    ],
-    [
-      "Nov 5, 2020",
-      "Bordeaux Graph Seminar (online)",
-      "The strong clique number of a graph with forbidden cycles"
-    ],
-    [
-      "Dec 18, 2020",
-      "Xidian Graph and Network Seminar (online)",
-      "Strong cliques and graphs with forbidden cycles"
-    ],
-    [
-      "Dec 21, 2020",
-      "9th AORC Virtual Workshop",
-      "Graph connectivity in edge-colored graphs"
-    ],
-    [
-      "Apr 1, 2021",
-      "UVic DM Seminar (online), Canada",
-      "The strong clique number of a graph with forbidden cycles"
-    ],
-    [
-      "Jun 25–29, 2021",
-      "5th Xi'an International Workshop on Graph Theory and Combinatorics (online)",
-      "Decomposing planar graphs under degree restriction"
-    ],
-    [
-      "Jul 22, 2021",
-      "SCMS Combinatorics Seminar (online)",
-      "Decomposing planar graphs under degree restriction"
-    ],
-    [
-      "Nov 20, 2021",
-      "Cascadia Combinatorial Feast (online)",
-      "Independent Domination of Regular Graphs"
-    ],
-    [
-      "Feb 3, 2022",
-      "UVic DM Seminar (online), Canada",
-      "A decomposition problem of planar graphs into graphs with degree restriction"
-    ],
-    [
-      "Apr 25, 2022",
-      "IBS Seminar, Daejeon",
-      "Odd coloring of graphs"
-    ],
-    [
-      "May 19, 2022",
-      "Ajou University Colloquium (online)",
-      "Connectivity in edge-colored graphs"
-    ],
-    [
-      "May 28, 2022",
-      "KSIAM Spring Conference, IBS Daejeon",
-      "Odd coloring of graphs"
-    ],
-    [
-      "Jun 15, 2022",
-      "KIAS Combinatorics Workshop, Jeju",
-      "2-limited dominating broadcast on cubic graphs"
-    ],
-    [
-      "Jun 23–26, 2022",
-      "6th Xi'an International Workshop on Graph Theory and Combinatorics (online)",
-      "Odd coloring of graphs"
-    ],
-    [
-      "Jun 1–3, 2023",
-      "28th KIAS Combinatorics Workshop, Jeju",
-      "C₅-coloring of K₄-minor free graphs"
-    ],
-    [
-      "Mar 27–29, 2024",
-      "DMA2024, Hawaii Tokai International College",
-      "Monochromatic connectivity of graphs"
-    ],
-    [
-      "Jun 24–27, 2024",
-      "3rd Korea-China Young Scholar's Symposium on Discrete Mathematics, Jeju",
-      "Monochromatic connectivity in edge-colored graphs"
-    ],
-    [
-      "Jun 29 – Jul 2, 2024",
-      "8th Xi'an International Workshop on Graph Theory and Combinatorics, Xi'an",
-      "Monochromatic connectivity in edge-colored graphs"
-    ],
-    [
-      "Oct 17, 2024",
-      "Seoul National University Mathematics Colloquium",
-      "색과 그래프: 그래프 색칠 문제의 매력과 도전"
-    ],
-    [
-      "Dec 19–21, 2024",
-      "32nd KIAS Combinatorics Workshop, Busan",
-      "Competition graphs and Beyond: Honoring the Contributions of Prof. Suh-Ryung Kim in Graph Theory"
-    ],
-    [
-      "Mar 28–30, 2025",
-      "DMA2025, Okinawa",
-      "Strong odd coloring of graphs"
-    ],
-    [
-      "Apr 24–26, 2025",
-      "Korean Mathematical Society Spring Meeting, KAIST",
-      "Tight upper bounds on the hop domination number of triangle-free graphs"
-    ],
-    [
-      "May 20–23, 2025",
-      "CanaDAM, University of Ottawa",
-      "Obstructions for C₅-colouring of series-parallel graphs"
-    ],
-    [
-      "Jun 20–21, 2025",
-      "Kangwon-Kyungki Mathematical Society Annual Meeting",
-      "C₅-colouring of series-parallel graphs"
-    ],
-    [
-      "Jul 8, 2025",
-      "Northwestern Polytechnical University Seminar",
-      "C₅-colouring of series-parallel graphs"
-    ],
-    [
-      "Mar 16, 2026",
-      "DMA2026, Matsue, Japan",
-      "On Alon-Tarsi orientations of sparse graphs"
-    ],
-    [
-      "Jun 24, 2026",
-      "SIAM DM26, San Diego",
-      "On 2-Connected Graphs Avoiding Cycles of Length Divisible by 4"
-    ],
-    [
-      "Oct 31, 2026",
-      "36th KMS Symposium on Mathematics Education, GIST, Gwangju (designated discussant)",
-      "이공계 기초학력 저하와 고교-대학 수학교육의 과제"
-    ],
-    [
-      "Dec 2, 2026",
-      "SNU College of Education 교상포럼",
-      "그래프이론 연구와 수학교육 사이의 질문들"
-    ]
+    {
+      "key": "talk-001",
+      "date": "Feb 11, 2009",
+      "event": "6th Japan–Korea Workshop on Algebra and Combinatorics / 1st Kumjung Seminar, Pusan National University",
+      "title": "Balancedness of integer edge covering games",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-002",
+      "date": "Mar 3, 2009",
+      "event": "40th Southeastern International Conference on Combinatorics, Graph Theory, and Computing, Florida Atlantic University",
+      "title": "Cycles and p-competition graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-003",
+      "date": "Mar 20, 2009",
+      "event": "NIMS Hot Topic Workshop ‘Discovering Patterns in Biology’, Gyeongju (poster)",
+      "title": "Cycles and p-competition graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-004",
+      "date": "Apr 25, 2009",
+      "event": "Korean Mathematical Society Spring Meeting, Ajou University",
+      "title": "The competition numbers of Hamming graphs (in Korean)",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-005",
+      "date": "Aug 20, 2009",
+      "event": "Combinatorics Workshop, KAIST",
+      "title": "A dice rolling game on a set of toruses",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-006",
+      "date": "Aug 23, 2009",
+      "event": "Waseda Game Theory Workshop, Waseda University, Japan",
+      "title": "Monotonicity and fair-ranking properties of a core selection for TU games",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-007",
+      "date": "Nov 28, 2009",
+      "event": "35th PNU–PMI Algebraic Combinatorics, POSTECH",
+      "title": "Variants of competition graphs of doubly partial orders",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-008",
+      "date": "Dec 18, 2009",
+      "event": "Joint Meeting of KMS and AMS, Ewha Womans University",
+      "title": "A gap between everyday logic and formal logic",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-009",
+      "date": "Jun 12, 2010",
+      "event": "Korean Econometric Society, Sungkyunkwan University",
+      "title": "Population solidarity, population fair-ranking, and the egalitarian value (in Korean)",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-010",
+      "date": "Jul 13, 2010",
+      "event": "Algebraic Geometric Combinatorics Conference, Gyeongju",
+      "title": "On the cores of games arising from integer edge covering functions of graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-011",
+      "date": "Aug 20, 2010",
+      "event": "Combinatorics Workshop, Yeungnam University",
+      "title": "The competition numbers of circulant graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-012",
+      "date": "Aug 24, 2010",
+      "event": "Chinese Game Theory and Experimental Economics Association, University of International Business and Economics, China",
+      "title": "Fair-ranking property of a core selection and the Shapley value",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-013",
+      "date": "Jan 24, 2011",
+      "event": "9th Japan–Korea Algebra and Combinatorics Workshop, Tohoku University",
+      "title": "On Opsut’s conjecture for hypercompetition numbers of hypergraphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-014",
+      "date": "Apr 30, 2011",
+      "event": "Korean Mathematical Society Spring Meeting, Korea University",
+      "title": "The competition number of a graph and the dimension of its hole space",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-015",
+      "date": "Aug 17, 2011",
+      "event": "Combinatorics Workshop, Kangwon University",
+      "title": "The competition number of a graph and the dimension of its hole space",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-016",
+      "date": "Feb 13, 2012",
+      "event": "DIMACS/CCICADA Interdisciplinary Seminar Series, Rutgers University",
+      "title": "Recent results on competition graphs and competition numbers",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-017",
+      "date": "Jun 20, 2012",
+      "event": "SIAM Conference on Discrete Mathematics, Dalhousie University",
+      "title": "The competition graphs of powers of digraphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-018",
+      "date": "Nov 20, 2012",
+      "event": "Discrete Mathematics Seminar, Rutgers University",
+      "title": "A matrix sequence {Γ(A^m)} may converge even if the matrix A is not primitive",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-019",
+      "date": "Mar 23, 2013",
+      "event": "55th KPPY Combinatorics Seminar, Yeungnam University",
+      "title": "The hypercompetition number of a hypergraph",
+      "role": "invited"
+    },
+    {
+      "key": "talk-020",
+      "date": "Apr 2, 2013",
+      "event": "NIMS Seminar",
+      "title": "Shapley value and core of cooperative TU games, and fair-ranking principles",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-021",
+      "date": "Jun 21, 2013",
+      "event": "10th KWMS International Conference, KIAS",
+      "title": "Coloring of the square of Kneser graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-022",
+      "date": "Jul 3, 2013",
+      "event": "Asian Mathematical Conference, Busan",
+      "title": "Elimination procedure of the hypercompetition number of a hypergraph",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-023",
+      "date": "Sep 11, 2013",
+      "event": "Graph Theory Conference in honor of Yoshimi Egawa, Tokyo University of Science",
+      "title": "Counterexamples to the List Square Coloring Conjecture",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-024",
+      "date": "Oct 16, 2013",
+      "event": "KAIST Discrete Mathematics Seminar",
+      "title": "Counterexamples to the List Square Coloring Conjecture",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-025",
+      "date": "Jan 24, 2014",
+      "event": "12th Korea–Japan Workshop on Algebra and Combinatorics, KAIST",
+      "title": "Chromatic-choosability of the power of graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-026",
+      "date": "Mar 6, 2014",
+      "event": "3rd KIAS Combinatorics Workshop",
+      "title": "Coloring of the square of Kneser graphs",
+      "role": "invited"
+    },
+    {
+      "key": "talk-027",
+      "date": "Apr 4–6, 2014",
+      "event": "Enumerative Combinatorics School, NIMS",
+      "title": "List coloring of graphs and Alon-Tarsi’s Theorem",
+      "role": "invited"
+    },
+    {
+      "key": "talk-028",
+      "date": "Jun 12, 2014",
+      "event": "Ajou University Colloquium",
+      "title": "Coloring and list coloring of squares of graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-029",
+      "date": "Jul 2, 2014",
+      "event": "MYNT 2014, Gyeongju",
+      "title": "Coloring and list coloring of squares of graphs",
+      "role": "invited"
+    },
+    {
+      "key": "talk-030",
+      "date": "Aug 5, 2014",
+      "event": "ICM Satellite Conference on Extremal and Structural Graph Theory, Gyeongju",
+      "title": "Bipartite graphs whose squares are not chromatic-choosable",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-031",
+      "date": "Aug 9, 2014",
+      "event": "ILAS 2014, Sungkyunkwan University",
+      "title": "Matrix decomposition induced by competition-realizable graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-032",
+      "date": "Oct 25, 2014",
+      "event": "KMS Annual Meeting, Yonsei University",
+      "title": "Bipartite graphs whose squares are not chromatic-choosable",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-033",
+      "date": "Oct 31, 2014",
+      "event": "Combinatorics Workshop, Ajou University",
+      "title": "Coloring square of graphs",
+      "role": "invited"
+    },
+    {
+      "key": "talk-034",
+      "date": "Apr 25, 2015",
+      "event": "KMS Spring Meeting, Pusan National University",
+      "title": "On the List Square Coloring Conjecture",
+      "role": "invited"
+    },
+    {
+      "key": "talk-035",
+      "date": "Jul 3, 2015",
+      "event": "11th KWMS International Conference, KAIST",
+      "title": "Coloring of the squares of graphs whose maximum average degrees are less than four",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-036",
+      "date": "Nov 20, 2015",
+      "event": "Korea University Colloquium",
+      "title": "Coloring and list coloring of squares of graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-037",
+      "date": "Dec 28, 2015",
+      "event": "3rd Korea Toric Topology Winter Workshop, Gyeongju",
+      "title": "Real toric manifolds over pseudograph associahedra",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-038",
+      "date": "May 25, 2016",
+      "event": "Japanese Conference on Combinatorics and its Applications, Kyoto University",
+      "title": "Coloring and List coloring of the square of a graph",
+      "role": "plenary"
+    },
+    {
+      "key": "talk-039",
+      "date": "Jul 1, 2016",
+      "event": "12th KWMS International Conference, KIAS",
+      "title": "The airport problem with capacity constraints",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-040",
+      "date": "Oct 30, 2016",
+      "event": "International Conference on Graph Theory, Combinatorics and Applications, Zhejiang Normal University",
+      "title": "Coloring digraphs having no cycles with two blocks",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-041",
+      "date": "Nov 10, 2016",
+      "event": "Inha University Colloquium",
+      "title": "Coloring and orientation of a graph",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-042",
+      "date": "Nov 12, 2016",
+      "event": "KSIAM Annual Meeting, Jeju",
+      "title": "Coloring digraphs having no cycles with two blocks",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-043",
+      "date": "Dec 19, 2016",
+      "event": "14th KIAS Combinatorics Workshop, Busan",
+      "title": "Coloring digraphs having no cycles with two blocks",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-044",
+      "date": "Jul 8, 2017",
+      "event": "NACA2017, Hokkaido",
+      "title": "Weighted information graph games",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-045",
+      "date": "Aug 16, 2017",
+      "event": "Combinatorics Workshop, Sungkyunkwan University",
+      "title": "Shellability of a poset from even-subgraphs of a graph",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-046",
+      "date": "Aug 27 – Sep 1, 2017",
+      "event": "European Conference on Combinatorics, Graph Theory and Applications, TU Wien",
+      "title": "Shellable posets arising from a multigraph",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-047",
+      "date": "Nov 3–5, 2017",
+      "event": "KSIAM Annual Meeting, Special Session on Algebraic Graph Theory",
+      "title": "Weighted safe sets and subgraph component polynomials",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-048",
+      "date": "Jan 4–7, 2018",
+      "event": "International Graph Theory Workshop, Ewha Womans University",
+      "title": "Weighted safe sets and network stability",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-049",
+      "date": "May 23, 2018",
+      "event": "Japanese Conference on Combinatorics and its Applications, Sendai",
+      "title": "Unavoidable trees in graphs with large star chromatic number",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-050",
+      "date": "Jun 15, 2018",
+      "event": "87th KPPY Seminar, Kyungpook National University",
+      "title": "Trees in a graph with large acyclic chromatic number",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-051",
+      "date": "Jul 12, 2018",
+      "event": "10th International Colloquium for Graph Theory, Lyon, France",
+      "title": "Incidence choosability of cubic graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-052",
+      "date": "Oct 11, 2018",
+      "event": "10th International Symposium on Natural Sciences, Incheon National University",
+      "title": "On toric ideals from signed graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-053",
+      "date": "Nov 2–4, 2018",
+      "event": "4th Japan–Sino Symposium on Graph Theory, Combinatorics, and Their Applications, Tokyo University of Science",
+      "title": "Largest 2-regular subgraphs in subcubic graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-054",
+      "date": "2018 (date unrecorded)",
+      "event": "SUNY Korea Discrete Mathematics Seminar",
+      "title": "Largest 2-regular subgraphs in subcubic graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-055",
+      "date": "Dec 19–22, 2018",
+      "event": "22nd KIAS Combinatorics Workshop, Busan",
+      "title": "On toric ideals from signed graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-056",
+      "date": "Jan 9, 2019",
+      "event": "Guangzhou Discrete Mathematics Seminar, Sun Yat-sen University",
+      "title": "Unavoidable subgraphs in a graph with large matching number",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-057",
+      "date": "Feb 11–12, 2019",
+      "event": "IBS Workshop on Graph Theory, Daejeon",
+      "title": "On sum-free problem and its generalization",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-058",
+      "date": "Apr 26, 2019",
+      "event": "Guangzhou Discrete Mathematics Seminar, Sun Yat-sen University",
+      "title": "On sum-free problem and its generalization",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-059",
+      "date": "Apr 29 – May 3, 2019",
+      "event": "Workshop on Structural Graph Theory and Graph Coloring, Sanya",
+      "title": "On 5-star coloring of some sparse graph",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-060",
+      "date": "Jun 17–21, 2019",
+      "event": "International Conference on Graph Theory and Combinatorics, Kaohsiung",
+      "title": "On induced saturation problem",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-061",
+      "date": "Jun 28, 2019",
+      "event": "Xi'an International Workshop on Graphs and Combinatorics, Northwestern Polytechnical University",
+      "title": "The weighted safe set problem on bipartite graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-062",
+      "date": "Oct 31 – Nov 4, 2019",
+      "event": "2nd East Asia Workshop on Extremal and Structural Graph Theory, Jeju",
+      "title": "5-star coloring of some sparse graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-063",
+      "date": "Nov 5, 2020",
+      "event": "Bordeaux Graph Seminar (online)",
+      "title": "The strong clique number of a graph with forbidden cycles",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-064",
+      "date": "Dec 18, 2020",
+      "event": "Xidian Graph and Network Seminar (online)",
+      "title": "Strong cliques and graphs with forbidden cycles",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-065",
+      "date": "Dec 21, 2020",
+      "event": "9th AORC Virtual Workshop",
+      "title": "Graph connectivity in edge-colored graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-066",
+      "date": "Apr 1, 2021",
+      "event": "UVic DM Seminar (online), Canada",
+      "title": "The strong clique number of a graph with forbidden cycles",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-067",
+      "date": "Jun 25–29, 2021",
+      "event": "5th Xi'an International Workshop on Graph Theory and Combinatorics (online)",
+      "title": "Decomposing planar graphs under degree restriction",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-068",
+      "date": "Jul 22, 2021",
+      "event": "SCMS Combinatorics Seminar (online)",
+      "title": "Decomposing planar graphs under degree restriction",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-069",
+      "date": "Nov 20, 2021",
+      "event": "Cascadia Combinatorial Feast (online)",
+      "title": "Independent Domination of Regular Graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-070",
+      "date": "Feb 3, 2022",
+      "event": "UVic DM Seminar (online), Canada",
+      "title": "A decomposition problem of planar graphs into graphs with degree restriction",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-071",
+      "date": "Apr 25, 2022",
+      "event": "IBS Seminar, Daejeon",
+      "title": "Odd coloring of graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-072",
+      "date": "May 19, 2022",
+      "event": "Ajou University Colloquium (online)",
+      "title": "Connectivity in edge-colored graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-073",
+      "date": "May 28, 2022",
+      "event": "KSIAM Spring Conference, IBS Daejeon",
+      "title": "Odd coloring of graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-074",
+      "date": "Jun 15, 2022",
+      "event": "KIAS Combinatorics Workshop, Jeju",
+      "title": "2-limited dominating broadcast on cubic graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-075",
+      "date": "Jun 23–26, 2022",
+      "event": "6th Xi'an International Workshop on Graph Theory and Combinatorics (online)",
+      "title": "Odd coloring of graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-076",
+      "date": "Jun 1–3, 2023",
+      "event": "28th KIAS Combinatorics Workshop, Jeju",
+      "title": "C₅-coloring of K₄-minor free graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-077",
+      "date": "Mar 27–29, 2024",
+      "event": "DMA2024, Hawaii Tokai International College",
+      "title": "Monochromatic connectivity of graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-078",
+      "date": "Jun 24–27, 2024",
+      "event": "3rd Korea-China Young Scholar's Symposium on Discrete Mathematics, Jeju",
+      "title": "Monochromatic connectivity in edge-colored graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-079",
+      "date": "Jun 29 – Jul 2, 2024",
+      "event": "8th Xi'an International Workshop on Graph Theory and Combinatorics, Xi'an",
+      "title": "Monochromatic connectivity in edge-colored graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-080",
+      "date": "Oct 17, 2024",
+      "event": "Seoul National University Mathematics Colloquium",
+      "title": "색과 그래프: 그래프 색칠 문제의 매력과 도전",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-081",
+      "date": "Dec 19–21, 2024",
+      "event": "32nd KIAS Combinatorics Workshop, Busan",
+      "title": "Competition graphs and Beyond: Honoring the Contributions of Prof. Suh-Ryung Kim in Graph Theory",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-082",
+      "date": "Mar 28–30, 2025",
+      "event": "DMA2025, Okinawa",
+      "title": "Strong odd coloring of graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-083",
+      "date": "Apr 24–26, 2025",
+      "event": "Korean Mathematical Society Spring Meeting, KAIST",
+      "title": "Tight upper bounds on the hop domination number of triangle-free graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-084",
+      "date": "May 20–23, 2025",
+      "event": "CanaDAM, University of Ottawa",
+      "title": "Obstructions for C₅-colouring of series-parallel graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-085",
+      "date": "Jun 20–21, 2025",
+      "event": "Kangwon-Kyungki Mathematical Society Annual Meeting",
+      "title": "C₅-colouring of series-parallel graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-086",
+      "date": "Jul 8, 2025",
+      "event": "Northwestern Polytechnical University Seminar",
+      "title": "C₅-colouring of series-parallel graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-087",
+      "date": "Mar 16, 2026",
+      "event": "DMA2026, Matsue, Japan",
+      "title": "On Alon-Tarsi orientations of sparse graphs",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-088",
+      "date": "Jun 24, 2026",
+      "event": "SIAM DM26, San Diego",
+      "title": "On 2-Connected Graphs Avoiding Cycles of Length Divisible by 4",
+      "role": "speaker"
+    },
+    {
+      "key": "talk-089",
+      "date": "Oct 31, 2026",
+      "event": "36th KMS Symposium on Mathematics Education, GIST, Gwangju",
+      "title": "이공계 기초학력 저하와 고교-대학 수학교육의 과제",
+      "role": "designated-discussant"
+    },
+    {
+      "key": "talk-090",
+      "date": "Dec 2, 2026",
+      "event": "SNU College of Education 교상포럼",
+      "title": "그래프이론 연구와 수학교육 사이의 질문들",
+      "role": "speaker"
+    }
+  ],
+  "institutions": [
+    {
+      "key": "snu",
+      "name": "Seoul National University"
+    },
+    {
+      "key": "ajou",
+      "name": "Ajou University"
+    }
+  ],
+  "studentInstitutionKey": "snu",
+  "people": [
+    {
+      "key": "person-001",
+      "name": "장규성"
+    },
+    {
+      "key": "person-002",
+      "name": "정지윤"
+    },
+    {
+      "key": "person-003",
+      "name": "허원주"
+    },
+    {
+      "key": "person-004",
+      "name": "김동건"
+    },
+    {
+      "key": "person-005",
+      "name": "김형준"
+    },
+    {
+      "key": "person-006",
+      "name": "Taehee Hong (홍태희)",
+      "aliases": [
+        "Taehee Hong",
+        "홍태희"
+      ]
+    },
+    {
+      "key": "person-007",
+      "name": "Myungho Choi (최명호)",
+      "aliases": [
+        "Myungho Choi",
+        "최명호"
+      ]
+    },
+    {
+      "key": "person-008",
+      "name": "Hyemin Kwon (권혜민)",
+      "aliases": [
+        "Hyemin Kwon",
+        "권혜민"
+      ]
+    },
+    {
+      "key": "person-009",
+      "name": "Hyungjune Seo (서형준)",
+      "aliases": [
+        "Hyungjune Seo",
+        "서형준"
+      ]
+    },
+    {
+      "key": "person-010",
+      "name": "Sungsik Kang (강성식)",
+      "aliases": [
+        "Sungsik Kang",
+        "강성식"
+      ]
+    },
+    {
+      "key": "person-011",
+      "name": "Jaehyun Kim (김재현)",
+      "aliases": [
+        "Jaehyun Kim",
+        "김재현"
+      ]
+    }
+  ],
+  "enrollments": [
+    {
+      "key": "enrollment-001",
+      "personKey": "person-001",
+      "institutionKey": "snu",
+      "degree": "masters",
+      "status": "current",
+      "startDate": "2026-03",
+      "endDate": null,
+      "thesisTitle": null
+    },
+    {
+      "key": "enrollment-002",
+      "personKey": "person-002",
+      "institutionKey": "snu",
+      "degree": "masters",
+      "status": "current",
+      "startDate": "2026-03",
+      "endDate": null,
+      "thesisTitle": null
+    },
+    {
+      "key": "enrollment-003",
+      "personKey": "person-003",
+      "institutionKey": "snu",
+      "degree": "masters",
+      "status": "current",
+      "startDate": "2026-03",
+      "endDate": null,
+      "thesisTitle": null
+    },
+    {
+      "key": "enrollment-004",
+      "personKey": "person-004",
+      "institutionKey": "snu",
+      "degree": "masters",
+      "status": "current",
+      "startDate": "2026-09",
+      "endDate": null,
+      "thesisTitle": null
+    },
+    {
+      "key": "enrollment-005",
+      "personKey": "person-005",
+      "institutionKey": "snu",
+      "degree": "masters",
+      "status": "current",
+      "startDate": "2026-09",
+      "endDate": null,
+      "thesisTitle": null
+    },
+    {
+      "key": "enrollment-006",
+      "personKey": "person-006",
+      "institutionKey": "snu",
+      "degree": "doctoral",
+      "status": "current",
+      "startDate": "2025-09",
+      "endDate": null,
+      "thesisTitle": null,
+      "note": "Previously a doctoral student of Suh-Ryung Kim."
+    },
+    {
+      "key": "enrollment-007",
+      "personKey": "person-008",
+      "institutionKey": "ajou",
+      "degree": "doctoral",
+      "status": "graduated",
+      "startDate": null,
+      "endDate": "2024",
+      "thesisTitle": "Relaxations of square coloring"
+    },
+    {
+      "key": "enrollment-008",
+      "personKey": "person-009",
+      "institutionKey": "ajou",
+      "degree": "masters",
+      "status": "graduated",
+      "startDate": null,
+      "endDate": "2022",
+      "thesisTitle": "A study on partitioning planar graphs without 4-cycles and 5-cycles"
+    },
+    {
+      "key": "enrollment-009",
+      "personKey": "person-010",
+      "institutionKey": "ajou",
+      "degree": "masters",
+      "status": "graduated",
+      "startDate": null,
+      "endDate": "2019",
+      "thesisTitle": "A study on list incidence coloring of cubic graphs"
+    },
+    {
+      "key": "enrollment-010",
+      "personKey": "person-011",
+      "institutionKey": "ajou",
+      "degree": "masters",
+      "status": "graduated",
+      "startDate": null,
+      "endDate": "2018",
+      "thesisTitle": "On interval edge-coloring problem in hypergraphs"
+    }
+  ],
+  "projectMemberships": [
+    {
+      "key": "project-membership-001",
+      "personKey": "person-007",
+      "institutionKey": "snu",
+      "status": "active",
+      "startDate": "2026-03",
+      "endDate": null
+    },
+    {
+      "key": "project-membership-002",
+      "personKey": "person-008",
+      "institutionKey": "snu",
+      "status": "active",
+      "startDate": "2026-09",
+      "endDate": null
+    }
   ]
 }

@@ -72,7 +72,8 @@ jobs:
           data = json.loads(re.search(r'<script id="site-data" type="application/json">(.*?)</script>', html, re.S)[1])
           (root / 'baseline-data.json').write_text(json.dumps(data, ensure_ascii=False))
           PY
-          node scripts/build.mjs --data "$RUNNER_TEMP/baseline-data.json" --out-dir "$RUNNER_TEMP/comparison-site"
+          node scripts/migrate-legacy-data.mjs "$RUNNER_TEMP/baseline-data.json" "$RUNNER_TEMP/baseline-data-v2.json"
+          node scripts/build.mjs --data "$RUNNER_TEMP/baseline-data-v2.json" --out-dir "$RUNNER_TEMP/comparison-site"
 
       - name: Preserve desktop, mobile and Full/Short CV output
         run: |

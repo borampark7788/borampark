@@ -16,11 +16,13 @@ consistent so a fix or new paper cannot reach only one page.
 | `data/site.json` | Publications, author profiles, appointments, grants, students, activities, talks, and Short CV selections |
 | `data/sources.md` | Public source references and verification notes for activity updates |
 | `src/site.js` | Shared filtering, routing, rendering, citations, CV, and existing visitor-statistics behavior |
+| `src/content-model.js` | Shared presentation of dates, degrees, and presentation roles |
 | `src/styles.css` | Existing screen, mobile, and print styles |
 | `src/template.html` | Shared page markup and site metadata |
 | `snu-logo.png` | Verified SNU blue emblem for the first-page printed CV header |
 | `scripts/build.mjs` | Generate the five entry points and parse delivered JavaScript |
 | `scripts/validate-data.mjs` | Validate the data contract before writing any generated page |
+| `scripts/migrate-legacy-data.mjs` | One-time schema migration and immutable test-baseline adaptation; not an ordinary update command |
 | `tests/data.test.mjs` | Invalid-data, generated-page, safe-embedding, and future-update regressions |
 | `tests/browser.py` | Real-browser interaction, responsive, CV, and future-update regressions |
 
@@ -29,6 +31,12 @@ contains its own complete CSS, application script, and JSON data. No server, bui
 framework, data request, or runtime dependency is needed to view the site. This
 keeps the existing deployment model and avoids a cached HTML page requesting an
 incompatible version of its script or data.
+
+The current data contract is **schema 2**. Frequently updated records use named
+fields and stable keys. Student identity, university, degree status, and project
+participation are separate, linked records. Unknown fields, broken references,
+duplicate identities, and contradictory state fail validation before deployment.
+See [the maintenance guide](docs/maintenance.md) for precise update procedures.
 
 ## Build and checks
 
@@ -165,10 +173,10 @@ The following mapping defines the existing update destinations:
 | Mathematics paper or preprint | `papers` | Publications; published/accepted mathematics counts also feed Home | Full and Full without Talks; selected published/accepted papers in Short |
 | Mathematics-education article or textbook | `education`, `textbooks` | Education | Existing education-publication section in all three variants |
 | Appointments, education, awards, editorial or academic service | Corresponding named arrays | Academic Profile | Existing shared sections in all three variants |
-| Research grant | `grants` | CV | All grants in both Full variants; first grant in Short |
+| Research grant | `grants` | CV | All grants in both Full variants; none in Short |
 | Organized seminar, conference, or workshop | `seminarSeries`, `conferences`, `miniWorkshops` | Academic Profile and CV | Both Full variants; omitted from Short under the existing rule |
 | Presentation | `talks` | CV's existing Presentations section | Full only |
-| Student, project member, or alumnus | `students`, `alumni` | Education | No student sections in the current CV variants |
+| Student, project member, or alumnus | `people`, `enrollments`, `projectMemberships`, `institutions` | Education, with alumni grouped by university | No student sections in the current CV variants |
 
 Full CV derives from the same records as the website, includes all mathematics
 papers and the existing education-publication sections, and retains the existing
@@ -190,10 +198,10 @@ third-party image request. Do not redraw or generate a replacement emblem.
 Short CV derives from the same records but retains its existing selection rules:
 
 - Published mathematics papers referenced by `shortPublicationIds`.
-- The first grant in `grants`.
 - The current shared research, education, appointments, awards, editorial and
   academic-service sections, and mathematics-education publications.
 - The existing omission of the long organized-events and presentations lists.
+- No research-grant or selected-research-support section.
 
 The selection is curated during maintenance; the page does not run an AI ranking
 service. When asked to add a paper or research activity, review the Short CV
@@ -205,17 +213,23 @@ directly from shared records wherever the record is included.
 
 ## Student and alumni maintenance
 
-`students` and `alumni` supply the Education page. None of the three CV variants
-currently contains student sections. Update a student's current group and alumni
-record together when their degree status changes; review both views for missing
-or unintended duplicate entries. Keep legitimate project-member affiliations.
+Each person has one identity record in `people`. Their degree records live in
+`enrollments`; project roles live separately in `projectMemberships`. References
+to `institutions` provide the correct university label. Current students and
+graduates are views of the same enrollment, so graduation does not require moving
+or copying a row between separate lists. An SNU graduate automatically appears
+under SNU, while existing Ajou graduates remain under Ajou. Empty university
+groups are omitted.
 
-The current alumni section has an `Ajou University` label in `src/template.html`.
-A future SNU graduate must not be appended under that label without reviewing
-and correcting the institutional attribution. This is a known maintenance
-constraint of the present array structure, not an automatic school-classification
-feature. More explicit student/activity objects and selection keys remain
-possible future structural improvements; the existing display rules are retained.
+Ending a project role does not remove the person's degree history. Graduating
+does not end an independent project role. Use an explicit status and dates at the
+precision actually known; leave an unverified thesis title null. None of the
+three CV variants contains student sections. See `docs/maintenance.md` for fields,
+identity matching, thesis verification, and examples using synthetic people.
+
+The migration preserves existing names, dates, titles, affiliations, and order.
+It does not apply hypothetical examples supplied while discussing maintenance.
+Do not run the legacy migration again on current data: keys are permanent.
 
 ## Release verification
 
@@ -224,7 +238,9 @@ The required checks include all years 2009–2026 (and newly added years), both
 desktop/mobile layouts, and all three CV variants. Full CV without Talks must
 omit only Presentations; test switching among all three print buttons so one
 selection cannot affect the next output. Test future publication/activity
-fixtures against the mapping above. The empty year 2024 is
+fixtures and a synthetic student's degree/project lifecycle against the mapping
+above. Short must omit every grant while both Full variants retain all grants.
+The empty year 2024 is
 expected to have a disabled timeline button.
 
 For the authorized PDF refinements, compare the old and new text and ordering,
