@@ -1,0 +1,16 @@
+# Dependencies and local browser/test state are never part of the deployed site.
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.cache/
+test-results/
+playwright-report/
+browser-results/
+browser-baseline/
+browser-current/
+baseline-screens/
+current-screens/
+*.log

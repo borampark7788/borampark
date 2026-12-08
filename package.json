@@ -1,0 +1,13 @@
+{
+  "name": "borampark-academic-site",
+  "private": true,
+  "type": "module",
+  "description": "A static academic website with one source of data and verified generated pages.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test tests/data.test.mjs && node scripts/build.mjs --check",
+    "test:browser": "python tests/browser.py"
+  }
+}

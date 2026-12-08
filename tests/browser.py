@@ -1,0 +1,508 @@
+#!/usr/bin/env python3
+"""Exercise the public UI in Chromium; no live visitor counts or external writes.
+
+python tests/browser.py
+python tests/browser.py capture --site ../baseline --output ../browser-baseline
+python tests/browser.py compare --reference ../browser-baseline --output ../browser-current
+
+Requires Python Playwright and Chromium. Set CHROMIUM_EXECUTABLE if needed.
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import copy
+import functools
+import hashlib
+import http.server
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import threading
+from urllib.parse import parse_qs, urlparse
+
+from playwright.sync_api import sync_playwright, expect
+
+
+PAGES = {
+    "home": "/",
+    "publications": "/publications.html",
+    "profile": "/profile.html",
+    "education": "/education.html",
+    "cv": "/cv.html",
+}
+VIEWPORTS = {"desktop": {"width": 1280, "height": 900}, "mobile": {"width": 390, "height": 844}}
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+@contextlib.contextmanager
+def serve(directory):
+    server = http.server.ThreadingHTTPServer(
+        ("127.0.0.1", 0), functools.partial(QuietHandler, directory=str(directory))
+    )
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{server.server_port}"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+
+def dataset(site):
+    html = (site / "index.html").read_text()
+    embedded = re.search(r'<script\b(?=[^>]*\bid="site-data")(?=[^>]*\btype="application/json")[^>]*>(.*?)</script>', html, re.S)
+    if embedded:
+        return json.loads(embedded[1])
+    for name in ("data/site.json", "data/site-data.json", "src/data.json", "src/site-data.json"):
+        source = site / name
+        if source.exists():
+            return json.loads(source.read_text())
+    raise AssertionError("No site dataset found")
+
+
+def configure(context):
+    # Keep every test local. Known external images/services have deterministic
+    # fixtures so provider outages cannot change screenshots or visitor counts.
+    context.route("**/*", lambda route: route.continue_()
+                  if urlparse(route.request.url).hostname in ("127.0.0.1", "localhost")
+                  else route.abort())
+    context.route("https://www.swarmchestrate.eu/wp-content/uploads/2024/08/SNU_logo_1024_768.png", lambda route: route.fulfill(
+        status=200, content_type="image/svg+xml",
+        body='<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768"><circle cx="512" cy="384" r="300" fill="none" stroke="#003876" stroke-width="32"/></svg>'
+    ))
+    context.route("https://hitscounter.dev/api/hit?*", lambda route: route.fulfill(
+        status=200, content_type="image/svg+xml",
+        body='<svg xmlns="http://www.w3.org/2000/svg" width="120" height="20"><rect width="120" height="20" fill="#003876"/></svg>'
+    ))
+    context.route("https://hitscounter.dev/api/history?*", lambda route: route.fulfill(
+        status=200, content_type="application/json", body=json.dumps({
+            "total_hits": 12,
+            "history": [{"hit_date": "2026-12-01", "hit_count": 5}, {"hit_date": "2026-11-30", "hit_count": 7}],
+        })
+    ))
+    context.add_init_script("""window.__printed=[]; window.print=()=>{
+      window.__printed.push({short:document.getElementById('cv').classList.contains('short-cv'),
+        html:document.getElementById('cv-print-content').innerHTML,
+        text:document.getElementById('cv-print-content').innerText});
+    };""")
+
+
+def visit(page, base, path):
+    page.goto(base + path, wait_until="networkidle")
+    expect(page.locator(".page:visible")).to_have_count(1)
+
+
+def keys(page):
+    return page.locator("#paper-list [data-bib]").evaluate_all("els=>els.map(e=>e.dataset.bib)")
+
+
+def assert_papers(page, records):
+    actual = keys(page)
+    expected = [p["key"] for p in records]
+    assert len(actual) == len(expected), f"paper count: {len(actual)} != {len(expected)}; {page.url}"
+    assert len(actual) == len(set(actual)), "duplicate publications"
+    assert set(actual) == set(expected), f"publication selection differs: {set(actual)^set(expected)}"
+
+
+def assert_year(page, data, year):
+    expect(page.locator("#publications")).to_be_visible()
+    expect(page.locator("#paper-list .year-filter-note")).to_contain_text(f"Year: {year}")
+    assert_papers(page, [p for p in data["papers"] if p["id"] is not None and p["year"] == year])
+    assert page.locator('#status [data-status="Published / accepted"]').get_attribute("aria-pressed") == "true"
+
+
+def capture(browser, site, base, output, baseline=False):
+    output.mkdir(parents=True, exist_ok=True)
+    result = {}
+    for viewport_name, viewport in VIEWPORTS.items():
+        context = browser.new_context(viewport=viewport, device_scale_factor=1, reduced_motion="reduce")
+        configure(context)
+        page = context.new_page()
+        for name, path in PAGES.items():
+            # The historical publications.html is broken; use the working home
+            # document's existing hash route to record its intended visual design.
+            visit(page, base, ("/#" + name if name != "home" else "/") if baseline else path)
+            expect(page.locator(f"#{name}")).to_be_visible()
+            page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+            page.screenshot(path=str(output / f"{viewport_name}-{name}.png"), full_page=True, animations="disabled")
+            result[f"{viewport_name}-{name}"] = page.locator(f"#{name}").evaluate("e=>({text:e.innerText,html:e.innerHTML})")
+            if name == "cv":
+                page.locator("#short-cv").click()
+                result[f"{viewport_name}-cv-short-print"] = page.evaluate("window.__printed.at(-1)")
+                if viewport_name == "desktop":
+                    page.pdf(path=str(output / "cv-short.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
+                page.locator("#full-cv").click()
+                result[f"{viewport_name}-cv-full-print"] = page.evaluate("window.__printed.at(-1)")
+                if viewport_name == "desktop":
+                    page.pdf(path=str(output / "cv-full.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
+        context.close()
+    (output / "content.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
+    return result
+
+
+def compare_capture(current, reference, output):
+    from PIL import Image, ImageChops
+    import fitz
+    baseline = json.loads((reference / "content.json").read_text())
+    comparisons, failures = [], []
+    for name, value in current.items():
+        original = baseline[name]
+        # DOM may change structurally, but text and print content remain invariant.
+        if value["text"] != original["text"]:
+            failures.append(f"Visible content changed: {name}")
+        picture = output / f"{name}.png"
+        if not picture.exists():
+            continue
+        before = Image.open(reference / picture.name).convert("RGB")
+        after = Image.open(picture).convert("RGB")
+        if before.size != after.size:
+            failures.append(f"Layout dimensions changed: {name}: {before.size} -> {after.size}")
+            comparisons.append({"page": name, "before_size": before.size, "after_size": after.size, "identical_pixels": False})
+            continue
+        diff = ImageChops.difference(before, after)
+        bounds = diff.getbbox()
+        if bounds:
+            diff.save(output / f"{name}-diff.png")
+            failures.append(f"Visible pixels changed: {name}: {bounds}")
+        comparisons.append({"page": name, "size": after.size, "identical_pixels": bounds is None, "difference_bounds": bounds})
+    for kind in ("full", "short"):
+        def pdf_summary(path):
+            with fitz.open(path) as document:
+                return [{"text": page.get_text(), "size": tuple(page.rect),
+                         "render_sha256": hashlib.sha256(page.get_pixmap().samples).hexdigest()} for page in document]
+        before = pdf_summary(reference / f"cv-{kind}.pdf")
+        after = pdf_summary(output / f"cv-{kind}.pdf")
+        same = before == after
+        comparisons.append({"print": kind, "before_pages": len(before), "after_pages": len(after), "identical_content_and_render": same})
+        if not same:
+            failures.append(f"{kind.title()} CV PDF content, pagination or rendering changed")
+    (output / "comparison.json").write_text(json.dumps(comparisons, indent=2))
+    assert not failures, "; ".join(failures)
+    return comparisons
+
+
+def regression(browser, site, base, output):
+    data = dataset(site)
+    output.mkdir(parents=True, exist_ok=True)
+    papers = data["papers"]
+    published = [p for p in papers if p["id"] is not None]
+    preprints = [p for p in papers if p["id"] is None]
+    errors, results = [], []
+    context = browser.new_context(viewport=VIEWPORTS["desktop"], reduced_motion="reduce", permissions=["clipboard-read", "clipboard-write"])
+    configure(context)
+    page = context.new_page()
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("response", lambda response: errors.append(f"HTTP {response.status}: {response.url}") if response.status >= 400 and response.url.startswith(base) else None)
+
+    for name, path in PAGES.items():
+        visit(page, base, path)
+        expect(page.locator(f"#{name}")).to_be_visible()
+        assert page.locator(".page:visible").count() == 1
+        expect(page.locator(f'nav a[href="{path}"]')).to_have_attribute("aria-current", "page")
+        assert page.locator(".page:visible").inner_text().strip()
+        if name == "home":
+            expect(page.locator("#research-profiles a")).to_have_count(len(data["links"]))
+    results.append("Five independent page URLs load without page errors and with correct navigation")
+
+    years = sorted({p["year"] for p in published})
+    for year in years:
+        visit(page, base, "/")
+        timeline = page.locator(f'#publication-timeline [data-year="{year}"]')
+        expect(timeline.locator(".bar-count")).to_have_text(str(sum(p["year"] == year for p in published)))
+        timeline.click()
+        assert urlparse(page.url).path == "/publications.html"
+        assert_year(page, data, year)
+        page.reload(wait_until="networkidle")
+        assert_year(page, data, year)
+        visit(page, base, f"/publications.html?year={year}")
+        assert_year(page, data, year)
+    results.append(f"All {len(years)} populated timeline years: real click, reload, direct URL, exact paper identity")
+
+    visit(page, base, "/")
+    zero_years = sorted(set(range(min(years), max(years) + 1)) - set(years))
+    for year in zero_years:
+        expect(page.locator(f'#publication-timeline [data-year="{year}"]')).to_be_disabled()
+        visit(page, base, f"/publications.html?year={year}")
+        assert_year(page, data, year)
+        expect(page.locator("#paper-list")).to_contain_text("No matching publications")
+        page.reload(wait_until="networkidle")
+        assert_year(page, data, year)
+        visit(page, base, "/")
+    focus_year = 2012 if 2012 in years else years[0]
+    page.locator(f'#publication-timeline [data-year="{focus_year}"]').click()
+    assert_year(page, data, focus_year)
+    page.go_back(wait_until="networkidle")
+    expect(page.locator("#home")).to_be_visible()
+    page.go_forward(wait_until="networkidle")
+    assert_year(page, data, focus_year)
+    results.append(f"Empty years {zero_years}: disabled timeline, direct URL and reload give zero results; back/forward restore screen/filter")
+
+    for selector in ('#topics [data-topic="All"]', '#status [data-status="All"]', '#reset-publications'):
+        visit(page, base, f"/publications.html?year={focus_year}")
+        page.locator("#search").fill("competition")
+        page.locator(selector).click()
+        assert_papers(page, papers)
+        expect(page.locator("#search")).to_have_value("")
+        assert not urlparse(page.url).query
+        assert page.locator("#paper-list .year-filter-note").count() == 0
+        page.reload(wait_until="networkidle")
+        assert_papers(page, papers)
+        expect(page.locator("#search")).to_have_value("")
+    visit(page, base, f"/publications.html?year={focus_year}")
+    page.locator("#clear-selection").click()
+    assert_papers(page, published)
+    remaining = parse_qs(urlparse(page.url).query)
+    assert not ({"year", "paper", "author"} & set(remaining))
+    assert remaining.get("status") == ["published"]
+    page.reload(wait_until="networkidle")
+    assert_papers(page, published)
+    results.append("Both All buttons and Reset clear every filter, including after refresh; Clear selection preserves publication status")
+
+    visit(page, base, "/publications.html")
+    for status, expected in (("Published / accepted", published), ("Preprints / manuscripts", preprints)):
+        page.locator(f'#status [data-status="{status}"]').click()
+        assert_papers(page, expected)
+    page.locator("#reset-publications").click()
+    for topic in dict.fromkeys(t for p in papers for t in p["tags"]):
+        chip = page.locator(f'#topics [data-topic="{topic}"]')
+        chip.click()
+        assert_papers(page, [p for p in papers if topic in p["tags"]])
+        expect(chip).to_be_focused()
+    page.locator("#reset-publications").click()
+    search = page.locator("#search")
+    search.focus()
+    search.dispatch_event("compositionstart", {"data": ""})
+    search.evaluate("""el=>{el.value='박보람';el.dispatchEvent(new InputEvent('input',
+        {bubbles:true,data:'박보람',inputType:'insertCompositionText',isComposing:true}));}""")
+    expect(search).to_have_value("박보람")
+    expect(search).to_be_focused()
+    search.dispatch_event("compositionend", {"data": "박보람"})
+    expect(search).to_be_focused()
+    samples = [papers[0]["title"], str(focus_year), "Boram Park", "competition", next(p["doi"] for p in papers if p.get("doi")), next(p["arxiv"] for p in papers if p.get("arxiv"))]
+    for query in samples:
+        page.locator("#search").fill(query)
+        expected = [p for p in papers if query.lower() in " ".join(str(value) for value in [p["title"], *p["authors"], p.get("venue", ""), p.get("detail", ""), p["year"], p.get("arxiv", ""), p.get("doi", ""), *p["tags"]]).lower()]
+        assert_papers(page, expected)
+        expect(page.locator("#search")).to_be_focused()
+    page.locator("#search").fill("this title cannot exist 82d83109")
+    expect(page.locator("#paper-list")).to_contain_text("No matching publications")
+    page.locator("#reset-publications").click()
+    results.append("Statuses, all topics, title/author/year/DOI/arXiv search, empty results, stable chip focus and composition-event input focus")
+
+    page.locator('#status [data-status="List of coauthors"]').click()
+    counts = {}
+    for paper in published:
+        for author in set(paper["authors"]) - {"Boram Park"}:
+            counts[author] = counts.get(author, 0) + 1
+    assert page.locator(".coauthor-count").count() == len(counts)
+    displayed_counts = page.locator(".coauthor-count").evaluate_all("els=>Object.fromEntries(els.map(e=>[e.dataset.author,Number(e.textContent.replace(/[()]/g,''))]))")
+    assert displayed_counts == counts
+    author = max(counts, key=counts.get)
+    page.locator("#search").fill(author)
+    assert page.locator(".coauthor-count").count() == sum(author.lower() in a.lower() for a in counts)
+    page.locator(f'.coauthor-count[data-author="{author}"]').click()
+    assert_papers(page, [p for p in published if author in p["authors"]])
+    expect(page.locator(".year-filter-note")).to_contain_text(author)
+    visit(page, base, "/")
+    page.locator(f'#publication-timeline [data-year="{focus_year}"]').click()
+    assert_year(page, data, focus_year)
+    page.locator('#status [data-status="List of coauthors"]').click()
+    expect(page.locator("#search")).to_have_value("")
+    page.locator(f'.coauthor-count[data-author="{author}"]').click()
+    assert_papers(page, [p for p in published if author in p["authors"]])
+    assert "Year:" not in page.locator(".year-filter-note").inner_text()
+    results.append("Coauthor counts exclude preprints/self; author search and year/coauthor switching clear stale selections")
+
+    visit(page, base, "/publications.html")
+    first_key = keys(page)[0]
+    page.locator(f'#paper-list [data-bib="{first_key}"]').click()
+    expect(page.locator(f'#paper-list [data-bib="{first_key}"]')).to_have_text("Copied!")
+    copied = page.evaluate("navigator.clipboard.readText()")
+    assert f"{{{first_key}," in copied
+    assert next(p["title"] for p in papers if p["key"] == first_key) in copied
+    page.locator("#paper-list a").filter(has_text="Permalink").first.click()
+    assert_papers(page, [p for p in papers if p["key"] == first_key])
+    page.reload(wait_until="networkidle")
+    assert_papers(page, [p for p in papers if p["key"] == first_key])
+    results.append("Copy BibTeX writes actual clipboard content; Permalink and refresh retain one exact paper")
+
+    for path in (f"/publications.html?jump={focus_year}", f"/publications.html#published-{focus_year}"):
+        visit(page, base, path)
+        assert_year(page, data, focus_year)
+    visit(page, base, f"/publications.html?paper={first_key}&year={focus_year}")
+    assert_papers(page, [p for p in papers if p["key"] == first_key])
+    results.append("Existing jump/hash links and paper-link precedence remain compatible")
+
+    visit(page, base, "/cv.html")
+    for kind in ("short", "full"):
+        page.locator(f"#{kind}-cv").click()
+        printed = page.evaluate("window.__printed.at(-1)")
+        assert printed["short"] == (kind == "short")
+        expected = [p for p in papers if p["id"] in data["shortPublicationIds"]] if kind == "short" else papers
+        for paper in expected:
+            assert paper["title"] in printed["text"], f"missing {kind} CV paper: {paper['key']}"
+        assert "Publications in Mathematics Education" in printed["text"]
+        if kind == "short":
+            assert "Presentations" not in printed["text"]
+        else:
+            assert "Presentations" in printed["text"]
+            for _, _, title in data["talks"]:
+                assert title in printed["text"]
+    page.emulate_media(media="print")
+    expect(page.locator("#cv-print-content")).to_be_visible()
+    assert page.locator("#home").is_hidden()
+    assert page.locator("nav").is_hidden()
+    page.emulate_media(media="screen")
+    results.append("Full/short CV print actions retain selected publications, education publications, talks and print-only layout")
+
+    page.locator("#visitor-stats-open").click()
+    expect(page.locator("#visitor-stats-dialog")).to_be_visible()
+    expect(page.locator("#visitor-stats-content")).to_contain_text("Monthly views")
+    expect(page.locator("#visitor-stats-content")).to_contain_text("2026-12")
+    page.locator("#visitor-stats-close").click()
+    expect(page.locator("#visitor-stats-dialog")).not_to_be_visible()
+    context.route("https://hitscounter.dev/api/history?*", lambda route: route.fulfill(status=503, body="unavailable"))
+    page.locator("#visitor-stats-open").click()
+    expect(page.locator("#visitor-stats-content")).to_contain_text("Statistics could not be loaded")
+    page.keyboard.press("Escape")
+    expect(page.locator("#visitor-stats-dialog")).not_to_be_visible()
+    results.append("Visitor statistics success, upstream failure and close/Escape preserve site usability")
+    visit(page, base, "/")
+    page.pdf(path=str(output / "cv-from-home.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
+    expect(page.locator("#home")).to_be_visible()
+    print_text = page.locator("#cv-print-content").text_content()
+    for paper in papers:
+        assert paper["title"] in print_text
+    results.append("Printing from Home prepares the complete Full CV without changing the visible screen")
+    context.close()
+
+    mobile = browser.new_context(viewport=VIEWPORTS["mobile"], is_mobile=True, has_touch=True, reduced_motion="reduce")
+    configure(mobile)
+    page = mobile.new_page()
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    for name, path in PAGES.items():
+        visit(page, base, path)
+        expect(page.locator(f"#{name}")).to_be_visible()
+        overflow = page.evaluate("document.documentElement.scrollWidth > innerWidth + 1")
+        assert not overflow, f"Mobile document overflows: {name}"
+    visit(page, base, "/")
+    page.locator(f'#publication-timeline [data-year="{focus_year}"]').tap()
+    assert_year(page, data, focus_year)
+    page.locator('#status [data-status="All"]').tap()
+    assert_papers(page, papers)
+    mobile.close()
+    results.append("All five mobile layouts avoid document overflow; touch year selection and reset work")
+    assert not errors, "Browser errors: " + json.dumps(errors)
+    result = {"passed": results, "browser_errors": errors, "published": len(published), "preprints": len(preprints), "years": list(range(min(years), max(years) + 1)), "populated_years": years}
+    (output / "browser-results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
+    return result
+
+
+def future_content_regression(browser, site):
+    """Build isolated future data; never mutate the real publication dataset."""
+    data = copy.deepcopy(dataset(site))
+    next_id = max(p["id"] or 0 for p in data["papers"]) + 1
+    next_year = max(p["year"] for p in data["papers"]) + 1
+    paper = {
+        "id": next_id, "key": f"regression-paper-{next_id}",
+        "year": next_year, "month": 1, "authors": ["Boram Park", "Regression Coauthor"],
+        "title": "Regression fixture: new mathematics publication",
+        "venue": "Regression Test Journal", "detail": "1, 1-2",
+        "tags": ["Graph Coloring"], "arxiv": "", "doi": "",
+        "publishedDate": f"{next_year}-01-01",
+    }
+    data["papers"].append(paper)
+    activity = [f"Jan 2, {next_year}", "Regression fixture conference", "Regression fixture research talk"]
+    data["talks"].append(activity)
+    service = [f"{next_year}", "Regression fixture research service"]
+    data["service"].append(service)
+    with tempfile.TemporaryDirectory(prefix="boram-site-future-") as tmp:
+        temp = Path(tmp)
+        source = temp / "site.json"
+        output = temp / "site"
+        source.write_text(json.dumps(data, ensure_ascii=False))
+        def build():
+            subprocess.run(["node", "scripts/build.mjs", "--data", str(source), "--out-dir", str(output)], cwd=site, check=True, capture_output=True, text=True)
+            for name in ("favicon.png", "portrait.webp"):
+                shutil.copyfile(site / name, output / name)
+        build()
+        with serve(output) as base:
+            context = browser.new_context(viewport=VIEWPORTS["desktop"], reduced_motion="reduce")
+            configure(context)
+            page = context.new_page()
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            visit(page, base, "/")
+            expect(page.locator(f'#publication-timeline [data-year="{next_year}"] .bar-count')).to_have_text("1")
+            page.locator(f'#publication-timeline [data-year="{next_year}"]').click()
+            assert_year(page, data, next_year)
+            visit(page, base, "/publications.html")
+            page.locator("#search").fill(paper["title"])
+            assert_papers(page, [paper])
+            page.locator("#reset-publications").click()
+            page.locator('#status [data-status="List of coauthors"]').click()
+            expect(page.locator('[data-author="Regression Coauthor"]')).to_have_text("(1)")
+            visit(page, base, "/profile.html")
+            expect(page.locator("#academic-profile-sections")).to_contain_text(service[1])
+            visit(page, base, "/cv.html")
+            page.locator("#full-cv").click()
+            full = page.evaluate("window.__printed.at(-1).text")
+            for text in (paper["title"], activity[2], service[1]):
+                assert text in full, f"Future Full CV did not receive {text}"
+            page.locator("#short-cv").click()
+            short = page.evaluate("window.__printed.at(-1).text")
+            assert paper["title"] not in short, "Short CV unexpectedly changed curated paper selection"
+            assert service[1] in short
+
+            # An explicit future Short CV selection must propagate from the same record.
+            data["shortPublicationIds"].append(next_id)
+            source.write_text(json.dumps(data, ensure_ascii=False))
+            build()
+            visit(page, base, "/cv.html")
+            page.locator("#short-cv").click()
+            assert paper["title"] in page.evaluate("window.__printed.at(-1).text")
+            assert not errors, errors
+            context.close()
+    return "Isolated future paper/activity build updates timeline, search, coauthors, profile, Full CV and explicitly selected Short CV"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", nargs="?", choices=("test", "capture", "compare"), default="test")
+    parser.add_argument("--site", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[2] / "browser-results")
+    parser.add_argument("--reference", type=Path)
+    args = parser.parse_args()
+    executable = os.environ.get("CHROMIUM_EXECUTABLE")
+    with serve(args.site.resolve()) as base, sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=executable, headless=True, args=["--no-sandbox"])
+        try:
+            if args.action == "test":
+                result = regression(browser, args.site.resolve(), base, args.output)
+                result["passed"].append(future_content_regression(browser, args.site.resolve()))
+                (args.output / "browser-results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                result = capture(browser, args.site.resolve(), base, args.output, baseline=args.action == "capture")
+                if args.action == "compare":
+                    if not args.reference:
+                        parser.error("compare requires --reference")
+                    result = compare_capture(result, args.reference, args.output)
+                else:
+                    result = {"captured": len(result), "directory": str(args.output)}
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        finally:
+            browser.close()
+
+
+if __name__ == "__main__":
+    main()
