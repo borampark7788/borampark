@@ -94,8 +94,6 @@
   .page .education, .page .cv-thesis, #publications #paper-list > h2 {
     border-top:0; border-bottom:0;
   }
-  #cv-sections > .section:has(+ .cv-thesis) {padding-bottom:4px}
-  #cv-sections > .cv-thesis {margin-bottom:0;padding-bottom:22px}
 }
 </style>
 </head>
@@ -164,7 +162,6 @@ function sectionsHtml(sections){return sections.map(([h,a])=>`<div class="sectio
 $('academic-profile-sections').innerHTML=sectionsHtml(profileSections);
 let cvVersion='full';
 const shortIds=new Set(D.shortPublicationIds);
-const thesisHtml=`<p class="cv-thesis"><strong>Ph.D. thesis:</strong> ${esc(D.thesis)}</p>`;
 const researchHtml=`<div class="section"><h2>Research Interests</h2><p>Graph coloring, domination, connectivity, structural graph theory, competition graphs, game theory, algebraic combinatorics, and mathematics education.</p></div>`;
 const educationPublicationsHtml=()=>'<div class="section cvpub cv-education-publications"><h2>Publications in Mathematics Education</h2><ul class="cv-education-items"><li>High school mathematics textbooks for the 2022 revised national curriculum, Jihaksa (지학사): '+D.textbooks.map(([n,u])=>ext(u,n)).join(', ')+'.</li>'+edu.map(p=>'<li>'+citation(p)+'</li>').join('')+'</ul></div>';
 function mentoringHtml(){const group=(label,arr)=>`<h3>${label}</h3>${listRecords(arr.map(([n,period,note])=>[period,n+(note?' — '+note:'')]))}`;return `<div class="section"><h2>Students and Research Project Members</h2>${group("Master’s Students (SNU)",D.students.masters)}${group("Doctoral Students (SNU)",D.students.doctoral)}${group("Research Project Members (SNU)",D.students['project-members'])}<h3>Former Graduate Students (Ajou University)</h3>${listRecords(D.alumni.map(([n,degree,thesis])=>[degree,n+' — '+thesis]))}</div>`}
@@ -198,7 +195,7 @@ function renderCV(version){
  $('cv-print-kind').textContent='Curriculum Vitae';
  $('print-cv').textContent=isShort?'Print Short CV / Save as PDF':'Print Full CV / Save as PDF';
  $('cv-hint').textContent=isShort?'A concise academic CV with selected publications. Print on A4 paper or choose “Save as PDF.”':'Detailed academic CV with complete website publications, academic service, conferences, research support, textbook authorship and presentations. Print on A4 paper or choose “Save as PDF.”';
- $('cv-sections').innerHTML=researchHtml+sectionsHtml([['Education',D.degrees]])+(!isShort?thesisHtml:'')+sectionsHtml([['Academic Appointments',D.positions],['Awards and Honors',D.awards],['Editorial Service',D.editorial],['Academic and Professional Service',D.service],[isShort?'Selected Research Support':'Research Grants and Fellowships',isShort?D.grants.slice(0,1):D.grants]]);
+ $('cv-sections').innerHTML=researchHtml+sectionsHtml([['Education',D.degrees]])+sectionsHtml([['Academic Appointments',D.positions],['Awards and Honors',D.awards],['Editorial Service',D.editorial],['Academic and Professional Service',D.service],[isShort?'Selected Research Support':'Research Grants and Fellowships',isShort?D.grants.slice(0,1):D.grants]]);
  $('cv-papers').innerHTML='<div class="section"><h2>'+(isShort?'Selected Publications in Mathematics':'Publications in Mathematics')+'</h2>'+(isShort?publicationList(pubs.filter(p=>shortIds.has(p.id))):'<h3>Published and Accepted</h3>'+publicationList(pubs.filter(p=>p.id),true)+'<h3>Preprints and Manuscripts</h3>'+publicationList(pubs.filter(p=>!p.id)))+'</div>'+educationPublicationsHtml();
  $('cv-tail').innerHTML=isShort?'':sectionsHtml([['Conferences, Workshops and Seminars Organized',[...D.seminarSeries,...D.conferences,...D.miniWorkshops]]])+talksHtml();
  $('cv-ai-note').hidden=!isShort;
