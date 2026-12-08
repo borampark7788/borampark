@@ -7,12 +7,26 @@ colors, typography, responsive behavior, wording, navigation, publication orderi
 and Full/Short CV print format. Do not add features or redesign the site as part of
 content maintenance or stability fixes.
 
+The owner subsequently authorized exactly three print/PDF design refinements:
+
+- The authentic SNU blue emblem at the left of the first-page CV header.
+- Blue divider lines in the printed CV.
+- Slightly wider vertical gaps in the printed CV.
+
+These refinements apply only to print/PDF output and are now part of the accepted
+Full/Short CV design. Preserve the screen design and all CV content, selection,
+and ordering. Keep the emblem in the first-page header rather than repeating it
+on later pages. Use the verified local `snu-logo.png`; never substitute a drawn,
+generated, or unofficial approximation. Include this asset in isolated builds so
+printing does not depend on a third-party image request.
+
 ## Edit the source, then generate every entry point
 
 - Content lives in `data/site.json`.
 - Runtime logic lives in `src/site.js`.
 - The existing visual rules live in `src/styles.css`.
 - Shared page markup lives in `src/template.html`.
+- The verified SNU emblem used in the printed header lives in `snu-logo.png`.
 - `index.html`, `publications.html`, `profile.html`, `education.html`, and `cv.html`
   are generated delivery files. Never patch them individually. Run `npm run build`
   and include all changed generated files with their source in the same commit.
@@ -84,6 +98,14 @@ For visual changes in a stability refactor, compare the prior and new rendering
 and CV output. Record browser errors and test results. Validate the public site
 after deployment; distinguish a saved commit, a successful deployment, and a
 verified public interaction. Never report all three from a source-string check.
+
+For the three authorized PDF refinements, preserve exact CV text and section/
+publication order while checking the requested first-page emblem, blue rules,
+and increased gaps. Screen screenshots must remain unchanged. Old PDF pixel
+equality is intentionally not an acceptance criterion for this design change;
+inspect the resulting PDFs for missing content, clipping, awkward page breaks,
+and an emblem repeated on later pages. Future stability-only work must preserve
+the newly approved print rendering as well as its content.
 
 ## Permissions and release discipline
 

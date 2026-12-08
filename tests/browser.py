@@ -11,6 +11,10 @@ Visual comparisons normalize only the text and datetime attribute of the one
 `.home-updated time` element to the captured baseline date. A content update may
 change that date intentionally; all surrounding text, layout and pixels remain
 subject to exact comparison. This affects test DOMs only, never site files.
+
+The approved PDF-only changes are a first-page SNU logo, blue divider rules and
+2.5pt section gaps. PDF text/order and typography remain invariant; first-page
+image placement, actual blue rules and page-bounded text replace old pixel equality.
 """
 from __future__ import annotations
 
@@ -18,7 +22,6 @@ import argparse
 import contextlib
 import copy
 import functools
-import hashlib
 import http.server
 import io
 import json
@@ -126,7 +129,7 @@ def prepare_capture(page, viewport):
 
 def screen_geometry(page):
     return page.evaluate("""()=>Array.from(document.body.querySelectorAll('*'))
-      .filter(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden')
+      .filter(el=>{const r=el.getBoundingClientRect();return el.checkVisibility({checkVisibilityCSS:true})&&r.width>0&&r.height>0})
       .map(el=>{const r=el.getBoundingClientRect();return {
         tag:el.tagName,id:el.id,classes:el.getAttribute('class'),rect:[r.x,r.y,r.width,r.height]
       }})""")
@@ -137,7 +140,7 @@ def raster_noise(before, after, diff):
 
     At most 64 changed pixels, at most 2/255 per channel, and each pixel must
     neighbor a contrast of at least 16/255. Flat-area changes always fail.
-    Text, every visible element rectangle and PDF rendering remain exact gates.
+    Text and every visible element rectangle remain exact gates.
     """
     bounds = diff.getbbox()
     if bounds is None:
@@ -181,6 +184,48 @@ def assert_year(page, data, year):
     assert page.locator('#status [data-status="Published / accepted"]').get_attribute("aria-pressed") == "true"
 
 
+def print_metrics(page):
+    """Capture actual print CSS; only logo, blue rules and section gaps may change."""
+    page.emulate_media(media="print")
+    try:
+        return page.evaluate("""()=>{
+          const logo=document.querySelector('.cv-print-logo');
+          const typography=Array.from(document.querySelectorAll('.cvheader h1,.cvheader p,#cv-print-content h2,#cv-print-content h3,#cv-print-content p,#cv-print-content li,#cv-print-content .date'))
+            .filter(el=>el.checkVisibility({checkVisibilityCSS:true})).map(el=>{const s=getComputedStyle(el);return {
+              text:el.textContent,tag:el.tagName,font:[s.fontFamily,s.fontSize,s.fontWeight,s.fontStyle,s.lineHeight,s.letterSpacing,s.color]
+            }});
+          const dividers=Array.from(document.querySelectorAll('.cvheader,#cv-print-content h2')).map(el=>{
+            const s=getComputedStyle(el);return {color:s.borderBottomColor,width:parseFloat(s.borderBottomWidth),style:s.borderBottomStyle};
+          });
+          return {typography,dividers,logo:logo?{src:logo.getAttribute('src'),loaded:logo.complete&&logo.naturalWidth>0,
+            width:logo.getBoundingClientRect().width,height:logo.getBoundingClientRect().height}:null,
+            sectionGaps:Array.from(document.querySelectorAll('#cv-print-content > .section + .section')).map(el=>parseFloat(getComputedStyle(el).marginTop))};
+        }""")
+    finally:
+        page.emulate_media(media="screen")
+
+
+def pdf_summary(path):
+    import fitz
+    running_header = "Curriculum Vitae | Boram Park | Seoul National University"
+    with fitz.open(path) as document:
+        text = re.sub(r"\s+", " ", " ".join(page.get_text().replace(running_header, "") for page in document)).strip()
+        images, outside, rules = [], [], []
+        for number, page in enumerate(document):
+            images.append([list(item["bbox"]) for item in page.get_image_info()])
+            for word in page.get_text("words"):
+                if word[0] < -0.5 or word[1] < -0.5 or word[2] > page.rect.width + 0.5 or word[3] > page.rect.height + 0.5:
+                    outside.append({"page": number+1, "word": word[4], "box": list(word[:4])})
+            for drawing in page.get_drawings():
+                box=drawing["rect"]
+                if box.width > 100 and box.height <= 2:
+                    color=drawing.get("fill") or drawing.get("color")
+                    if color is not None:
+                        rules.append({"page":number+1,"color":list(color),"box":list(box)})
+        return {"text":text,"pages":len(document),"sizes":[list(page.rect) for page in document],
+                "images":images,"outside_text":outside,"rules":rules}
+
+
 def capture(browser, site, base, output, baseline=False, comparison_date=None):
     output.mkdir(parents=True, exist_ok=True)
     result = {}
@@ -212,10 +257,12 @@ def capture(browser, site, base, output, baseline=False, comparison_date=None):
             if name == "cv":
                 page.locator("#short-cv").click()
                 result[f"{viewport_name}-cv-short-print"] = page.evaluate("window.__printed.at(-1)")
+                result[f"{viewport_name}-cv-short-print"]["metrics"] = print_metrics(page)
                 if viewport_name == "desktop":
                     page.pdf(path=str(output / "cv-short.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
                 page.locator("#full-cv").click()
                 result[f"{viewport_name}-cv-full-print"] = page.evaluate("window.__printed.at(-1)")
+                result[f"{viewport_name}-cv-full-print"]["metrics"] = print_metrics(page)
                 if viewport_name == "desktop":
                     page.pdf(path=str(output / "cv-full.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
         context.close()
@@ -225,7 +272,6 @@ def capture(browser, site, base, output, baseline=False, comparison_date=None):
 
 def compare_capture(current, reference, output):
     from PIL import Image, ImageChops
-    import fitz
     baseline = json.loads((reference / "content.json").read_text())
     comparisons, failures = [], []
     for name, value in current.items():
@@ -235,6 +281,16 @@ def compare_capture(current, reference, output):
             failures.append(f"Visible content changed: {name}")
         picture = output / f"{name}.png"
         if not picture.exists():
+            metrics=value["metrics"]
+            if metrics["typography"] != original["metrics"]["typography"]:
+                failures.append(f"Unapproved CV text typography changed: {name}")
+            logo=metrics["logo"]
+            if not (logo and logo["src"]=="/snu-logo.png" and logo["loaded"] and 60<logo["width"]<75 and 60<logo["height"]<75):
+                failures.append(f"CV local first-page logo not ready: {name}")
+            if not all(d["color"]=="rgb(26, 45, 86)" and d["width"]>0 and d["style"]=="solid" for d in metrics["dividers"]):
+                failures.append(f"CV divider blue missing: {name}")
+            if not metrics["sectionGaps"] or not all(abs(gap-10/3)<0.05 for gap in metrics["sectionGaps"]):
+                failures.append(f"CV approved 2.5pt inter-section gap missing: {name}")
             continue
         if value["screen_text"] != original["screen_text"]:
             failures.append(f"Visible screen text changed: {name}")
@@ -257,16 +313,23 @@ def compare_capture(current, reference, output):
         comparisons.append({"page": name, "size": after.size, "identical_pixels": bounds is None,
                             "identical_layout": same_layout, "difference_bounds": bounds, "edge_raster_noise": noise})
     for kind in ("full", "short"):
-        def pdf_summary(path):
-            with fitz.open(path) as document:
-                return [{"text": page.get_text(), "size": tuple(page.rect),
-                         "render_sha256": hashlib.sha256(page.get_pixmap().samples).hexdigest()} for page in document]
         before = pdf_summary(reference / f"cv-{kind}.pdf")
         after = pdf_summary(output / f"cv-{kind}.pdf")
-        same = before == after
-        comparisons.append({"print": kind, "before_pages": len(before), "after_pages": len(after), "identical_content_and_render": same})
-        if not same:
-            failures.append(f"{kind.title()} CV PDF content, pagination or rendering changed")
+        same = before["text"] == after["text"]
+        one_logo = len(after["images"][0])==1 and all(not images for images in after["images"][1:])
+        if one_logo:
+            x0,y0,x1,y1=after["images"][0][0]
+            one_logo=0<=x0<x1<=200 and 0<=y0<y1<=160
+        blue=(26/255,45/255,86/255)
+        blue_rules=bool(after["rules"]) and all(len(rule["color"])==3 and all(abs(a-b)<0.005 for a,b in zip(rule["color"],blue)) for rule in after["rules"])
+        if not same: failures.append(f"{kind.title()} CV PDF lost or reordered text")
+        if not one_logo: failures.append(f"{kind.title()} CV PDF logo is not first-page-only at top-left")
+        if not blue_rules: failures.append(f"{kind.title()} CV PDF divider rules are not blue")
+        if after["outside_text"]: failures.append(f"{kind.title()} CV PDF text exceeds page bounds")
+        comparisons.append({"print":kind,"before_pages":before["pages"],"after_pages":after["pages"],
+          "identical_document_text_and_order":same,"first_page_only_logo":one_logo,"blue_dividers":blue_rules,
+          "outside_text":after["outside_text"],"image_boxes":after["images"],
+          "approved_design_changes":"First-page logo, blue rules, 2.5pt section gaps; original typography and content preserved."})
     (output / "comparison.json").write_text(json.dumps(comparisons, indent=2))
     assert not failures, "; ".join(failures)
     return comparisons
@@ -514,7 +577,7 @@ def future_content_regression(browser, site):
         source.write_text(json.dumps(data, ensure_ascii=False))
         def build():
             subprocess.run(["node", "scripts/build.mjs", "--data", str(source), "--out-dir", str(output)], cwd=site, check=True, capture_output=True, text=True)
-            for name in ("favicon.png", "portrait.webp"):
+            for name in ("favicon.png", "portrait.webp", "snu-logo.png"):
                 shutil.copyfile(site / name, output / name)
         build()
         with serve(output) as base:

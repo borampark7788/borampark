@@ -50,6 +50,13 @@ jobs:
           import json, os, re
           from pathlib import Path
           root = Path(os.environ['RUNNER_TEMP'])
+          # Explicitly approved visible text change; no arbitrary screenshot mask.
+          old_phone = '<a href="tel:+8228807737">02 880 7737</a>'
+          new_phone = '<a href="tel:+8228807737">+82-2-880-7737</a>'
+          for source in (root / 'original-site').glob('*.html'):
+              original = source.read_text()
+              assert original.count(old_phone) == 1, f'Unexpected baseline phone markup: {source.name}'
+              source.write_text(original.replace(old_phone, new_phone))
           html = (root / 'original-site/index.html').read_text()
           data = json.loads(re.search(r'<script id="site-data" type="application/json">(.*?)</script>', html, re.S)[1])
           (root / 'baseline-data.json').write_text(json.dumps(data, ensure_ascii=False))

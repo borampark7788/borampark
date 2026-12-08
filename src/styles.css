@@ -95,3 +95,31 @@
 @media screen{.timeline-note{font-size:14px;margin:0 0 12px}.timeline-wrap{overflow-x:auto;padding:5px 3px 8px}.timeline-bars{display:grid;gap:3px;align-items:end;min-width:0}.timeline-year{border:0;background:transparent;color:var(--muted);padding:0 1px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;min-width:0}.timeline-year .bar-area{height:112px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}.timeline-year .bar-count{font-size:12px;color:var(--blue);font-variant-numeric:tabular-nums}.timeline-year .bar{width:46%;max-width:16px;min-height:2px;border-radius:2px 2px 0 0;background:#8ba7c4;transition:background .15s}.timeline-year:last-child .bar,.timeline-year:hover .bar,.timeline-year:focus-visible .bar{background:var(--blue)}.timeline-year .year-label{border-top:1px solid var(--line);width:100%;padding-top:4px;text-align:center}.home-updated{font-size:13px;text-align:right;margin:24px 0 0}.year-filter-note{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--blue);font-size:14px}.year-filter-note button{border:1px solid var(--line);background:white;color:var(--blue);border-radius:4px;padding:3px 9px}}@media screen and (max-width:670px){.timeline-bars{gap:3px}.home-updated{text-align:left}}
 @media screen{.search-row{display:flex;align-items:center;gap:9px}.search-row .search{min-width:0;flex:1}.search-row .chip{margin:4px 0 17px;min-height:44px}.coauthor-count{border:0;padding:2px 4px;background:none;color:var(--blue2);text-decoration:underline;font:inherit}.timeline-wrap{max-width:100%;overscroll-behavior-inline:contain}.timeline-year .bar[style*="visibility:hidden"]{min-height:0}.navwrap{overflow-x:auto}nav{flex-wrap:nowrap}nav a{white-space:nowrap;flex:0 0 auto}}@media screen and (max-width:670px){nav{width:max-content;max-width:none}.publication-search-layout{gap:0}.search-row .chip{min-height:44px}.timeline-wrap{scrollbar-width:auto}}
 @media screen{.foot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}.foot .visit-counter{justify-self:center}.foot .back-top{justify-self:end;white-space:nowrap;color:inherit;text-decoration:none}.foot .back-top:hover{text-decoration:underline}.foot .back-top:focus-visible{outline:2px solid currentColor;outline-offset:4px}}@media screen and (max-width:600px){.foot{grid-template-columns:minmax(0,1fr) auto;gap:12px}.foot .visit-counter{grid-column:1/-1;grid-row:2;justify-self:center}.foot .back-top{grid-column:2;grid-row:1}.foot>span{grid-column:1;grid-row:1}}
+
+/* CV print refinement: a first-page emblem, blue rules, and a little more air.
+   The emblem is a normal-flow item in the existing first-page header. */
+@media print {
+  .cvheader {
+    display:grid;
+    grid-template-columns:18mm minmax(0,1fr) 18mm;
+    border-bottom-color:#1a2d56;
+    break-inside:avoid;
+  }
+  .cvheader > :not(.cv-print-logo) {grid-column:2}
+  .cvheader .cv-print-logo {
+    display:block;
+    grid-column:1;
+    grid-row:1 / span 5;
+    align-self:start;
+    width:18mm;
+    height:18mm;
+    object-fit:contain;
+    object-position:left top;
+  }
+  #cv-print-content h2 {border-bottom-color:#1a2d56}
+  #cv-print-content > .section + .section {margin-top:2.5pt}
+  .cvheader, #cv-print-content h2 {
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+}

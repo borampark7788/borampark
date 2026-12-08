@@ -102,7 +102,7 @@ async function main() {
   }
   if (stale.length) throw new Error(`Generated files are stale: ${stale.join(', ')}. Run npm run build and include the generated files in the same commit.`);
   if (!check && outDir !== ROOT) {
-    for (const file of ['portrait.webp', 'favicon.png', 'robots.txt', 'sitemap.xml']) await copyFile(path.join(ROOT, file), path.join(outDir, file));
+    for (const file of ['portrait.webp', 'favicon.png', 'snu-logo.png', 'robots.txt', 'sitemap.xml']) await copyFile(path.join(ROOT, file), path.join(outDir, file));
   }
   console.log(`${check ? 'Checked' : 'Built'} ${Object.keys(pages).length} pages: data valid, all JavaScript parsed, one shared source.`);
 }

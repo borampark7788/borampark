@@ -1,5 +1,9 @@
 # Boram Park — academic website
 
+The local `snu-logo.png` is the unmodified blue emblem supplied by Seoul National
+University at https://www.snu.ac.kr/webdata/uploads/kor/image/2022/09/snu_ui_download.png.
+Its original blue (`#1a2d56`) is also used for CV print divider rules.
+
 The five public pages are static HTML suitable for the existing GitHub Pages
 deployment. Their accepted design and functionality are preserved. A small,
 dependency-free Node build keeps their application code, styles, and content
@@ -13,6 +17,7 @@ consistent so a fix or new paper cannot reach only one page.
 | `src/site.js` | Shared filtering, routing, rendering, citations, CV, and existing visitor-statistics behavior |
 | `src/styles.css` | Existing screen, mobile, and print styles |
 | `src/template.html` | Shared page markup and site metadata |
+| `snu-logo.png` | Verified SNU blue emblem for the first-page printed CV header |
 | `scripts/build.mjs` | Generate the five entry points and parse delivered JavaScript |
 | `scripts/validate-data.mjs` | Validate the data contract before writing any generated page |
 | `tests/data.test.mjs` | Invalid-data, generated-page, safe-embedding, and future-update regressions |
@@ -123,6 +128,13 @@ Full CV derives from the same records as the website, includes all mathematics
 papers and the existing education-publication sections, and retains the existing
 screen/print ordering and formatting. No separate CV copy should be edited.
 
+The owner authorized three PDF-only refinements after the stability work: the
+authentic SNU blue emblem at the left of the first-page header, blue divider lines,
+and slightly wider vertical gaps. These apply to Full and Short CV output without
+changing screen layout, CV content, selection, or ordering. The verified local
+`snu-logo.png` is included in isolated builds, so PDF output does not depend on a
+third-party image request. Do not redraw or generate a replacement emblem.
+
 Short CV derives from the same records but retains its existing selection rules:
 
 - Published mathematics papers referenced by `shortPublicationIds`.
@@ -143,6 +155,12 @@ The required checks include all years 2009–2026 (and newly added years), both
 `All` buttons, reset followed by reload, Back/Forward, coauthor/year transitions,
 desktop/mobile layouts, and Full/Short CV preservation. The empty year 2024 is
 expected to have a disabled timeline button.
+
+For the authorized PDF refinements, compare the old and new text and ordering,
+verify the emblem occurs only in the first-page header, and inspect both PDFs for
+clipping and pagination issues. The intended blue rules and increased spacing
+change PDF pixels; screen screenshots should still match the approved baseline.
+Subsequent stability-only updates should preserve the approved new print design.
 
 Complete the data and browser checks on the proposed code before a production
 update. Include sources and all regenerated pages in one commit. Inspect the
