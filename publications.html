@@ -113,6 +113,7 @@
 @media screen{.timeline-note{font-size:14px;margin:0 0 12px}.timeline-wrap{overflow-x:auto;padding:5px 3px 8px}.timeline-bars{display:grid;gap:3px;align-items:end;min-width:0}.timeline-year{border:0;background:transparent;color:var(--muted);padding:0 1px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;min-width:0}.timeline-year .bar-area{height:112px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}.timeline-year .bar-count{font-size:12px;color:var(--blue);font-variant-numeric:tabular-nums}.timeline-year .bar{width:46%;max-width:16px;min-height:2px;border-radius:2px 2px 0 0;background:#8ba7c4;transition:background .15s}.timeline-year:last-child .bar,.timeline-year:hover .bar,.timeline-year:focus-visible .bar{background:var(--blue)}.timeline-year .year-label{border-top:1px solid var(--line);width:100%;padding-top:4px;text-align:center}.home-updated{font-size:13px;text-align:right;margin:24px 0 0}.year-filter-note{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--blue);font-size:14px}.year-filter-note button{border:1px solid var(--line);background:white;color:var(--blue);border-radius:4px;padding:3px 9px}}@media screen and (max-width:670px){.timeline-bars{gap:3px}.home-updated{text-align:left}}
 @media screen{.search-row{display:flex;align-items:center;gap:9px}.search-row .search{min-width:0;flex:1}.search-row .chip{margin:4px 0 17px;min-height:44px}.coauthor-count{border:0;padding:2px 4px;background:none;color:var(--blue2);text-decoration:underline;font:inherit}.timeline-wrap{max-width:100%;overscroll-behavior-inline:contain}.timeline-year .bar[style*="visibility:hidden"]{min-height:0}.navwrap{overflow-x:auto}nav{flex-wrap:nowrap}nav a{white-space:nowrap;flex:0 0 auto}}@media screen and (max-width:670px){nav{width:max-content;max-width:none}.publication-search-layout{gap:0}.search-row .chip{min-height:44px}.timeline-wrap{scrollbar-width:auto}}
 @media screen{.foot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}.foot .visit-counter{justify-self:center}.foot .back-top{justify-self:end;white-space:nowrap;color:inherit;text-decoration:none}.foot .back-top:hover{text-decoration:underline}.foot .back-top:focus-visible{outline:2px solid currentColor;outline-offset:4px}}@media screen and (max-width:600px){.foot{grid-template-columns:minmax(0,1fr) auto;gap:12px}.foot .visit-counter{grid-column:1/-1;grid-row:2;justify-self:center}.foot .back-top{grid-column:2;grid-row:1}.foot>span{grid-column:1;grid-row:1}}
+@media screen{.yearhead[id^="published-"]{scroll-margin-top:24px}.timeline-year:disabled{cursor:default}}
 </style>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
@@ -121,7 +122,7 @@
 <section class="page" hidden="" id="home"><div class="hero"><div><h1>Boram Park <span class="ko" lang="ko">박보람</span></h1><p class="subtitle">Professor<br/><a href="https://mathed.snu.ac.kr/" rel="noopener noreferrer" target="_blank">Department of Mathematics Education</a></p><p class="affiliation"><a href="https://en.snu.ac.kr/" rel="noopener" target="_blank">Seoul National University</a></p></div><img class="home-portrait" src="portrait.webp?v=61e0cd7" alt="Watercolor portrait of Boram Park" width="280" height="280" decoding="async"/></div>
 <div class="section"><h2>Research Interests</h2><p>My research focuses on graph theory and combinatorics, particularly graph coloring, domination, and structural graph theory. I am also interested in mathematics education.</p></div>
 <div class="section"><h2>Contact</h2><dl class="contact"><dt>Email</dt><dd><a href="mailto:borampark@snu.ac.kr">borampark@snu.ac.kr</a></dd><dt>Phone</dt><dd><a href="tel:+8228807737">02 880 7737</a> (Department Office)</dd><dt>Address</dt><dd>Department of Mathematics Education (Department Office)<br/>Building 10, Room 204<br/>Seoul National University<br/>1 Gwanak-ro, Gwanak-gu, Seoul 08826, South Korea</dd></dl></div>
-<div class="section"><h2>Publication Timeline</h2><p class="timeline-note muted">Published and accepted mathematics papers. Select a year to explore its publications.</p><div id="publication-timeline" class="timeline-wrap"></div></div>
+<div class="section"><h2>Publication Timeline</h2><p class="timeline-note muted">Published and accepted mathematics papers. Select a year to jump to its publications.</p><div id="publication-timeline" class="timeline-wrap"></div></div>
 <div class="section"><h2>Academic Profiles</h2><div class="profiles" id="research-profiles"></div></div><p class="home-updated muted">Last updated: <time datetime="2026-12-08">December 8, 2026</time></p></section>
 <section class="page" id="publications"><div class="pagehead"><div><h1>Publications</h1></div></div><div class="publication-search-layout"><div class="publication-search-controls"><label class="muted" for="search" id="search-label">Search by title, author, journal, year, arXiv ID, or DOI</label><div class="search-row"><input autocomplete="off" class="search" id="search" placeholder="Search publications…" type="search"/><button class="chip" id="reset-publications" type="button">Reset</button></div><div aria-label="Research topics" class="filters" id="topics"></div></div><svg class="publication-graph" viewBox="0 0 160 124" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="#91a9c2" stroke-width="1.5" fill="none"><line x1="80" y1="9" x2="30" y2="30"/><line x1="80" y1="9" x2="130" y2="30"/><line x1="80" y1="9" x2="80" y2="62"/><line x1="30" y1="30" x2="17" y2="76"/><line x1="30" y1="30" x2="47" y2="69"/><line x1="17" y1="76" x2="50" y2="115"/><line x1="17" y1="76" x2="47" y2="69"/><line x1="50" y1="115" x2="110" y2="115"/><line x1="50" y1="115" x2="47" y2="69"/><line x1="110" y1="115" x2="143" y2="76"/><line x1="110" y1="115" x2="113" y2="69"/><line x1="143" y1="76" x2="130" y2="30"/><line x1="143" y1="76" x2="113" y2="69"/><line x1="130" y1="30" x2="113" y2="69"/><line x1="80" y1="62" x2="47" y2="69"/><line x1="80" y1="62" x2="113" y2="69"/></g><circle cx="80" cy="9" r="4.9" fill="#003876" stroke="white" stroke-width="1.2"/><circle cx="30" cy="30" r="4.9" fill="#7292b5" stroke="white" stroke-width="1.2"/><circle cx="17" cy="76" r="4.9" fill="#bd9a66" stroke="white" stroke-width="1.2"/><circle cx="50" cy="115" r="4.9" fill="#003876" stroke="white" stroke-width="1.2"/><circle cx="110" cy="115" r="4.9" fill="#7292b5" stroke="white" stroke-width="1.2"/><circle cx="143" cy="76" r="4.9" fill="#bd9a66" stroke="white" stroke-width="1.2"/><circle cx="130" cy="30" r="4.9" fill="#003876" stroke="white" stroke-width="1.2"/><circle cx="80" cy="62" r="4.9" fill="#7292b5" stroke="white" stroke-width="1.2"/><circle cx="47" cy="69" r="4.9" fill="#bd9a66" stroke="white" stroke-width="1.2"/><circle cx="113" cy="69" r="4.9" fill="#003876" stroke="white" stroke-width="1.2"/></svg></div><div aria-label="Publication status" class="status-filter" id="status"></div><div id="paper-list"></div></section>
 <section class="page" hidden="" id="profile">
@@ -184,7 +185,7 @@ async function copyCitation(p,b){
 }
 
 function paperCard(p,isEdu=false){return `<article class="paper"><div class="paper-num">${p.id?'['+p.id+']':''}</div><div><h3 class="paper-title">${esc(p.title)}</h3>${p.title_ko?`<div class="muted" lang="ko">${esc(p.title_ko)}</div>`:''}<p class="paper-author">${authors(p)}</p>${!p.id&&p.venue==='arXiv preprint'&&p.arxiv?'':`<p class="paper-meta">${meta(p)}</p>`}${isEdu?(paperLinks(p)?`<div class="paper-links">${paperLinks(p)}</div>`:''):`<div class="paper-links">${paperLinks(p)}<button type="button" data-bib="${esc(p.key)}">Copy BibTeX</button><a href="${esc(paperUrl(p))}">Permalink</a></div>`}${isEdu?'':`<div class="paper-tags">${p.tags.map(t=>`<button type="button" class="tag" data-topic="${esc(t)}">${esc(t)}</button>`).join('')}</div>`}</div></article>`}
-function grouped(ps,isEdu=false){let year=0;return ps.map(p=>{let h=p.year!==year?`<div class="yearhead">${p.year}</div>`:'';year=p.year;return h+paperCard(p,isEdu)}).join('')}
+function grouped(ps,isEdu=false){let year=0;const seen=new Set();return ps.map(p=>{const anchor=p.id!=null&&!seen.has(p.year)?` id="published-${p.year}"`: '';let h=p.year!==year?`<div class="yearhead"${anchor}>${p.year}</div>`:'';if(h)seen.add(p.year);year=p.year;return h+paperCard(p,isEdu)}).join('')}
 function render(){
  const q=query.toLowerCase().trim(),coauthorMode=activeStatus==='List of coauthors';
  const ps=pubs.filter(p=>(activePaper===null||p.key===activePaper)&&(activeAuthor===null||p.authors.includes(activeAuthor))&&(activeYear===null||p.year===activeYear)&&(activeTopic==='All'||p.tags.includes(activeTopic))&&(activeStatus==='All'||(activeStatus==='Published / accepted'?p.id!==null:p.id===null))&&(!q||[p.title,...p.authors,p.venue,p.detail,p.year,p.arxiv,p.doi,...p.tags].join(' ').toLowerCase().includes(q)));
@@ -204,7 +205,7 @@ function render(){
  $('paper-list').innerHTML=(notes.length?'<div class="year-filter-note">'+notes.join(' · ')+' <button type="button" id="clear-selection">Clear selection</button></div>':'')+(result||'<p class="muted">No matching publications. Try another topic or search term.</p>');
 }
 function resetPublicationFilters(){activeTopic='All';activeStatus='All';query='';activeYear=null;activeAuthor=null;activePaper=null;$('search').value='';render();}
-function clearPublicationUrl(){if(location.pathname==='/publications.html'&&location.search)history.replaceState(null,'','/publications.html');}
+function clearPublicationUrl(){if(location.pathname==='/publications.html'&&(location.search||/^#published-\d{4}$/.test(location.hash)))history.replaceState(null,'','/publications.html');}
 
 $('search').addEventListener('input',e=>{query=e.target.value;render()});
 $('publications').addEventListener('click',e=>{
@@ -220,14 +221,14 @@ $('publications').addEventListener('click',e=>{
 });
 
 function openPublicationSelection(year=null,title=''){
- window.location.href='/publications.html'+(year===null?'':'?year='+encodeURIComponent(year));
+ window.location.href='/publications.html'+(year===null?'':'#published-'+encodeURIComponent(year));
 }
 function renderHomeResearch(){
  const published=pubs.filter(p=>p.id!=null),counts=new Map();
  for(const p of published)counts.set(p.year,(counts.get(p.year)||0)+1);
  const start=Math.min(...counts.keys()),end=Math.max(...counts.keys()),max=Math.max(...counts.values());
  const years=Array.from({length:end-start+1},(_,i)=>start+i);
- $('publication-timeline').innerHTML='<div class="timeline-bars" style="grid-template-columns:repeat('+years.length+',minmax(36px,1fr))">'+years.map(y=>{const n=counts.get(y)||0;return '<button type="button" class="timeline-year" data-year="'+y+'" aria-label="'+y+': '+n+' published or accepted mathematics papers"><span class="bar-area"><span class="bar-count">'+n+'</span><span class="bar" style="height:'+Math.round(n/max*88)+'px;'+(n===0?'visibility:hidden':'')+'"></span></span><span class="year-label">'+y+'</span></button>';}).join('')+'</div>';
+ $('publication-timeline').innerHTML='<div class="timeline-bars" style="grid-template-columns:repeat('+years.length+',minmax(36px,1fr))">'+years.map(y=>{const n=counts.get(y)||0;return '<button type="button" class="timeline-year" data-year="'+y+'" '+(n===0?'disabled ':'')+'aria-label="'+y+': '+n+' published or accepted mathematics papers"><span class="bar-area"><span class="bar-count">'+n+'</span><span class="bar" style="height:'+Math.round(n/max*88)+'px;'+(n===0?'visibility:hidden':'')+'"></span></span><span class="year-label">'+y+'</span></button>';}).join('')+'</div>';
  $('publication-timeline').addEventListener('click',e=>{const b=e.target.closest('[data-year]');if(b)openPublicationSelection(Number(b.dataset.year));});
 }
 renderHomeResearch();
@@ -291,17 +292,17 @@ renderCV('full');
 const pagePaths={home:'/',publications:'/publications.html',profile:'/profile.html',education:'/education.html',cv:'/cv.html'};
 function route(){
  const wasCV=!$('cv').hidden,hash=location.hash.slice(1),pathPage=Object.keys(pagePaths).find(k=>pagePaths[k]===location.pathname)||'home';
- const requested=hash&&hash!=='main'?hash:pathPage;
+ const yearAnchor=/^published-\d{4}$/.test(hash);const requested=yearAnchor?'publications':(hash&&hash!=='main'?hash:pathPage);
  const p=requested==='mathematics-education'?'education':requested==='people'?'profile':requested==='teaching'?'education':(Object.hasOwn(pagePaths,requested)?requested:pathPage);
  if(p==='cv'&&!wasCV)renderCV('full');
  document.querySelectorAll('.page').forEach(el=>el.hidden=el.id!==p);
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===pagePaths[p]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.title=(p==='home'?'Boram Park | Graph Theory and Combinatorics':({publications:'Publications',profile:'Academic Profile',education:'Education & Students',cv:'Curriculum Vitae'}[p]+' | Boram Park'))+' | Seoul National University';
- if(requested==='mathematics-education')requestAnimationFrame(()=>$('mathematics-education').scrollIntoView());else if(hash!=='main')window.scrollTo(0,0);
+ if(yearAnchor){requestAnimationFrame(()=>{const target=$(hash);if(target)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);});}else if(requested==='mathematics-education')requestAnimationFrame(()=>$('mathematics-education').scrollIntoView());else if(hash!=='main')window.scrollTo(0,0);
 }
 function initPublicationUrl(){
  const params=new URLSearchParams(location.search),y=params.get('year'),paper=params.get('paper');
- if(y&&/^\d{4}$/.test(y)){activeYear=Number(y);activeStatus='Published / accepted';}
+ if(y&&/^\d{4}$/.test(y)&&!paper){params.delete('year');history.replaceState(null,'',location.pathname+(params.size?'?'+params.toString():'')+'#published-'+y);}
  if(paper)activePaper=paper;
 }
 
