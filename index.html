@@ -221,7 +221,11 @@ $('publications').addEventListener('click',e=>{
 
 function openPublicationSelection(year=null){
  if(year===null){window.location.assign('/publications.html');return;}
- window.location.assign('/publications.html?year='+encodeURIComponent(year)+'&filter=20261209');
+ activeTopic='All';activeStatus='Published / accepted';query='';activeYear=Number(year);activeAuthor=null;activePaper=null;
+ $('search').value='';
+ history.pushState(null,'','/publications.html?year='+encodeURIComponent(year));
+ render();route();
+ window.scrollTo({top:0,behavior:'instant'});
 }
 function renderHomeResearch(){
  const published=pubs.filter(p=>p.id!=null),counts=new Map();
@@ -302,7 +306,7 @@ function route(){
 }
 function initPublicationUrl(){
  const params=new URLSearchParams(location.search),paper=params.get('paper'),anchor=location.hash.match(/^#published-(\d{4})$/),y=params.get('year')||params.get('jump')||(anchor?anchor[1]:null);
- if(y&&/^\d{4}$/.test(y)&&!paper){activeYear=Number(y);activeStatus='Published / accepted';history.replaceState(null,'','/publications.html?year='+encodeURIComponent(y)+'&filter=20261209');}
+ if(y&&/^\d{4}$/.test(y)&&!paper){activeYear=Number(y);activeStatus='Published / accepted';history.replaceState(null,'','/publications.html?year='+encodeURIComponent(y));}
  if(paper)activePaper=paper;
 }
 
@@ -335,5 +339,6 @@ $('visitor-stats-open').addEventListener('click',openVisitorStats);
 $('visitor-stats-close').addEventListener('click',()=>statsDialog.close());
 statsDialog.addEventListener('click',e=>{if(e.target===statsDialog)statsDialog.close()});
 $('back-top').addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+window.addEventListener('popstate',()=>{activeTopic='All';activeStatus='All';query='';activeYear=null;activeAuthor=null;activePaper=null;$('search').value='';initPublicationUrl();render();route();});
 window.addEventListener('hashchange',route);initPublicationUrl();render();route();
 </script></body></html>
