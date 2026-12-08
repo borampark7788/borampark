@@ -85,6 +85,7 @@
  #education .student-groups .compact-list .name {white-space:normal}
  #education .student-note {grid-column:1/-1}
 }
+@media screen{#mathematics-education .education-publication-items{padding-left:1.25em;margin:8px 0}#mathematics-education .education-publication-items>li{margin:8px 0;padding-left:2px}#mathematics-education .textbook-links{margin:5px 0}#education-research{display:inline}#education-research .education-citation{display:inline}#education-research .paper-links{margin-top:3px}}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -102,7 +103,7 @@
 </section>
 <section class="page" hidden="" id="education">
 <div class="pagehead"><div><h1>Education &amp; Students</h1></div></div>
-<div class="section" id="mathematics-education"><h2>Publications in Mathematics Education</h2><h3>Textbooks</h3><p class="compact-note">High school mathematics textbooks for the 2022 revised national curriculum, Jihaksa (지학사).</p><div class="textbook-links" id="textbooks"></div><h3>Research Article</h3><div id="education-research"></div></div>
+<div class="section" id="mathematics-education"><h2>Publications in Mathematics Education</h2><ul class="education-publication-items"><li><strong>Textbooks.</strong> High school mathematics textbooks for the 2022 revised national curriculum, Jihaksa (지학사).<div class="textbook-links" id="textbooks"></div></li><li><strong>Research paper.</strong> <div id="education-research"></div></li></ul></div>
 <div class="section"><h2>Current Students and Research Project Members</h2><p class="compact-note muted">Seoul National University</p><div class="student-groups"><div><h3>Master's Students</h3><div id="masters"></div></div><div><h3>Doctoral Students</h3><div id="doctoral"></div><h3>Research Project Members</h3><div id="project-members"></div></div></div></div>
 <div class="section"><h2>Former Undergraduate Interns</h2><p class="compact-note" id="interns" lang="ko"></p></div>
 <div class="section"><h2>Former Graduate Students</h2><p class="compact-note muted">Ajou University</p><div id="alumni"></div></div><div class="section" id="miscellaneous"><h2>Miscellaneous</h2><ul class="record-list academic-list"><li><span class="date">Jul 2026</span><div><a href="https://youtu.be/q3sbcaeE39Y" target="_blank" rel="noopener noreferrer">역사상 가장 위대한 수학자는 누구일까?</a> (샤로잡다 시즌2, 서울대학교 수학교육과 교수진)</div></li><li><span class="date">Oct 2024</span><div><a href="https://www.math.snu.ac.kr/bbs/board.php?bo_table=Math_Video&amp;wr_id=123" target="_blank" rel="noopener noreferrer">색과 그래프: 그래프 색칠 문제의 매력과 도전</a> (SNU undergraduate lecture)</div></li><li><span class="date">2017</span><div>그래프는 모든 곳에 있다 (아주대학보)</div></li><li><span class="date">Sep 2016</span><div><a href="https://images.dongascience.com/uploads/article/pdf/201609/M201609N020.pdf" target="_blank" rel="noopener noreferrer">재미난 수학이 삶을 바꾸다</a> (수학동아, 젊은 수학자를 만나다)</div></li><li><span class="date">2015</span><div>아주인사이트 인물 소개 (아주대학교)</div></li></ul></div>
@@ -139,7 +140,7 @@ function render(){const q=query.toLowerCase().trim();const ps=pubs.filter(p=>(ac
 $('search').addEventListener('input',e=>{query=e.target.value;render()});$('publications').addEventListener('click',e=>{let b=e.target.closest('button[data-topic],button[data-status]');if(!b)return;let wasTag=b.classList.contains('tag');if(b.dataset.topic)activeTopic=b.dataset.topic;else activeStatus=b.dataset.status;render();if(wasTag)$('topics').scrollIntoView({behavior:'smooth',block:'start'});});
 function profilesHtml(links){return links.map(([n,u])=>`<a class="profile" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}<span class="external" aria-hidden="true">↗</span></a>`).join('')}
 $('research-profiles').innerHTML=profilesHtml(D.links);
-$('education-research').innerHTML=edu.map(p=>paperCard(p,true)).join('');
+$('education-research').innerHTML=edu.map(p=>`<div class="education-citation">${citation(p)}${p.title_ko?`<div class="muted" lang="ko">${esc(p.title_ko)}</div>`:''}${paperLinks(p)?`<div class="paper-links">${paperLinks(p)}</div>`:''}</div>`).join('');
 $('alumni').innerHTML='<ul class="compact-list alumni-list">'+D.alumni.map(([n,d,t])=>`<li><span class="name">${esc(n)}</span><span class="date">${esc(d)}</span><span class="thesis">${esc(t)}</span></li>`).join('')+'</ul>';
 function studentList(arr){return '<ul class="compact-list">'+arr.map(([n,d,t])=>`<li><span class="name">${esc(n)}</span><span class="date">${esc(d)}</span>${t?`<span class="student-note">${esc(t)}</span>`:''}</li>`).join('')+'</ul>'}
 for(const [key,rows] of Object.entries(D.students))$(key).innerHTML=studentList(rows);
