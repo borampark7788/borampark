@@ -217,8 +217,9 @@ def print_metrics(page):
             sectionGaps:Array.from(document.querySelectorAll('#cv-print-content > .section + .section')).map(el=>parseFloat(getComputedStyle(el).marginTop))};
         }""")
     finally:
-        # Clear the override so page.pdf() selects actual print media itself.
-        page.emulate_media(media=None)
+        # Python's None omits this parameter; the literal "null" sends no-override.
+        page.emulate_media(media="null")
+        assert not page.evaluate("matchMedia('print').matches"), "Print media override was not cleared"
 
 
 def pdf_summary(path):
@@ -524,7 +525,8 @@ def regression(browser, site, base, output):
     expect(page.locator("#cv-print-content")).to_be_visible()
     assert page.locator("#home").is_hidden()
     assert page.locator("nav").is_hidden()
-    page.emulate_media(media=None)
+    page.emulate_media(media="null")
+    assert not page.evaluate("matchMedia('print').matches"), "Print media override was not cleared"
     results.append("Full/short CV print actions retain selected publications, education publications, talks and print-only layout")
 
     page.locator("#visitor-stats-open").click()
