@@ -56,12 +56,17 @@ jobs:
           old_footer = '<span><strong>Boram Park</strong> · Seoul National University</span>'
           new_footer = '<span><a class="footer-home" href="/" aria-label="Boram Park · SNU homepage"><strong>Boram Park</strong> · SNU</a></span>'
           footer_styles = '.foot .footer-home{color:inherit;text-decoration:none}\n.foot .footer-home:hover{text-decoration:underline}\n.foot .footer-home:focus-visible{outline:2px solid currentColor;outline-offset:4px}\n'
+          full_button = '<button class="primary" id="full-cv" type="button">Print Full CV / Save as PDF</button>'
+          without_talks_button = '<button class="primary" id="full-cv-without-talks" type="button">Print Full CV without Talks / Save as PDF</button>'
           for source in (root / 'original-site').glob('*.html'):
               original = source.read_text()
               assert original.count(old_phone) == 1, f'Unexpected baseline phone markup: {source.name}'
               assert original.count(old_footer) == 1, f'Unexpected baseline footer markup: {source.name}'
               assert original.count('</style>') == 1, f'Unexpected baseline stylesheet: {source.name}'
+              assert original.count(full_button) == 1, f'Unexpected baseline CV button: {source.name}'
               approved = original.replace(old_phone, new_phone).replace(old_footer, new_footer)
+              # Approved new button only; its new PDF is tested against Full minus Presentations.
+              approved = approved.replace(full_button, full_button + without_talks_button)
               source.write_text(approved.replace('</style>', footer_styles + '</style>'))
           html = (root / 'original-site/index.html').read_text()
           data = json.loads(re.search(r'<script id="site-data" type="application/json">(.*?)</script>', html, re.S)[1])

@@ -45,6 +45,7 @@ PAGES = {
     "cv": "/cv.html",
 }
 VIEWPORTS = {"desktop": {"width": 1280, "height": 900}, "mobile": {"width": 390, "height": 844}}
+CV_BUTTONS = ["full-cv", "full-cv-without-talks", "short-cv"]
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -204,6 +205,20 @@ def assert_year(page, data, year):
     assert page.locator('#status [data-status="Published / accepted"]').get_attribute("aria-pressed") == "true"
 
 
+def assert_cv_buttons(page):
+    assert page.locator(".cv-print-actions button").evaluate_all("els=>els.map(el=>el.id)") == CV_BUTTONS
+    for button in CV_BUTTONS:
+        expect(page.locator(f"#{button}")).to_be_visible()
+        expect(page.locator(f"#{button}")).to_be_enabled()
+
+
+def without_talks_snapshot(page):
+    return page.locator("#cv-print-content").evaluate("""el=>{
+      const clone=el.cloneNode(true);clone.querySelectorAll('.cv-talks').forEach(section=>section.remove());
+      return {html:clone.innerHTML,text:clone.textContent};
+    }""")
+
+
 def print_metrics(page):
     """Capture actual print CSS; only logo, blue rules and section gaps may change."""
     page.emulate_media(media="print")
@@ -212,7 +227,8 @@ def print_metrics(page):
           const logo=document.querySelector('.cv-print-logo');
           const typography=Array.from(document.querySelectorAll('.cvheader h1,.cvheader p,#cv-print-content h2,#cv-print-content h3,#cv-print-content p,#cv-print-content li,#cv-print-content .date'))
             .filter(el=>el.checkVisibility({checkVisibilityCSS:true})).map(el=>{const s=getComputedStyle(el);return {
-              text:el.textContent,tag:el.tagName,font:[s.fontFamily,s.fontSize,s.fontWeight,s.fontStyle,s.lineHeight,s.letterSpacing,s.color]
+              text:el.textContent,tag:el.tagName,id:el.id,in_talks:Boolean(el.closest('.cv-talks')),
+              font:[s.fontFamily,s.fontSize,s.fontWeight,s.fontStyle,s.lineHeight,s.letterSpacing,s.color]
             }});
           const dividers=Array.from(document.querySelectorAll('.cvheader,#cv-print-content h2')).map(el=>{
             const s=getComputedStyle(el);return {color:s.borderBottomColor,width:parseFloat(s.borderBottomWidth),style:s.borderBottomStyle};
@@ -284,9 +300,16 @@ def capture(browser, site, base, output, baseline=False, comparison_date=None):
                     page.pdf(path=str(output / "cv-short.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
                 page.locator("#full-cv").click()
                 result[f"{viewport_name}-cv-full-print"] = page.evaluate("window.__printed.at(-1)")
+                result[f"{viewport_name}-cv-full-print"]["without_talks"] = without_talks_snapshot(page)
                 result[f"{viewport_name}-cv-full-print"]["metrics"] = print_metrics(page)
                 if viewport_name == "desktop":
                     page.pdf(path=str(output / "cv-full.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
+                if not baseline:
+                    page.locator("#full-cv-without-talks").click()
+                    result[f"{viewport_name}-cv-full-without-talks-print"] = page.evaluate("window.__printed.at(-1)")
+                    result[f"{viewport_name}-cv-full-without-talks-print"]["metrics"] = print_metrics(page)
+                    if viewport_name == "desktop":
+                        page.pdf(path=str(output / "cv-full-without-talks.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
         context.close()
     (output / "content.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
     return result
@@ -297,7 +320,14 @@ def compare_capture(current, reference, output):
     baseline = json.loads((reference / "content.json").read_text())
     comparisons, failures = [], []
     for name, value in current.items():
-        original = baseline[name]
+        if name.endswith("-cv-full-without-talks-print"):
+            original=copy.deepcopy(baseline[name.replace("-full-without-talks-print","-full-print")])
+            original["text"]=original["without_talks"]["text"]
+            original["metrics"]["typography"]=[entry for entry in original["metrics"]["typography"] if not entry["in_talks"]]
+            for entry in original["metrics"]["typography"]:
+                if entry["id"]=="cv-print-kind": entry["text"]="Curriculum Vitae (without Talks)"
+        else:
+            original = baseline[name]
         # DOM may change structurally, but text and print content remain invariant.
         if value["text"] != original["text"]:
             failures.append(f"Visible content changed: {name}")
@@ -336,8 +366,11 @@ def compare_capture(current, reference, output):
         comparisons.append({"page": name, "size": after.size, "identical_pixels": bounds is None,
                             "identical_layout": same_layout, "geometry_differences":layout_diff,
                             "difference_bounds": bounds, "edge_raster_noise": noise})
-    for kind in ("full", "short"):
-        before = pdf_summary(reference / f"cv-{kind}.pdf")
+    for kind in ("full", "short", "full-without-talks"):
+        before = pdf_summary(reference / ("cv-full.pdf" if kind=="full-without-talks" else f"cv-{kind}.pdf"))
+        if kind=="full-without-talks":
+            assert before["text"].count("Presentations")==1, "Baseline Presentations heading is ambiguous"
+            before["text"]=before["text"].split("Presentations",1)[0].strip().replace("Curriculum Vitae","Curriculum Vitae (without Talks)",1)
         after = pdf_summary(output / f"cv-{kind}.pdf")
         same = before["text"] == after["text"]
         one_logo = len(after["images"][0])==1 and all(not images for images in after["images"][1:])
@@ -380,6 +413,7 @@ def regression(browser, site, base, output):
         assert page.locator(".page:visible").inner_text().strip()
         if name == "home":
             expect(page.locator("#research-profiles a")).to_have_count(len(data["links"]))
+        if name == "cv": assert_cv_buttons(page)
         footer_home=page.locator(".foot .footer-home")
         expect(footer_home).to_have_text("Boram Park · SNU")
         expect(footer_home).to_have_attribute("href", "/")
@@ -519,18 +553,31 @@ def regression(browser, site, base, output):
     results.append("Existing jump/hash links and paper-link precedence remain compatible")
 
     visit(page, base, "/cv.html")
-    for kind in ("short", "full"):
-        page.locator(f"#{kind}-cv").click()
+    canonical_modes={}
+    full_without_talks=None
+    for kind in ("full", "full-without-talks", "short", "full-without-talks", "full", "short", "full"):
+        button="full-cv-without-talks" if kind=="full-without-talks" else f"{kind}-cv"
+        page.locator(f"#{button}").click()
         printed = page.evaluate("window.__printed.at(-1)")
         assert printed["short"] == (kind == "short")
+        if kind in canonical_modes:
+            assert printed["html"]==canonical_modes[kind], f"CV mode contaminated by previous selection: {kind}"
+        else:
+            canonical_modes[kind]=printed["html"]
+        if kind=="full": full_without_talks=without_talks_snapshot(page)["html"]
+        if kind=="full-without-talks":
+            assert printed["html"]==full_without_talks, "Without Talks changed content beyond the Presentations section"
+            expect(page.locator("#cv-print-kind")).to_have_text("Curriculum Vitae (without Talks)")
+        else:
+            expect(page.locator("#cv-print-kind")).to_have_text("Curriculum Vitae")
         expected = [p for p in papers if p["id"] in data["shortPublicationIds"]] if kind == "short" else papers
         for paper in expected:
             assert paper["title"] in printed["text"], f"missing {kind} CV paper: {paper['key']}"
         assert "Publications in Mathematics Education" in printed["text"]
-        if kind == "short":
-            assert "Presentations" not in printed["text"]
+        if kind in ("short", "full-without-talks"):
+            assert page.locator("#cv-print-content .cv-talks").count()==0
         else:
-            assert "Presentations" in printed["text"]
+            assert page.locator("#cv-print-content .cv-talks").count()==1
             for _, _, title in data["talks"]:
                 assert title in printed["text"]
     page.emulate_media(media="print")
@@ -539,7 +586,7 @@ def regression(browser, site, base, output):
     assert page.locator("nav").is_hidden()
     page.emulate_media(media="null")
     assert not page.evaluate("matchMedia('print').matches"), "Print media override was not cleared"
-    results.append("Full/short CV print actions retain selected publications, education publications, talks and print-only layout")
+    results.append("Three CV modes preserve contents; Without Talks differs only by Presentations; repeated mode switches do not contaminate subsequent output")
 
     page.locator("#visitor-stats-open").click()
     expect(page.locator("#visitor-stats-dialog")).to_be_visible()
@@ -569,6 +616,12 @@ def regression(browser, site, base, output):
     for name, path in PAGES.items():
         visit(page, base, path)
         expect(page.locator(f"#{name}")).to_be_visible()
+        if name == "cv":
+            assert_cv_buttons(page)
+            for button in CV_BUTTONS:
+                previous=page.evaluate("window.__printed.length")
+                page.locator(f"#{button}").tap()
+                assert page.evaluate("window.__printed.length")==previous+1
         overflow = page.evaluate("document.documentElement.scrollWidth > innerWidth + 1")
         assert not overflow, f"Mobile document overflows: {name}"
         footer_home=page.locator(".foot .footer-home")
@@ -640,6 +693,12 @@ def future_content_regression(browser, site):
             full = page.evaluate("window.__printed.at(-1).text")
             for text in (paper["title"], activity[2], service[1]):
                 assert text in full, f"Future Full CV did not receive {text}"
+            expected_without_talks=without_talks_snapshot(page)["html"]
+            page.locator("#full-cv-without-talks").click()
+            without_talks=page.evaluate("window.__printed.at(-1)")
+            assert without_talks["html"]==expected_without_talks
+            assert paper["title"] in without_talks["text"] and service[1] in without_talks["text"]
+            assert activity[2] not in without_talks["text"]
             page.locator("#short-cv").click()
             short = page.evaluate("window.__printed.at(-1).text")
             assert paper["title"] not in short, "Short CV unexpectedly changed curated paper selection"
@@ -654,7 +713,7 @@ def future_content_regression(browser, site):
             assert paper["title"] in page.evaluate("window.__printed.at(-1).text")
             assert not errors, errors
             context.close()
-    return "Isolated future paper/activity build updates timeline, search, coauthors, profile, Full CV and explicitly selected Short CV"
+    return "Future paper/activity updates Full and Without Talks CV consistently, excluding only talks in the latter, plus explicitly selected Short CV"
 
 
 def main():

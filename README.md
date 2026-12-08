@@ -72,6 +72,20 @@ node scripts/build.mjs --data /path/to/fixture.json --out-dir /tmp/borampark-fix
 
 ## Adding or updating a paper
 
+When the owner supplies a paper or related material and requests an update, the
+maintenance task includes classifying it, matching an existing entry, updating
+the relevant page and CVs, and reviewing whether it belongs in Short CV. The owner
+does not need to request each dependent view separately. These are steps within
+the requested task, not continuous email monitoring or authorization to publish
+unrequested changes.
+
+Classify mathematics research under `papers`, mathematics-education articles
+under `education`, and textbook links under `textbooks`. Check the work's subject
+and verified publication information. Before creating a record, match its title,
+authors, DOI, and arXiv ID against existing entries. An existing preprint that is
+accepted or published must be updated in place, preserving its stable key and
+avoiding a second copy of the same work.
+
 Edit only `data/site.json`, then build and test. A mathematics paper has these
 essential fields:
 
@@ -116,7 +130,11 @@ under the current rules. Publication display retains online-first priority and
 the existing date ordering. Preprints retain their original-submission ordering.
 
 Changing the shared paper record updates the publication list, filter results,
-coauthor counts, permalink content, BibTeX, and Full CV in one build. The tests
+coauthor counts, permalink content, BibTeX, Full CV, and Full CV without Talks in
+one build. For education articles, verify the Education page and shared CV
+education-publication section. Full CV inclusion is required for applicable new
+publications. Review the Short CV selection as part of the same update and report
+whether it was changed or retained. The tests
 reject duplicate identifiers, missing status, string years, invalid dates, unknown
 topics, unsafe URLs, and references to missing Short CV selections.
 
@@ -128,13 +146,42 @@ seminars, conferences, workshops, and presentations use their existing arrays in
 records are newest first; presentations remain chronological. Dates are displayed
 as recorded, including ranges and scheduled labels.
 
+For material about planned or completed activity, use the existing collection
+that represents the actual role. Organized seminars, conferences, or workshops
+belong in their activity collections; a talk title and event belong in `talks`.
+Distinguish attending, organizing, and speaking: simple attendance is not an
+organizing role and must not be inserted in `Conferences and Workshops Organized`
+or described as a presentation. Use the supplied or verified role, resolving any
+missing information rather than guessing.
+Update a matching planned entry when supported completion or date information
+arrives, rather than duplicating it. Preserve the supplied or verified status;
+the passage of an event's date alone does not prove it took place.
+
+The following mapping defines the existing update destinations:
+
+| Material | Shared data | Website destination | CV propagation |
+| --- | --- | --- | --- |
+| Mathematics paper or preprint | `papers` | Publications; published/accepted mathematics counts also feed Home | Full and Full without Talks; selected published/accepted papers in Short |
+| Mathematics-education article or textbook | `education`, `textbooks` | Education | Existing education-publication section in all three variants |
+| Appointments, education, awards, editorial or academic service | Corresponding named arrays | Academic Profile | Existing shared sections in all three variants |
+| Research grant | `grants` | CV | All grants in both Full variants; first grant in Short |
+| Organized seminar, conference, or workshop | `seminarSeries`, `conferences`, `miniWorkshops` | Academic Profile and CV | Both Full variants; omitted from Short under the existing rule |
+| Presentation | `talks` | CV's existing Presentations section | Full only |
+| Student, project member, or alumnus | `students`, `alumni` | Education | No student sections in the current CV variants |
+
 Full CV derives from the same records as the website, includes all mathematics
 papers and the existing education-publication sections, and retains the existing
 screen/print ordering and formatting. No separate CV copy should be edited.
 
+The owner explicitly requested the print-button order **Full CV → Full CV without
+Talks → Short CV**. Full CV without Talks is exactly Full CV with the
+`Presentations` section excluded. It keeps all publications, grants, organized
+events, other sections, ordering, and print style. This additional option is an
+approved feature; it does not change the meaning of Full CV or Short CV.
+
 The owner authorized three PDF-only refinements after the stability work: the
 authentic SNU blue emblem at the left of the first-page header, blue divider lines,
-and slightly wider vertical gaps. These apply to Full and Short CV output without
+and slightly wider vertical gaps. These apply to all three CV variants without
 changing screen layout, CV content, selection, or ordering. The verified local
 `snu-logo.png` is included in isolated builds, so PDF output does not depend on a
 third-party image request. Do not redraw or generate a replacement emblem.
@@ -150,13 +197,15 @@ Short CV derives from the same records but retains its existing selection rules:
 The selection is curated during maintenance; the page does not run an AI ranking
 service. When asked to add a paper or research activity, review the Short CV
 selection as part of that task and preserve the owner's existing intent. Do not
-automatically turn Short CV into a second Full CV. Both CVs use updated titles,
-authors, venues, and dates directly from shared records.
+automatically turn Short CV into a second Full CV or select every new paper by
+default. Assess its suitability for the current curated selection and the owner's
+stated priorities. All variants use updated titles, authors, venues, and dates
+directly from shared records wherever the record is included.
 
 ## Student and alumni maintenance
 
-`students` and `alumni` supply the Education page. Full and Short CV do not
-currently contain student sections. Update a student's current group and alumni
+`students` and `alumni` supply the Education page. None of the three CV variants
+currently contains student sections. Update a student's current group and alumni
 record together when their degree status changes; review both views for missing
 or unintended duplicate entries. Keep legitimate project-member affiliations.
 
@@ -171,13 +220,17 @@ possible future structural improvements; the existing display rules are retained
 
 The required checks include all years 2009–2026 (and newly added years), both
 `All` buttons, reset followed by reload, Back/Forward, coauthor/year transitions,
-desktop/mobile layouts, and Full/Short CV preservation. The empty year 2024 is
+desktop/mobile layouts, and all three CV variants. Full CV without Talks must
+omit only Presentations; test switching among all three print buttons so one
+selection cannot affect the next output. Test future publication/activity
+fixtures against the mapping above. The empty year 2024 is
 expected to have a disabled timeline button.
 
 For the authorized PDF refinements, compare the old and new text and ordering,
-verify the emblem occurs only in the first-page header, and inspect both PDFs for
+verify the emblem occurs only in the first-page header, and inspect all PDFs for
 clipping and pagination issues. The intended blue rules and increased spacing
-change PDF pixels; screen screenshots should still match the approved baseline.
+change PDF pixels; screen screenshots should still match the approved baseline
+apart from the explicitly requested third print button.
 Subsequent stability-only updates should preserve the approved new print design.
 
 Complete the data and browser checks on the proposed code before a production

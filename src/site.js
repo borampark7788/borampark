@@ -163,17 +163,28 @@ function sectionsHtml(sections){return sections.map(([h,a])=>`<div class="sectio
 function renderProfile() {
  $('academic-profile-sections').innerHTML=sectionsHtml(profileSections);
 }
+const cvModes=Object.freeze({
+ full:'Curriculum Vitae',
+ 'full-without-talks':'Curriculum Vitae (without Talks)',
+ short:'Curriculum Vitae'
+});
 let cvVersion='full';
 const shortIds=new Set(D.shortPublicationIds);
 const researchHtml=`<div class="section"><h2>Research Interests</h2><p>Graph coloring, domination, connectivity, structural graph theory, competition graphs, game theory, algebraic combinatorics, and mathematics education.</p></div>`;
 const educationPublicationsHtml=()=>'<div class="section cvpub cv-education-publications"><h2>Publications in Mathematics Education</h2><ul class="cv-education-items"><li>High school mathematics textbooks for the 2022 revised national curriculum, Jihaksa (지학사): '+D.textbooks.map(([n,u])=>ext(u,n)).join(', ')+'.</li>'+edu.map(p=>'<li>'+citation(p)+'</li>').join('')+'</ul></div>';
 const talksHtml=()=>'<div class="section cv-talks"><h2>Presentations</h2><ul class="record-list academic-list">'+D.talks.map(([date,event,title])=>'<li><span class="date">'+esc(date)+'</span><div><span class="talk-title">'+esc(title)+'</span><br>'+esc(event)+'</div></li>').join('')+'</ul></div>';
 const publicationList=(arr,numbered=false)=>'<ol>'+arr.map(p=>`<li${numbered&&p.id?' value="'+p.id+'"':''}>${citation(p)}</li>`).join('')+'</ol>';
+// Full variants share every activity except the optional Presentations section.
+function cvActivitiesHtml(version){
+ if(version==='short')return '';
+ const organized=sectionsHtml([['Conferences, Workshops and Seminars Organized',[...D.seminarSeries,...D.conferences,...D.miniWorkshops]]]);
+ return organized+(version==='full'?talksHtml():'');
+}
 function renderPrintCV(){
  const printContent=$('cv-print-content');
  const math= cvVersion==='short'?publicationList(pubs.filter(p=>shortIds.has(p.id))):'<h3>Published and Accepted</h3>'+publicationList(pubs.filter(p=>p.id),true)+'<h3>Preprints and Manuscripts</h3>'+publicationList(pubs.filter(p=>!p.id));
  const education=educationPublicationsHtml();
- const workshops=cvVersion==='short'?'':sectionsHtml([['Conferences, Workshops and Seminars Organized',[...D.seminarSeries,...D.conferences,...D.miniWorkshops]]])+talksHtml();
+ const workshops=cvActivitiesHtml(cvVersion);
  printContent.innerHTML=$('cv-sections').innerHTML+'<div class="section cvpub"><h2>'+(cvVersion==='short'?'Selected Publications in Mathematics':'Publications in Mathematics')+'</h2>'+math+'</div>'+education+workshops;
  const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
  const dateKey=li=>{
@@ -192,19 +203,24 @@ function renderPrintCV(){
  for(const list of printContent.querySelectorAll('.cvpub ol'))list.replaceChildren(...[...list.children].reverse());
 }
 function renderCV(version){
+ if(!Object.hasOwn(cvModes,version))throw new Error('Unknown CV format: '+version);
  initializedPages.add('cv');
  cvVersion=version;const isShort=version==='short';
- $('cv-print-kind').textContent='Curriculum Vitae';
+ $('cv-print-kind').textContent=cvModes[version];
  $('cv-sections').innerHTML=researchHtml+sectionsHtml([['Education',D.degrees]])+sectionsHtml([['Academic Appointments',D.positions],['Awards and Honors',D.awards],['Editorial Service',D.editorial],['Academic and Professional Service',D.service],[isShort?'Selected Research Support':'Research Grants and Fellowships',isShort?D.grants.slice(0,1):D.grants]]);
  $('cv-papers').innerHTML='<div class="section"><h2>'+(isShort?'Selected Publications in Mathematics':'Publications in Mathematics')+'</h2>'+(isShort?publicationList(pubs.filter(p=>shortIds.has(p.id))):'<h3>Published and Accepted</h3>'+publicationList(pubs.filter(p=>p.id),true)+'<h3>Preprints and Manuscripts</h3>'+publicationList(pubs.filter(p=>!p.id)))+'</div>'+educationPublicationsHtml();
- $('cv-tail').innerHTML=isShort?'':sectionsHtml([['Conferences, Workshops and Seminars Organized',[...D.seminarSeries,...D.conferences,...D.miniWorkshops]]])+talksHtml();
+ $('cv-tail').innerHTML=cvActivitiesHtml(version);
 
  $('cv-print-ai-note').hidden=!isShort;
  $('cv').classList.toggle('short-cv',isShort);
  renderPrintCV();
 }
-$('short-cv').addEventListener('click',()=>{renderCV('short');window.print()});
-$('full-cv').addEventListener('click',()=>{renderCV('full');window.print()});
+// Preserve the selected mode for browser printing after the dialog closes.
+// Every explicit print action rebuilds the complete CV so modes cannot leak.
+function printCV(version){renderCV(version);window.print();}
+$('full-cv').addEventListener('click',()=>printCV('full'));
+$('full-cv-without-talks').addEventListener('click',()=>printCV('full-without-talks'));
+$('short-cv').addEventListener('click',()=>printCV('short'));
 
 const pagePaths={home:'/',publications:'/publications.html',profile:'/profile.html',education:'/education.html',cv:'/cv.html'};
 function resolveRoute() {

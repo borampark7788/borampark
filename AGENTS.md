@@ -4,7 +4,7 @@
 
 The owner has approved the present design and feature set. Preserve the layout,
 colors, typography, responsive behavior, wording, navigation, publication ordering,
-and Full/Short CV print format. Do not add features or redesign the site as part of
+and the accepted CV print formats. Do not add features or redesign the site as part of
 content maintenance or stability fixes.
 
 The owner subsequently authorized exactly three print/PDF design refinements:
@@ -14,11 +14,18 @@ The owner subsequently authorized exactly three print/PDF design refinements:
 - Slightly wider vertical gaps in the printed CV.
 
 These refinements apply only to print/PDF output and are now part of the accepted
-Full/Short CV design. Preserve the screen design and all CV content, selection,
+CV print design shared by all three variants. Preserve the screen design and all CV content, selection,
 and ordering. Keep the emblem in the first-page header rather than repeating it
 on later pages. Use the verified local `snu-logo.png`; never substitute a drawn,
 generated, or unofficial approximation. Include this asset in isolated builds so
 printing does not depend on a third-party image request.
+
+The owner also explicitly authorized a third print option, `Full CV without
+Talks`, placed between Full CV and Short CV. It is the same Full CV with only
+the `Presentations` section omitted. Retain every other Full CV section,
+publication, grant, and organized-event record with the same ordering and print
+style. This button and variant are an authorized exception to the earlier
+no-new-features constraint; they do not authorize other interface changes.
 
 ## Edit the source, then generate every entry point
 
@@ -37,25 +44,46 @@ printing does not depend on a third-party image request.
 
 ## Publication and research updates
 
+When the owner supplies material and asks for a site update, handle classification,
+matching existing records, related page/CV propagation, and Short CV selection
+review as parts of that task. Do not leave these as separate follow-up tasks for
+the owner when the supplied or verified information is sufficient. This workflow
+applies to requested maintenance; it is not a standing instruction to monitor
+email, invent future activity, or publish changes outside the current request and
+session authorization.
+
 1. Verify bibliographic details supplied by the owner or authoritative sources.
    Do not invent dates, DOI/arXiv IDs, author names, status, or research activities.
 2. Add/update the record once in `data/site.json`. Maintain author spelling and
    existing topic labels. `id` is an integer for published/accepted mathematics
    papers and explicit `null` for preprints/manuscripts. `year`/`month` are numbers;
    month `0` means unknown. Preserve the stable `key` when a preprint is accepted.
+   Classify mathematics research in `papers`, mathematics-education articles in
+   `education`, and textbook links in `textbooks`. Use the work's actual subject
+   and publication information rather than its author or venue name alone.
 3. Preserve existing publication numbers. New publication numbers must be unique.
    Do not duplicate a preprint as a separate published paper when promoting it.
+   Match the supplied title/authors and verified DOI/arXiv identifiers against
+   existing records before creating a new one. Update the existing preprint in
+   place when acceptance or publication details arrive.
 4. Use `firstSubmitted` only for the original verified arXiv v1 UTC date, never a
    revision date. Use `publishedDate` only when its exact publication date is
    verified. Preserve the current sorting rules.
 5. Check the publication list, timeline, coauthor counts, permalink, BibTeX, and
-   Full CV after changes. They derive from the shared data.
+   applicable education page after changes. Full CV must contain the new or
+   updated publication, and Full CV without Talks must contain the same record.
+   Both derive from the shared data.
 6. Review `shortPublicationIds` whenever publications or research activity change.
    Preserve the current curated selection unless the new information warrants a
    revision under the owner's existing intent. Full CV contains all qualifying
    records; Short CV contains the selected published mathematics papers, the first
    grant, and the existing shared profile/education sections. Do not silently
    replace this with an invented importance score or include every paper.
+   Consider whether the new work belongs in the existing curated selection;
+   report a justified selection change or that the selection was reviewed and
+   retained. A preprint is not eligible for `shortPublicationIds` until published
+   or accepted. Mathematics-education publications follow their existing shared
+   CV section rather than the mathematics-paper selection list.
 7. Update activity arrays in their intended display order. Most profile arrays
    are newest first, presentations retain chronological order, and printed CV
    records follow the current print sorter. Keep the most recent selected grant
@@ -64,10 +92,33 @@ printing does not depend on a third-party image request.
    in `src/template.html` and matching `sitemap.xml` dates using the owner's local
    date. A code-only repair need not change the content date.
 
+### Planned and completed academic activity
+
+Classify supplied appointments, awards, service, grants, organized seminars/
+conferences/workshops, and presentations into their existing data collections.
+An organizing role belongs in the relevant activity collection; a presentation
+with a talk title belongs in `talks`. Match an existing planned record before
+adding a completed one, and keep distinct roles only when both are supported.
+Distinguish attendance, organization, and speaking. Attendance alone must not be
+listed under `Conferences and Workshops Organized` or converted into a talk.
+Use the role established by the supplied material or verified evidence; if it is
+unclear, resolve the missing fact rather than inventing a role to fit a section.
+
+Preserve supplied or verified dates and status. Mark a planned event as scheduled
+when appropriate; remove or revise that status only when completion, cancellation,
+or a date change is supported by new information. A date passing by itself does
+not establish that the activity occurred. Keep unspecified dates unspecified.
+
+Check the existing destination page and Full CV for every relevant update.
+Full CV without Talks includes all Full CV activity except the `Presentations`
+section. Short CV retains its existing scope: shared profile/service sections and
+the selected grant, without the long organized-events or presentations lists.
+Do not add a separate activity page or broaden a CV's scope implicitly.
+
 The wording that Short CV is selected by AI describes the editorial selection
 made during maintenance. The browser does not call an AI service. Keep selection
-references synchronized and report whether a new item is in Full CV, Short CV,
-or both after a content update.
+references synchronized and report which of the three CV variants includes each
+updated item.
 
 ### arXiv announcement updates
 
@@ -76,13 +127,14 @@ paper record: set `arxiv`, remove `arxivPending` (or set it to `false`), and cha
 `venue` from `Manuscript` to `arXiv preprint`. Preserve its `key`, original
 `firstSubmitted`, and unpublished `id: null`. The validator rejects an announced
 ID combined with pending status or a stale Manuscript label. Check the website,
-BibTeX, and Full CV; Short CV continues to select published/accepted papers only.
+BibTeX, Full CV, and Full CV without Talks; Short CV continues to select
+published/accepted mathematics papers only.
 
 ### Student updates
 
 Current students, project members, and alumni are displayed on the Education
-page. The current Full/Short CV rules do not include student sections; do not
-promise that a student-list edit will add one to either CV.
+page. None of the three current CV variants includes student sections; do not
+promise that a student-list edit will add one to a CV.
 
 When a student changes degree status or graduates, update the appropriate current
 group and alumni record together, using only supplied or verified degree, date,
@@ -115,9 +167,11 @@ The owner's explicit regression checklist is:
 - Test browser Back and Forward between home and year-selected publications.
 - Test switching between coauthor and year filtering without stale selection.
 - Test desktop and mobile sizes, including horizontal timeline navigation.
-- Preserve Full CV screen and printed output, Short CV selection and print
-  output, and verify a temporary future content fixture updates their existing
-  rules. Never publish fixture data.
+- Preserve Full CV content and output, Short CV selection and output, and Full
+  CV without Talks with only `Presentations` omitted. Switch among all three
+  print buttons and verify that choosing one never changes the next variant's
+  content. Use temporary publication/activity fixtures to verify shared updates;
+  presentations must appear only in Full CV. Never publish fixture data.
 
 Also check direct visits to all five pages, topic/status/search intersections,
 `Clear selection`, individual permalinks, citation copy, and print buttons.
@@ -129,7 +183,8 @@ verified public interaction. Never report all three from a source-string check.
 
 For the three authorized PDF refinements, preserve exact CV text and section/
 publication order while checking the requested first-page emblem, blue rules,
-and increased gaps. Screen screenshots must remain unchanged. Old PDF pixel
+and increased gaps. Preserve screen appearance except for the explicitly
+requested third CV button. Old PDF pixel
 equality is intentionally not an acceptance criterion for this design change;
 inspect the resulting PDFs for missing content, clipping, awkward page breaks,
 and an emblem repeated on later pages. Future stability-only work must preserve
