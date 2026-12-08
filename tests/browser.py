@@ -129,10 +129,25 @@ def prepare_capture(page, viewport):
 
 def screen_geometry(page):
     return page.evaluate("""()=>Array.from(document.body.querySelectorAll('*'))
-      .filter(el=>{const r=el.getBoundingClientRect();return el.checkVisibility({checkVisibilityCSS:true})&&r.width>0&&r.height>0})
+      .filter(el=>{const r=el.getBoundingClientRect();return el.namespaceURI==='http://www.w3.org/1999/xhtml'&&el.checkVisibility({checkVisibilityCSS:true})&&r.width>0&&r.height>0})
       .map(el=>{const r=el.getBoundingClientRect();return {
-        tag:el.tagName,id:el.id,classes:el.getAttribute('class'),rect:[r.x,r.y,r.width,r.height]
+        tag:el.tagName,id:el.id,classes:el.getAttribute('class'),rect:[r.x,r.y,r.width,r.height].map(n=>Math.round(n*64)/64)
       }})""")
+
+
+def geometry_differences(before, after):
+    """Show mismatches on the 1/64 CSS-pixel layout grid; SVG stays pixel-tested."""
+    differences = []
+    if len(before) != len(after):
+        differences.append({"before_elements":len(before),"after_elements":len(after)})
+    for index in range(max(len(before),len(after))):
+        old=before[index] if index<len(before) else None
+        new=after[index] if index<len(after) else None
+        if old != new:
+            differences.append({"index":index,"before":old,"after":new})
+            if len(differences)>=10:
+                break
+    return differences
 
 
 def raster_noise(before, after, diff):
@@ -202,7 +217,8 @@ def print_metrics(page):
             sectionGaps:Array.from(document.querySelectorAll('#cv-print-content > .section + .section')).map(el=>parseFloat(getComputedStyle(el).marginTop))};
         }""")
     finally:
-        page.emulate_media(media="screen")
+        # Clear the override so page.pdf() selects actual print media itself.
+        page.emulate_media(media=None)
 
 
 def pdf_summary(path):
@@ -295,8 +311,9 @@ def compare_capture(current, reference, output):
         if value["screen_text"] != original["screen_text"]:
             failures.append(f"Visible screen text changed: {name}")
         same_layout = value["layout"] == original["layout"]
+        layout_diff=geometry_differences(original["layout"],value["layout"])
         if not same_layout:
-            failures.append(f"Visible element geometry changed: {name}")
+            failures.append(f"Visible element geometry changed: {name}: {json.dumps(layout_diff[:2],ensure_ascii=False)}")
         before = Image.open(reference / picture.name).convert("RGB")
         after = Image.open(picture).convert("RGB")
         if before.size != after.size:
@@ -311,7 +328,8 @@ def compare_capture(current, reference, output):
             if not noise["accepted"]:
                 failures.append(f"Visible pixels changed: {name}: {bounds}")
         comparisons.append({"page": name, "size": after.size, "identical_pixels": bounds is None,
-                            "identical_layout": same_layout, "difference_bounds": bounds, "edge_raster_noise": noise})
+                            "identical_layout": same_layout, "geometry_differences":layout_diff,
+                            "difference_bounds": bounds, "edge_raster_noise": noise})
     for kind in ("full", "short"):
         before = pdf_summary(reference / f"cv-{kind}.pdf")
         after = pdf_summary(output / f"cv-{kind}.pdf")
@@ -506,7 +524,7 @@ def regression(browser, site, base, output):
     expect(page.locator("#cv-print-content")).to_be_visible()
     assert page.locator("#home").is_hidden()
     assert page.locator("nav").is_hidden()
-    page.emulate_media(media="screen")
+    page.emulate_media(media=None)
     results.append("Full/short CV print actions retain selected publications, education publications, talks and print-only layout")
 
     page.locator("#visitor-stats-open").click()

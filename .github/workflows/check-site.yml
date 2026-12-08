@@ -78,6 +78,7 @@ jobs:
             ${{ runner.temp }}/site-test-results/*.pdf
             ${{ runner.temp }}/baseline-screens/*.png
             ${{ runner.temp }}/baseline-screens/*.pdf
+            ${{ runner.temp }}/baseline-screens/*.json
             ${{ runner.temp }}/current-screens/*.png
             ${{ runner.temp }}/current-screens/*.pdf
             ${{ runner.temp }}/current-screens/*.json
