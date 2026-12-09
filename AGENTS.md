@@ -1,5 +1,41 @@
 # Site maintenance rules
 
+## Mandatory entry point for every website task
+
+For any owner request about borampark.com (including 홈페이지 수정, 홈페이지 기록,
+홈페이지 설정, inspection, maintenance, or deployment), first read the latest
+root AGENTS.md and docs/maintenance.md from the repository's current branch.
+Read README.md and docs/architecture-review.md when the task concerns structure,
+performance, settings or release. Never rely solely on a previous chat or an
+old local copy. These repository instructions are the durable project record;
+they do not grant permission beyond the owner's current request.
+
+### Non-negotiable release gate
+
+1. Read current main and identify the canonical source before editing.
+2. Edit only the source, never a generated HTML file independently.
+3. Regenerate all five outputs using the actual build algorithm. If execution
+   is unavailable, reproduce its transformations exactly and verify with CI.
+4. Inspect the diff for unrelated changes and include source and all affected
+   outputs in a single atomic commit. Prefer a validation branch before main.
+5. Require npm test (including build --check) and the browser suite; do not
+   weaken assertions, change the approved baseline to hide regressions, or
+   interpret skipped/pending tests as passed.
+6. Verify Actions for the exact commit, then the Pages deployment for that commit,
+   then the public URLs and affected interactions. Report each separately.
+   If a check cannot be executed or a deployment is pending, say so explicitly.
+7. For Media & Outreach, the current canonical content is in src/template.html
+   (#miscellaneous), not data/site.json. Until a separately tested migration,
+   update that single block, regenerate all five pages, and verify the three
+   headings and actual changed records on Education, including after navigating
+   there from each entry point. Never copy the block into individual outputs.
+8. Do not use a successful write as evidence of a successful build or deploy.
+   If CI fails, inspect the failing step/log and correct the cause; preserve the
+   accepted design and unrelated content.
+
+The current architecture and prioritized technical debt are recorded in
+[docs/architecture-review.md](docs/architecture-review.md).
+
 ## Preserve the accepted website
 
 The owner has approved the present design and feature set. Preserve the layout,
