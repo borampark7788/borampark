@@ -57,3 +57,51 @@ Static source inspection and observed CI status are not a performance benchmark,
 a complete dead-code/security audit, or a live browser test. No claim of measured
 load time, complete test coverage, or zero bugs. Recommendations above are
 prioritized proposals rather than implemented refactors.
+
+## Validation redesign decision and unresolved release status (2026-12-09)
+
+The owner authorized improving maintenance efficiency without changing accepted
+site content/design. This is a proposed implementation plan, not a claim that
+the new pipeline exists. Until implemented and verified, all existing required
+checks remain mandatory.
+
+- Always validate schema, unique keys/references, script syntax and byte-exact
+  regeneration of all five delivery files. A docs-only change need not rebuild
+  identical outputs, but must not alter production files.
+- Classify changes mechanically from the actual git diff and changed JSON
+  collections, not just a commit message or an AI's choice. Unknown changes
+  default to the complete suite. Paper changes affect Home, Publications and
+  CV; profile/service affects Profile and all CVs; organized events affect
+  Profile and both Full CVs; student data affects Education; outreach affects
+  Education only. Shared runtime/style/template changes default to full checks
+  unless a narrowly verified exception is implemented.
+- Use independent record inclusion, exclusion, order, links and duplication
+  assertions on changed views. For PDFs check expected records and headings
+  against actual extracted PDF text, not solely the hidden print DOM. Preserve
+  logo location, blue rules, typography, page bounds and CV mode isolation.
+- Retain strict visual comparison for unchanged regions. For approved content
+  changes, compare stable design attributes and exact authorized record deltas,
+  allowing resulting height/pagination differences. Never silently replace
+  a baseline or blanket-skip a failed comparison. Retain historical baseline
+  evidence. Establish any new approved baseline from independently validated
+  content and design, with a documented diff and commit.
+- Split the browser suite into focused checks with a full regression fallback;
+  cache pinned browser dependencies where safe. Validate a candidate branch
+  before production; only promote the exact tested commit. A gated Pages
+  workflow is the desired end state, but the current branch-based Pages
+  deployment is independent of CI. Do not claim the gate is active until tested.
+- Record actual failures, root causes, fixes and evidence in this repository.
+  Keep task completion claims separate for commit, tests, deployment, live
+  browser and actual PDF review.
+
+Current evidence: commit 6f5e664441b566239ba1c8b54fc2541d579523ab,
+CI run 48204944437, Pages run 48204942413. Data/syntax/generated-page tests
+and real-browser functions including future content passed; visual/PDF
+comparison failed. Profile section consolidation changed its height; earlier
+Media & Outreach additions changed Education height; CV heading/order changes
+triggered old text/typography comparisons. No logo, blue-rule or page-bound
+failure was reported. This is NOT proof of complete PDF content preservation
+or visual correctness. Review current and baseline PDF artifacts and
+independently check record preservation before accepting a new reference.
+The validation artifact is 16239420014 (temporary retention). The proposed
+selective pipeline and deployment gate are not yet implemented.
