@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://borampark.com/"/>
 <meta property="og:image" content="https://borampark.com/portrait.webp"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://borampark.com/#person","name":"Boram Park","alternateName":"박보람","url":"https://borampark.com/","jobTitle":"Professor","worksFor":{"@type":"CollegeOrUniversity","name":"Seoul National University","url":"https://www.snu.ac.kr/"},"affiliation":{"@type":"Organization","name":"Department of Mathematics Education, Seoul National University","url":"https://mathed.snu.ac.kr/"},"knowsAbout":["Graph theory","Combinatorics","Graph coloring","Domination","Structural graph theory","Mathematics education"],"sameAs":["https://scholar.google.com/citations?user=7jwyHUMAAAAJ","https://www.scopus.com/authid/detail.uri?authorId=36145379400","https://dblp.org/pid/63/8048.html","https://snu.elsevierpure.com/en/persons/boram-park/","https://mathed.snu.ac.kr/snu__professor/%EB%B0%95%EB%B3%B4%EB%9E%8C/","https://orcid.org/0000-0003-4102-1206"]}</script>
-<title>Boram Park | Graph Theory and Combinatorics | Seoul National University</title>
+<title>Boram Park</title>
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=ee76314"/>
 <link rel="apple-touch-icon" sizes="192x192" href="/favicon.png?v=ee76314"/>
 <style>
@@ -661,7 +661,7 @@ function route(){
  }
  document.querySelectorAll('.page').forEach(el=>el.hidden=el.id!==p);
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===pagePaths[p]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- document.title=(p==='home'?'Boram Park | Graph Theory and Combinatorics':({publications:'Publications',profile:'Academic Profile',education:'Education & Students',cv:'Curriculum Vitae'}[p]+' | Boram Park'))+' | Seoul National University';
+ document.title=p==='home'?'Boram Park':({publications:'Publications',profile:'Academic Profile',education:'Education & Students',cv:'Curriculum Vitae'}[p]+' | Boram Park | Seoul National University');
  if(requested==='mathematics-education')requestAnimationFrame(()=>$('mathematics-education').scrollIntoView());else if(hash!=='main')window.scrollTo(0,0);
 }
 function initPublicationUrl(){

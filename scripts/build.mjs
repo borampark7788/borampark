@@ -59,7 +59,7 @@ export function buildPages({ data, template, script, styles }) {
     html = replaceExactlyOnce(html, /<link rel="canonical" href="[^"]*"\/>/, `<link rel="canonical" href="${canonical}"/>`, 'canonical URL');
     html = replaceExactlyOnce(html, /<meta property="og:url" content="[^"]*"\/>/, `<meta property="og:url" content="${canonical}"/>`, 'Open Graph URL');
     html = replaceExactlyOnce(html, /<meta property="og:title" content="[^"]*"\/>/, `<meta property="og:title" content="${htmlEscape(page.title)} | SNU"/>`, 'Open Graph title');
-    html = replaceExactlyOnce(html, /<title>[^<]*<\/title>/, `<title>${htmlEscape(page.title)} | Seoul National University</title>`, 'document title');
+    html = replaceExactlyOnce(html, /<title>[^<]*<\/title>/, `<title>${page.id === 'home' ? 'Boram Park' : htmlEscape(page.title) + ' | Seoul National University'}</title>`, 'document title');
     for (const section of PAGES) {
       const expression = new RegExp(`<section class="page"(?: hidden="")? id="${section.id}">`);
       html = replaceExactlyOnce(html, expression, `<section class="page"${section.id === page.id ? '' : ' hidden=""'} id="${section.id}">`, `section ${section.id}`);
