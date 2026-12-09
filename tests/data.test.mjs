@@ -46,6 +46,7 @@ test('each entry point delivers the same program and content with its own metada
   const scripts = new Set(), styles = new Set();
   for (const page of PAGES) {
     const html = pages[page.file];
+    assert.deepEqual([...html.matchAll(/<title>(.*?)<\/title>/g)].map(match => match[1]), ['Boram Park']);
     assert.match(html, new RegExp(`<section class="page" id="${page.id}">`));
     assert.equal([...html.matchAll(/<section class="page" id=/g)].length, 1);
     assert.ok(html.includes(`<link rel="canonical" href="https://borampark.com${page.url}"/>`));

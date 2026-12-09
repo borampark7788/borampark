@@ -664,7 +664,6 @@ function route(){
  }
  document.querySelectorAll('.page').forEach(el=>el.hidden=el.id!==p);
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===pagePaths[p]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- document.title=p==='home'?'Boram Park':({publications:'Publications',profile:'Academic Profile',education:'Education & Students',cv:'Curriculum Vitae'}[p]+' | Boram Park | Seoul National University');
  if(requested==='mathematics-education')requestAnimationFrame(()=>$('mathematics-education').scrollIntoView());else if(hash!=='main')window.scrollTo(0,0);
 }
 function initPublicationUrl(){
