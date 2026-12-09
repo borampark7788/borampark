@@ -1599,6 +1599,27 @@
       "doi": "",
       "firstSubmitted": "2026-10-14",
       "key": "preprint-every-cubic-graph-has-four-total-dominating-sets-covering-each-vertex-at-most-twice"
+    },
+    {
+      "id": null,
+      "year": 2026,
+      "month": 11,
+      "authors": [
+        "Hojin Chu",
+        "Masaki Kashima",
+        "Shun-ichi Maezawa",
+        "Boram Park"
+      ],
+      "title": "Minimum degree thresholds for even cycle residues",
+      "venue": "arXiv preprint",
+      "detail": "",
+      "tags": [
+        "Structural Graph Theory"
+      ],
+      "arxiv": "2611.22346",
+      "doi": "",
+      "firstSubmitted": "2026-11-17",
+      "key": "preprint-minimum-degree-thresholds-for-even-cycle-residues"
     }
   ],
   "education": [

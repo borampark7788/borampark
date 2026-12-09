@@ -57,3 +57,7 @@ The source gives years only; exact start/end months or days are not asserted.
 - https://arxiv.org/abs/2610.19450 — Every cubic graph has four total dominating sets covering each vertex at most twice; first submission 2026-10-14.
 
 Both are preprints, not published papers; use stable keys and original submission dates, not arXiv announcement month. Day precision is retained without inventing a timestamp.
+
+### Chu–Kashima–Maezawa–Park preprint (2026-12-09)
+
+- https://arxiv.org/abs/2611.22346 — Minimum degree thresholds for even cycle residues; first submission 2026-11-17. Preprint, not published; day precision retained.
