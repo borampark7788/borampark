@@ -295,3 +295,30 @@ Academic Appointments). Short CV includes merged service but no organized events
 grants or talks. Both Full variants include all organized events; only Full has
 Presentations. Other CV sorting, including the existing independent publication
 and grant print ordering, is unchanged by this profile-specific request.
+
+## Regression lesson: hidden CV print DOM (2026-12-09)
+
+The Academic Profile/CV consolidation introduced a browser-test failure
+(run 48203133187, tests/browser.py line 683). The test used Playwright
+get_by_role("heading", name=heading, exact=True) within #cv-print-content.
+That print-only container is hidden/aria-hidden in normal screen mode, so
+the default accessible-role query excluded its headings and returned an
+empty date list even when the generated print DOM contained the records.
+Do not mistake a hidden-element locator failure for a CV rendering failure.
+
+The fix (commit 7a1ae55111427d0bf4ecaf9875cf93eb0179725f) scopes the locator
+to #cv-print-content > .section and uses exact heading matching with
+include_hidden=True. Require exactly one expected section, zero for an
+intentionally excluded section, and compare the complete ordered date lists.
+Include the CV mode, heading, actual and expected values in assertion errors.
+Run 48204498063 subsequently passed the real-browser functional and
+future-content regression step, confirming this fix.
+
+For future browser tests, distinguish visible screen interactions from hidden
+print DOM inspection. Use normal visibility checks for the screen; use explicit
+DOM scope or include_hidden=True for print-only markup; then emulate print media
+and generate actual PDFs to verify visible print output. Test all three modes,
+including repeated switching and exact inclusion/exclusion. Never remove a
+failed assertion just to pass CI. A separate visual-baseline comparison may
+still fail for approved content/section changes; investigate that separately
+and do not treat the browser functional pass as a full release pass.
