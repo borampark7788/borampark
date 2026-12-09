@@ -6,7 +6,7 @@ import { validateData } from './validate-data.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const PAGES = Object.freeze([
-  { id: 'home', file: 'index.html', url: '/', title: 'Boram Park | Graph Theory and Combinatorics' },
+  { id: 'home', file: 'index.html', url: '/', title: 'Boram Park' },
   { id: 'publications', file: 'publications.html', url: '/publications.html', title: 'Publications | Boram Park' },
   { id: 'profile', file: 'profile.html', url: '/profile.html', title: 'Academic Profile | Boram Park' },
   { id: 'education', file: 'education.html', url: '/education.html', title: 'Education & Students | Boram Park' },
@@ -58,8 +58,7 @@ export function buildPages({ data, template, script, styles }) {
     const canonical = `https://borampark.com${page.url}`;
     html = replaceExactlyOnce(html, /<link rel="canonical" href="[^"]*"\/>/, `<link rel="canonical" href="${canonical}"/>`, 'canonical URL');
     html = replaceExactlyOnce(html, /<meta property="og:url" content="[^"]*"\/>/, `<meta property="og:url" content="${canonical}"/>`, 'Open Graph URL');
-    html = replaceExactlyOnce(html, /<meta property="og:title" content="[^"]*"\/>/, `<meta property="og:title" content="${htmlEscape(page.title)} | SNU"/>`, 'Open Graph title');
-    html = replaceExactlyOnce(html, /<title>[^<]*<\/title>/, `<title>${page.id === 'home' ? 'Boram Park' : htmlEscape(page.title) + ' | Seoul National University'}</title>`, 'document title');
+    html = replaceExactlyOnce(html, /<title>[^<]*<\/title>/, `<title>${htmlEscape(page.title) + (page.id === 'home' ? '' : ' | Seoul National University')}</title>`, 'document title');
     for (const section of PAGES) {
       const expression = new RegExp(`<section class="page"(?: hidden="")? id="${section.id}">`);
       html = replaceExactlyOnce(html, expression, `<section class="page"${section.id === page.id ? '' : ' hidden=""'} id="${section.id}">`, `section ${section.id}`);
