@@ -300,3 +300,17 @@ test('profile dates merge across collections by start date without mutating reco
   assert.equal(sort(d.editorial,d.service).length,d.editorial.length+d.service.length);
   assert.equal(sort(d.seminarSeries,d.conferences,d.miniWorkshops).length,d.seminarSeries.length+d.conferences.length+d.miniWorkshops.length);
 });
+
+test('website-only seminar pin and oldest-first CV ordering remain independent', () => {
+ const helper = sources.script.split("const D=JSON.parse")[0];
+ const [web,cv] = new Script(helper + '\n[organizedProfileRecords, oldestCVRecords]').runInNewContext();
+ const d = fresh();
+ const future = {key:'future-fixture',date:'Dec 2099'};
+ const collections = [d.seminarSeries,[...d.conferences,future],d.miniWorkshops];
+ const w=web(...collections), v=cv(...collections);
+ assert.equal(w[0].key,'seminar-series-001');
+ assert.equal(w[1].key,future.key);
+ assert.equal(v.at(-1).key,future.key);
+ assert.notEqual(v[0].key,'seminar-series-001');
+ assert.deepEqual(Array.from(w,r=>r.key).sort(),Array.from(v,r=>r.key).sort());
+});

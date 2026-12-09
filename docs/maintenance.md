@@ -197,14 +197,14 @@ background monitoring or turn a tentative conversation into permission to publis
 Academic Profile displays exactly five sections in this order: Academic
 Appointments, Education, Awards and Honors, Academic and Professional Service,
 Conferences, Workshops and Seminars Organized. All five sort newest to oldest
-by recorded start date, including future scheduled events. Preserve the source
+by recorded start date, except the website-only ongoing SNU Math Seminar pin.
+Preserve the source
 collections: editorial + service and seminarSeries + conferences + miniWorkshops
 are merged only for rendering. Year-only records follow known months in that
 year; month-only records follow known days in that month. Equal dates keep source
 order. Never invent a date. Keep nested appointment details and all links.
-The same shared section definitions and newest-first ordering apply to on-screen
-and printed CVs, retaining the existing CV section order (Education before
-Academic Appointments). Short CV includes merged service but no organized events,
+The same section definitions apply to on-screen and printed CVs, but their
+ordering is independently oldest-first (Education before Academic Appointments). Short CV includes merged service but no organized events,
 grants or talks. Both Full variants include all organized events; only Full has
 Presentations. Other CV sorting, including the existing independent publication
 and grant print ordering, is unchanged by this profile-specific request.
@@ -283,3 +283,27 @@ or visual correctness. Review current and baseline PDF artifacts and
 independently check record preservation before accepting a new reference.
 The validation artifact is 16239420014 (temporary retention). The proposed
 selective pipeline and deployment gate are not yet implemented.
+
+## Superseding owner decisions: chronology and hidden permalink (2026-12-09)
+
+Website academic records and publications retain newest-to-oldest ordering.
+The ongoing SNU Math Seminar (stable key seminar-series-001, 2026 – present)
+is pinned first in the website organized-events section only; all other events
+remain newest-first. All three CV modes, including screen previews and PDFs,
+use oldest-to-newest within each dated section, including appointments, nested
+appointment details, education, awards, merged service, organized events,
+grants, presentations and mathematics publication groups. Publication categories
+and selection rules stay unchanged; preprint dates use original submission.
+CV records share source data but use separate ordering functions; never copy
+website ordering or its pinned exception into CV. Preserve section titles,
+links, source facts, and CV mode omissions. Date ranges sort by start date;
+unknown month/day uses a sort-only zero, not a fabricated displayed date.
+This supersedes the earlier instruction applying newest-first to CVs.
+Tests must verify both directions and the website-only pin. Do not reverse
+an already sorted CV DOM.
+
+The owner requested removal of the visible Permalink control from publication
+cards only. Keep stable paper keys, paperUrl, and direct ?paper=KEY routing
+and refresh behavior; never delete or change existing paper addresses.
+Keep other publication controls (including Copy BibTeX, arXiv and DOI).
+Test absence of the visible control and direct URL navigation independently.

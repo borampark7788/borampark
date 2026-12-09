@@ -50,7 +50,7 @@ async function copyCitation(p,b){
  catch(e){window.prompt('Copy BibTeX:',value);}
 }
 
-function paperCard(p,isEdu=false){return `<article class="paper"><div class="paper-num">${p.id?'['+p.id+']':''}</div><div><h3 class="paper-title">${esc(p.title)}</h3>${p.title_ko?`<div class="muted" lang="ko">${esc(p.title_ko)}</div>`:''}<p class="paper-author">${authors(p)}</p>${!p.id&&p.venue==='arXiv preprint'&&p.arxiv?'':`<p class="paper-meta">${meta(p)}</p>`}${isEdu?(paperLinks(p)?`<div class="paper-links">${paperLinks(p)}</div>`:''):`<div class="paper-links">${paperLinks(p)}<button type="button" data-bib="${esc(p.key)}">Copy BibTeX</button><a href="${esc(paperUrl(p))}">Permalink</a></div>`}${isEdu?'':`<div class="paper-tags">${p.tags.map(t=>`<button type="button" class="tag" data-topic="${esc(t)}">${esc(t)}</button>`).join('')}</div>`}</div></article>`}
+function paperCard(p,isEdu=false){return `<article class="paper"><div class="paper-num">${p.id?'['+p.id+']':''}</div><div><h3 class="paper-title">${esc(p.title)}</h3>${p.title_ko?`<div class="muted" lang="ko">${esc(p.title_ko)}</div>`:''}<p class="paper-author">${authors(p)}</p>${!p.id&&p.venue==='arXiv preprint'&&p.arxiv?'':`<p class="paper-meta">${meta(p)}</p>`}${isEdu?(paperLinks(p)?`<div class="paper-links">${paperLinks(p)}</div>`:''):`<div class="paper-links">${paperLinks(p)}<button type="button" data-bib="${esc(p.key)}">Copy BibTeX</button></div>`}${isEdu?'':`<div class="paper-tags">${p.tags.map(t=>`<button type="button" class="tag" data-topic="${esc(t)}">${esc(t)}</button>`).join('')}</div>`}</div></article>`}
 function grouped(ps,isEdu=false){let year=0;return ps.map(p=>{let h=p.year!==year?`<div class="yearhead">${p.year}</div>`:'';year=p.year;return h+paperCard(p,isEdu)}).join('')}
 function render(){
  const q=query.toLowerCase().trim(),coauthorMode=activeStatus==='List of coauthors';
@@ -250,9 +250,19 @@ const degreeSection = ['Education', newestProfileRecords(D.degrees)];
 const awardSection = ['Awards and Honors', newestProfileRecords(D.awards)];
 const serviceSection = ['Academic and Professional Service', newestProfileRecords(D.editorial, D.service)];
 const organizedSection = ['Conferences, Workshops and Seminars Organized',
- newestProfileRecords(D.seminarSeries, D.conferences, D.miniWorkshops)];
+ organizedProfileRecords(D.seminarSeries, D.conferences, D.miniWorkshops)];
 
 const profileSections = [appointmentSection, degreeSection, awardSection, serviceSection, organizedSection];
+const cvProfileSections = [
+ ['Education', oldestCVRecords(D.degrees)],
+ ['Academic Appointments', oldestCVRecords(D.positions).map(r => r.details ? {...r, details:oldestCVRecords(r.details)} : r)],
+ ['Awards and Honors', oldestCVRecords(D.awards)],
+ ['Academic and Professional Service', oldestCVRecords(D.editorial, D.service)]
+];
+const cvOrganizedSection = ['Conferences, Workshops and Seminars Organized',
+ oldestCVRecords(D.seminarSeries, D.conferences, D.miniWorkshops)];
+const cvPaperDate = p => p.id == null ? preprintOrderKey(p) : publicationOrderKey(p);
+const cvPapers = records => [...records].sort((a,b) => cvPaperDate(a).localeCompare(cvPaperDate(b)) || (a.id||0)-(b.id||0));
 
 function sectionsHtml(sections) {
  return sections.map(([heading, records]) =>
@@ -273,7 +283,7 @@ const shortIds = new Set(D.shortPublicationIds);
 const researchHtml=`<div class="section"><h2>Research Interests</h2><p>Graph coloring, domination, connectivity, structural graph theory, competition graphs, game theory, algebraic combinatorics, and mathematics education.</p></div>`;
 function educationPublicationsHtml() {
  const textbooks = D.textbooks.map(({ label, url }) => ext(url, label)).join(', ');
- const papers = edu.map(p => '<li>' + citation(p) + '</li>').join('');
+ const papers = cvPapers(edu).map(p => '<li>' + citation(p) + '</li>').join('');
  return '<div class="section cvpub cv-education-publications">' +
   '<h2>Publications in Mathematics Education</h2><ul class="cv-education-items">' +
   '<li>High school mathematics textbooks for the 2022 revised national curriculum, ' +
@@ -281,7 +291,7 @@ function educationPublicationsHtml() {
 }
 
 function talksHtml() {
- const talks = D.talks.map(record =>
+ const talks = oldestCVRecords(D.talks).map(record =>
   `<li><span class="date">${esc(record.date)}</span><div>` +
   `<span class="talk-title">${esc(record.title)}</span><br>` +
   `${esc(presentationEvent(record))}</div></li>`
@@ -299,18 +309,18 @@ function publicationList(papers, numbered = false) {
 
 function mathematicsPublicationsHtml(version) {
  if (version === 'short') {
-  return publicationList(pubs.filter(paper => shortIds.has(paper.id)));
+  return publicationList(cvPapers(pubs.filter(paper => shortIds.has(paper.id))));
  }
  return '<h3>Published and Accepted</h3>' +
-  publicationList(pubs.filter(paper => paper.id !== null), true) +
+  publicationList(cvPapers(pubs.filter(paper => paper.id !== null)), true) +
   '<h3>Preprints and Manuscripts</h3>' +
-  publicationList(pubs.filter(paper => paper.id === null));
+  publicationList(cvPapers(pubs.filter(paper => paper.id === null)));
 }
 
 // Full variants share every activity except the optional Presentations section.
 function cvActivitiesHtml(version) {
  if (version === 'short') return '';
- const organized = sectionsHtml([organizedSection]);
+ const organized = sectionsHtml([cvOrganizedSection]);
  return organized + (version === 'full' ? talksHtml() : '');
 }
 
@@ -324,27 +334,6 @@ function renderPrintCV() {
   mathematicsPublicationsHtml(cvVersion) + '</div>' +
   educationPublicationsHtml() + cvActivitiesHtml(cvVersion);
 
- const dateKey = item => {
-  const label = item.querySelector(':scope > .date, :scope > .appointment-subdate')?.textContent || '';
-  return recordDateKey(label);
- };
- const lists = [
-  ...printContent.querySelectorAll('.record-list, .appointment-sublist'),
-  ...$('cv-tail').querySelectorAll('.record-list')
- ];
- for (const list of lists) {
-  if (list.closest('.cv-talks')) continue;
-  // Profile-derived sections already share the approved newest-first order.
-  // Preserve the independent historical print ordering of grants.
-  const heading = list.closest('.section')?.querySelector('h2')?.textContent;
-  if (profileSections.some(([name]) => name === heading)) continue;
-  const items = [...list.children].map((item, index) => ({ item, index }));
-  items.sort((a, b) => dateKey(a.item) - dateKey(b.item) || a.index - b.index);
-  list.replaceChildren(...items.map(({ item }) => item));
- }
- for (const list of printContent.querySelectorAll('.cvpub ol')) {
-  list.replaceChildren(...[...list.children].reverse());
- }
 }
 
 function renderCV(version) {
@@ -353,8 +342,8 @@ function renderCV(version) {
  cvVersion = version;
  const isShort = version === 'short';
  $('cv-print-kind').textContent = cvModes[version];
- const sections = [degreeSection, appointmentSection, awardSection, serviceSection];
- if (!isShort) sections.push(['Research Grants and Fellowships', D.grants]);
+ const sections = [...cvProfileSections];
+ if (!isShort) sections.push(['Research Grants and Fellowships', oldestCVRecords(D.grants)]);
  $('cv-sections').innerHTML = researchHtml + sectionsHtml(sections);
  const heading = isShort ? 'Selected Publications in Mathematics' : 'Publications in Mathematics';
  $('cv-papers').innerHTML = `<div class="section"><h2>${heading}</h2>` +

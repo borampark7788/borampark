@@ -74,3 +74,13 @@ function profileDateKey(label) {
 function newestProfileRecords(...collections) {
   return collections.flat().sort((a, b) => profileDateKey(b.date) - profileDateKey(a.date));
 }
+
+// Website and CV deliberately have opposite chronological orders.
+function oldestCVRecords(...collections) {
+  return collections.flat().sort((a,b) => profileDateKey(a.date) - profileDateKey(b.date));
+}
+function organizedProfileRecords(...collections) {
+  const sorted = newestProfileRecords(...collections);
+  const pinnedKey = 'seminar-series-001';
+  return [...sorted.filter(r => r.key === pinnedKey), ...sorted.filter(r => r.key !== pinnedKey)];
+}
