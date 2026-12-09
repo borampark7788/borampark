@@ -245,16 +245,14 @@ function listRecords(records) {
  return '<ul class="record-list academic-list">' + items.join('') + '</ul>';
 }
 
-const profileSections = [
- ['Academic Appointments', D.positions],
- ['Education', D.degrees],
- ['Awards and Honors', D.awards],
- ['Editorial Service', D.editorial],
- ['Academic and Professional Service', D.service],
- ['SNU Mathematics Seminar Series', D.seminarSeries],
- ['Conferences and Workshops Organized', D.conferences],
- ['Mini Workshops and Seminars', D.miniWorkshops]
-];
+const appointmentSection = ['Academic Appointments', newestProfileRecords(D.positions)];
+const degreeSection = ['Education', newestProfileRecords(D.degrees)];
+const awardSection = ['Awards and Honors', newestProfileRecords(D.awards)];
+const serviceSection = ['Academic and Professional Service', newestProfileRecords(D.editorial, D.service)];
+const organizedSection = ['Conferences, Workshops and Seminars Organized',
+ newestProfileRecords(D.seminarSeries, D.conferences, D.miniWorkshops)];
+
+const profileSections = [appointmentSection, degreeSection, awardSection, serviceSection, organizedSection];
 
 function sectionsHtml(sections) {
  return sections.map(([heading, records]) =>
@@ -312,11 +310,7 @@ function mathematicsPublicationsHtml(version) {
 // Full variants share every activity except the optional Presentations section.
 function cvActivitiesHtml(version) {
  if (version === 'short') return '';
- const organized = sectionsHtml([
-  ['Conferences, Workshops and Seminars Organized', [
-   ...D.seminarSeries, ...D.conferences, ...D.miniWorkshops
-  ]]
- ]);
+ const organized = sectionsHtml([organizedSection]);
  return organized + (version === 'full' ? talksHtml() : '');
 }
 
@@ -340,6 +334,10 @@ function renderPrintCV() {
  ];
  for (const list of lists) {
   if (list.closest('.cv-talks')) continue;
+  // Profile-derived sections already share the approved newest-first order.
+  // Preserve the independent historical print ordering of grants.
+  const heading = list.closest('.section')?.querySelector('h2')?.textContent;
+  if (profileSections.some(([name]) => name === heading)) continue;
   const items = [...list.children].map((item, index) => ({ item, index }));
   items.sort((a, b) => dateKey(a.item) - dateKey(b.item) || a.index - b.index);
   list.replaceChildren(...items.map(({ item }) => item));
@@ -355,13 +353,7 @@ function renderCV(version) {
  cvVersion = version;
  const isShort = version === 'short';
  $('cv-print-kind').textContent = cvModes[version];
- const sections = [
-  ['Education', D.degrees],
-  ['Academic Appointments', D.positions],
-  ['Awards and Honors', D.awards],
-  ['Editorial Service', D.editorial],
-  ['Academic and Professional Service', D.service]
- ];
+ const sections = [degreeSection, appointmentSection, awardSection, serviceSection];
  if (!isShort) sections.push(['Research Grants and Fellowships', D.grants]);
  $('cv-sections').innerHTML = researchHtml + sectionsHtml(sections);
  const heading = isShort ? 'Selected Publications in Mathematics' : 'Publications in Mathematics';

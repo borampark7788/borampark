@@ -642,6 +642,19 @@ def regression(browser, site, base, output):
     assert_papers(page, [p for p in papers if p["key"] == first_key])
     results.append("Existing jump/hash links and paper-link precedence remain compatible")
 
+    visit(page, base, "/profile.html")
+    profile_headings = ["Academic Appointments", "Education", "Awards and Honors", "Academic and Professional Service", "Conferences, Workshops and Seminars Organized"]
+    assert page.locator("#academic-profile-sections h2").all_text_contents() == profile_headings
+    groups = [data["positions"], data["degrees"], data["awards"], data["editorial"] + data["service"], data["seminarSeries"] + data["conferences"] + data["miniWorkshops"]]
+    expected_dates = {}
+    for heading, records in zip(profile_headings, groups):
+        section = page.locator("#academic-profile-sections .section").filter(has=page.get_by_role("heading", name=heading, exact=True))
+        dates = section.locator(".record-list > li > .date").all_text_contents()
+        assert sorted(dates) == sorted(r["date"] for r in records)
+        assert page.evaluate("(dates) => dates.every((d,i) => i===0 || profileDateKey(dates[i-1]) >= profileDateKey(d))", dates)
+        for record in records:
+            expect(section).to_contain_text(record["description"])
+        expected_dates[heading] = dates
     visit(page, base, "/cv.html")
     canonical_modes={}
     full_without_talks=None
@@ -662,6 +675,12 @@ def regression(browser, site, base, output):
             expect(page.locator("#cv-print-kind")).to_have_text("Curriculum Vitae (without Talks)")
         else:
             expect(page.locator("#cv-print-kind")).to_have_text("Curriculum Vitae")
+        for heading in profile_headings:
+            section = page.locator("#cv-print-content .section").filter(has=page.get_by_role("heading", name=heading, exact=True))
+            if kind == "short" and heading == profile_headings[-1]:
+                assert section.count() == 0
+            else:
+                assert section.locator(".record-list > li > .date").all_text_contents() == expected_dates[heading]
         expected = [p for p in papers if p["id"] in data["shortPublicationIds"]] if kind == "short" else papers
         for paper in expected:
             assert paper["title"] in printed["text"], f"missing {kind} CV paper: {paper['key']}"

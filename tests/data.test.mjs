@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { Script } from 'node:vm';
 import assert from 'node:assert/strict';
 import { buildPages, readSources, checkHtmlSyntax, PAGES } from '../scripts/build.mjs';
 import { validateData } from '../scripts/validate-data.mjs';
@@ -286,4 +287,16 @@ test('optional verification metadata accepts public URLs and rejects unsafe or m
   assert.doesNotThrow(() => validateData(data));
   enrollment.sourceUrls = ['javascript:alert(1)'];
   assert.throws(() => validateData(data), /http or https/);
+});
+
+test('profile dates merge across collections by start date without mutating records', () => {
+  const helper = sources.script.split("const D=JSON.parse")[0];
+  const sort = new Script(helper + '\nnewestProfileRecords').runInNewContext();
+  const first = [{date:'Oct 20–22, 2026', key:'oct20'}, {date:'2026 – present',key:'year'}, {date:'Sep 2014 – Aug 2025',key:'range'}];
+  const second = [{date:'Mar 16–20, 2027 (scheduled)',key:'future'}, {date:'Oct 16, 2026',key:'oct16'}, {date:'Jan 2025',key:'jan'}];
+  assert.deepEqual(Array.from(sort(first,second), r=>r.key), ['future','oct20','oct16','year','jan','range']);
+  assert.equal(first[0].key,'oct20');
+  const d = fresh();
+  assert.equal(sort(d.editorial,d.service).length,d.editorial.length+d.service.length);
+  assert.equal(sort(d.seminarSeries,d.conferences,d.miniWorkshops).length,d.seminarSeries.length+d.conferences.length+d.miniWorkshops.length);
 });

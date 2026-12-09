@@ -265,3 +265,20 @@ timeline years after deployment. A successful GitHub write alone does not prove
 that the public website is running that version.
 
 See `AGENTS.md` for the persistent maintenance requirements and complete checklist.
+
+## Approved Academic Profile and CV organization (2026-12-09)
+
+Academic Profile displays exactly five sections in this order: Academic
+Appointments, Education, Awards and Honors, Academic and Professional Service,
+Conferences, Workshops and Seminars Organized. All five sort newest to oldest
+by recorded start date, including future scheduled events. Preserve the source
+collections: editorial + service and seminarSeries + conferences + miniWorkshops
+are merged only for rendering. Year-only records follow known months in that
+year; month-only records follow known days in that month. Equal dates keep source
+order. Never invent a date. Keep nested appointment details and all links.
+The same shared section definitions and newest-first ordering apply to on-screen
+and printed CVs, retaining the existing CV section order (Education before
+Academic Appointments). Short CV includes merged service but no organized events,
+grants or talks. Both Full variants include all organized events; only Full has
+Presentations. Other CV sorting, including the existing independent publication
+and grant print ordering, is unchanged by this profile-specific request.

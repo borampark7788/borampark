@@ -56,3 +56,21 @@ function recordDateKey(label) {
     : 1;
   return year * 12 + month;
 }
+
+// Sort by the recorded start date, not the end of a range. Unknown month/day
+// sorts after known dates within that year/month; no visible date is invented.
+function profileDateKey(label) {
+  const year = /(?:19|20)\d{2}/.exec(label);
+  if (!year) return 0;
+  const prefix = label.slice(0, year.index);
+  const suffix = label.slice(year.index + 4);
+  const named = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b(?:\s+(\d{1,2}))?/i.exec(prefix);
+  const numeric = /^[.-](\d{1,2})(?:[.-](\d{1,2}))?/.exec(suffix);
+  const month = named ? CONTENT_MONTHS.findIndex(m => m.toLowerCase() === named[1].toLowerCase()) + 1 : numeric ? Number(numeric[1]) : 0;
+  const day = named ? Number(named[2] || 0) : numeric ? Number(numeric[2] || 0) : 0;
+  return Number(year[0]) * 10000 + month * 100 + day;
+}
+
+function newestProfileRecords(...collections) {
+  return collections.flat().sort((a, b) => profileDateKey(b.date) - profileDateKey(a.date));
+}
