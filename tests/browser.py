@@ -676,11 +676,13 @@ def regression(browser, site, base, output):
         else:
             expect(page.locator("#cv-print-kind")).to_have_text("Curriculum Vitae")
         for heading in profile_headings:
-            section = page.locator("#cv-print-content .section").filter(has=page.get_by_role("heading", name=heading, exact=True))
+            section = page.locator("#cv-print-content > .section").filter(has=page.get_by_role("heading", name=heading, exact=True, include_hidden=True))
             if kind == "short" and heading == profile_headings[-1]:
                 assert section.count() == 0
             else:
-                assert section.locator(".record-list > li > .date").all_text_contents() == expected_dates[heading]
+                assert section.count() == 1, f"{kind}: expected exactly one print section {heading}"
+                actual_dates = section.locator(".record-list > li > .date").all_text_contents()
+                assert actual_dates == expected_dates[heading], f"{kind}: {heading}: {actual_dates!r} != {expected_dates[heading]!r}"
         expected = [p for p in papers if p["id"] in data["shortPublicationIds"]] if kind == "short" else papers
         for paper in expected:
             assert paper["title"] in printed["text"], f"missing {kind} CV paper: {paper['key']}"
