@@ -715,4 +715,24 @@ window.addEventListener('beforeprint',()=>{if(!initializedPages.has('cv'))render
 window.addEventListener('popstate',restoreLocation);
 window.addEventListener('hashchange',()=>{if(location.hash!=='#main')restoreLocation();});
 restoreLocation();
+
+// Enable the homepage stream only on the production home route.
+function isAnalyticsHome() {
+ return location.hostname === 'borampark.com'
+  && (location.pathname === '/' || location.pathname === '/index.html')
+  && resolveRoute().p === 'home';
+}
+if (isAnalyticsHome()) {
+ const measurementId = 'G-7NYE50F3HP';
+ // The timeline can open Publications without unloading this document.
+ Object.defineProperty(window, 'ga-disable-' + measurementId, {get: () => !isAnalyticsHome()});
+ window.dataLayer = window.dataLayer || [];
+ function queueGoogleTag() { window.dataLayer.push(arguments); }
+ queueGoogleTag('js', new Date());
+ queueGoogleTag('config', measurementId, {allow_google_signals: false, allow_ad_personalization_signals: false});
+ const tag = document.createElement('script');
+ tag.async = true;
+ tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+ document.head.appendChild(tag);
+}
 </script></body></html>
