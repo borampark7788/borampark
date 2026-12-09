@@ -52,7 +52,7 @@
       ],
       "title": "Strong odd coloring of sparse graphs",
       "venue": "Discrete Mathematics",
-      "detail": "349, 115292",
+      "detail": "349(11), 115292",
       "tags": [
         "Graph Coloring"
       ],
@@ -286,9 +286,9 @@
         "Ringi Kim",
         "Boram Park"
       ],
-      "title": "The strong clique number of a graph with forbidden cycles",
+      "title": "The strong clique index of a graph with forbidden cycles",
       "venue": "Journal of Graph Theory",
-      "detail": "98, 326-341",
+      "detail": "98(2), 326-341",
       "tags": [
         "Graph Coloring",
         "Structural Graph Theory"
@@ -328,7 +328,7 @@
       ],
       "title": "On toric ideals arising from signed graphs",
       "venue": "Journal of Algebraic Combinatorics",
-      "detail": "53, 1265-1298",
+      "detail": "53(4), 1265-1298",
       "tags": [
         "Other Combinatorics"
       ],
@@ -351,7 +351,7 @@
       ],
       "title": "Generalized list colouring of graphs",
       "venue": "Graphs and Combinatorics",
-      "detail": "37, 2121-2127",
+      "detail": "37(6), 2121-2127",
       "tags": [
         "Graph Coloring"
       ],
@@ -698,7 +698,7 @@
       ],
       "title": "Pseudograph and its associated real toric manifold",
       "venue": "Journal of the Mathematical Society of Japan",
-      "detail": "69, 693-714",
+      "detail": "69(2), 693-714",
       "tags": [
         "Other Combinatorics"
       ],
@@ -714,9 +714,9 @@
         "Youngsub Chun",
         "Boram Park"
       ],
-      "title": "A graph theoretic approach to slot allocation problems",
+      "title": "A graph theoretic approach to the slot allocation problem",
       "venue": "Social Choice and Welfare",
-      "detail": "48, 133-152",
+      "detail": "48(1), 133-152",
       "tags": [
         "Game Theory"
       ],
@@ -736,7 +736,7 @@
       ],
       "title": "Consistency, population solidarity, and egalitarian solutions for TU-games",
       "venue": "Theory and Decision",
-      "detail": "81, 427-447",
+      "detail": "81(3), 427-447",
       "tags": [
         "Game Theory"
       ],
@@ -754,7 +754,7 @@
       ],
       "title": "The airport problem with capacity constraints",
       "venue": "Review of Economic Design",
-      "detail": "20, 237-253",
+      "detail": "20(3), 237-253",
       "tags": [
         "Game Theory"
       ],
@@ -772,7 +772,7 @@
       ],
       "title": "Coloring the square of Kneser graph K(2k+r,k)",
       "venue": "Graphs and Combinatorics",
-      "detail": "32, 1461-1472",
+      "detail": "32(4), 1461-1472",
       "tags": [
         "Graph Coloring"
       ],
@@ -790,7 +790,7 @@
       ],
       "title": "Coloring the square of graphs whose maximum average degrees are less than 4",
       "venue": "Discrete Mathematics",
-      "detail": "339, 1251-1260",
+      "detail": "339(4), 1251-1260",
       "tags": [
         "Graph Coloring"
       ],
@@ -829,7 +829,7 @@
       ],
       "title": "Bipartite graphs whose squares are not chromatic-choosable",
       "venue": "Electronic Journal of Combinatorics",
-      "detail": "22, P46",
+      "detail": "22(1), P1.46",
       "tags": [
         "Graph Coloring"
       ],
@@ -847,7 +847,7 @@
       ],
       "title": "Counterexamples to the list square coloring conjecture",
       "venue": "Journal of Graph Theory",
-      "detail": "78, 239-247",
+      "detail": "78(4), 239-247",
       "tags": [
         "Graph Coloring"
       ],
@@ -943,7 +943,7 @@
       ],
       "title": "The phylogeny graphs of doubly partial orders",
       "venue": "Discussiones Mathematicae Graph Theory",
-      "detail": "33, 657-664",
+      "detail": "33(4), 657-664",
       "tags": [
         "Competition Graphs",
         "Structural Graph Theory"
@@ -983,7 +983,7 @@
       ],
       "title": "On the cores of games arising from integer edge covering functions of graphs",
       "venue": "Journal of Combinatorial Optimization",
-      "detail": "26, 786-798",
+      "detail": "26(4), 786-798",
       "tags": [
         "Game Theory"
       ],
@@ -1002,7 +1002,7 @@
       ],
       "title": "The competition number of the complement of a cycle",
       "venue": "Discrete Applied Mathematics",
-      "detail": "161, 1755-1760",
+      "detail": "161(12), 1755-1760",
       "tags": [
         "Competition Graphs",
         "Structural Graph Theory"
@@ -1022,7 +1022,7 @@
       ],
       "title": "A matrix sequence {Gamma(A^n)} might converge even if the matrix A is not primitive",
       "venue": "Linear Algebra and its Applications",
-      "detail": "438, 2306-2319",
+      "detail": "438(5), 2306-2319",
       "tags": [
         "Other Combinatorics"
       ],
@@ -1040,7 +1040,7 @@
       ],
       "title": "On Opsut's conjecture for hypercompetition numbers of hypergraphs",
       "venue": "Discrete Applied Mathematics",
-      "detail": "160, 2286-2293",
+      "detail": "160(15), 2286-2293",
       "tags": [
         "Competition Graphs"
       ],
@@ -1077,7 +1077,7 @@
       ],
       "title": "The competition numbers of complete multipartite graphs with many partite sets",
       "venue": "Discrete Applied Mathematics",
-      "detail": "160, 1176-1182",
+      "detail": "160(7–8), 1176-1182",
       "tags": [
         "Competition Graphs"
       ],
@@ -1095,7 +1095,7 @@
       ],
       "title": "Population solidarity, population fair-ranking, and the egalitarian value",
       "venue": "International Journal of Game Theory",
-      "detail": "41, 255-270",
+      "detail": "41(2), 255-270",
       "tags": [
         "Game Theory"
       ],
@@ -1114,7 +1114,7 @@
       ],
       "title": "A dice rolling game on a set of tori",
       "venue": "Electronic Journal of Combinatorics",
-      "detail": "19, P54",
+      "detail": "19(1), P54",
       "tags": [
         "Game Theory"
       ],
@@ -1134,7 +1134,7 @@
       ],
       "title": "The competition number of a graph and the dimension of its hole space",
       "venue": "Applied Mathematics Letters",
-      "detail": "25, 638-642",
+      "detail": "25(3), 638-642",
       "tags": [
         "Competition Graphs"
       ],
@@ -1152,7 +1152,7 @@
       ],
       "title": "The competition numbers of ternary Hamming graphs",
       "venue": "Applied Mathematics Letters",
-      "detail": "24, 1608-1613",
+      "detail": "24(9), 1608-1613",
       "tags": [
         "Competition Graphs"
       ],
@@ -1170,7 +1170,7 @@
       ],
       "title": "The competition numbers of Hamming graphs with diameter at most three",
       "venue": "Journal of the Korean Mathematical Society",
-      "detail": "48, 691-702",
+      "detail": "48(4), 691-702",
       "tags": [
         "Competition Graphs"
       ],
@@ -1207,7 +1207,7 @@
       ],
       "title": "The m-step competition graphs of doubly partial orders",
       "venue": "Applied Mathematics Letters",
-      "detail": "24, 811-816",
+      "detail": "24(6), 811-816",
       "tags": [
         "Competition Graphs",
         "Structural Graph Theory"
@@ -1226,7 +1226,7 @@
       ],
       "title": "Fair-ranking properties of a core selection and the Shapley value",
       "venue": "International Journal of Economic Theory",
-      "detail": "7, 147-155",
+      "detail": "7(1), 147-155",
       "tags": [
         "Game Theory"
       ],
@@ -1245,7 +1245,7 @@
       ],
       "title": "The competition numbers of Johnson graphs",
       "venue": "Discussiones Mathematicae Graph Theory",
-      "detail": "30, 449-459",
+      "detail": "30(3), 449-459",
       "tags": [
         "Competition Graphs"
       ],
@@ -1306,7 +1306,7 @@
       ],
       "title": "The competition numbers of complete multipartite graphs and mutually orthogonal Latin squares",
       "venue": "Discrete Mathematics",
-      "detail": "309, 6464-6469",
+      "detail": "309(23–24), 6464-6469",
       "tags": [
         "Competition Graphs"
       ],
@@ -1577,7 +1577,7 @@
       ],
       "arxiv": "2611.00572",
       "doi": "",
-      "firstSubmitted": "2026-10-31",
+      "firstSubmitted": "2026-10-31T03:01:44Z",
       "key": "preprint-total-dominating-sets-and-four-colorings-of-planar-triangulations"
     },
     {
@@ -1597,7 +1597,7 @@
       ],
       "arxiv": "2610.19450",
       "doi": "",
-      "firstSubmitted": "2026-10-14",
+      "firstSubmitted": "2026-10-14T02:36:50Z",
       "key": "preprint-every-cubic-graph-has-four-total-dominating-sets-covering-each-vertex-at-most-twice"
     },
     {
@@ -1618,7 +1618,7 @@
       ],
       "arxiv": "2611.22346",
       "doi": "",
-      "firstSubmitted": "2026-11-17",
+      "firstSubmitted": "2026-11-17T07:55:13Z",
       "key": "preprint-minimum-degree-thresholds-for-even-cycle-residues"
     }
   ],
