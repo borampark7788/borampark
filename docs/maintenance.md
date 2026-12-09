@@ -52,6 +52,13 @@ ranking service. Explain whether the selection changed or was retained. Short CV
 never includes grants, organized-event lists, or presentations. Both Full variants
 include all mathematics publications and all grants.
 
+When selecting Short CV papers, weigh the journal's standing in the relevant
+subject category, the individual paper's citation count, and international
+coauthorship. Check journal ranks for a named year and use a consistent citation
+index and retrieval date for comparisons. Identify international collaboration
+from a coauthor's affiliation outside Korea on the paper. Treat missing evidence
+as unknown. Weigh the three criteria together using editorial judgment.
+
 ### Publication navigation contract
 
 Published, Preprints / manuscripts, Coauthors, and both All controls clear the
