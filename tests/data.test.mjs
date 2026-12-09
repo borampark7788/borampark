@@ -314,3 +314,13 @@ test('website-only seminar pin and oldest-first CV ordering remain independent',
  assert.notEqual(v[0].key,'seminar-series-001');
  assert.deepEqual(Array.from(w,r=>r.key).sort(),Array.from(v,r=>r.key).sort());
 });
+
+test('education activities use stable dated records and survive generation', () => {
+ const d=fresh();
+ const fixture={key:'fixture-education-activity',date:'Jan 2099',description:'Synthetic education activity'};
+ d.educationActivities.push(fixture);
+ assert.doesNotThrow(()=>validateData(d));
+ for(const html of Object.values(buildPages({...sources,data:d}))) assert.deepEqual(embeddedData(html).educationActivities,d.educationActivities);
+ d.educationActivities.push({...fixture});
+ assert.throws(()=>validateData(d),/duplicate key/);
+});

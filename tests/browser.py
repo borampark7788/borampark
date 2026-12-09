@@ -695,6 +695,13 @@ def regression(browser, site, base, output):
         for paper in expected:
             assert paper["title"] in printed["text"], f"missing {kind} CV paper: {paper['key']}"
         assert "Publications in Mathematics Education" in printed["text"]
+        education_activities = page.locator("#cv-print-content > .section").filter(has=page.get_by_role("heading", name="Activities in Mathematics Education", exact=True, include_hidden=True))
+        assert education_activities.count() == 1
+        for record in data["educationActivities"]:
+            assert record["description"] in printed["text"]
+        ed_dates = education_activities.locator(".record-list > li > .date").all_text_contents()
+        assert sorted(ed_dates) == sorted(r["date"] for r in data["educationActivities"])
+        assert page.evaluate("(dates) => dates.every((d,i) => i===0 || profileDateKey(dates[i-1]) <= profileDateKey(d))", ed_dates)
         if kind in ("short", "full-without-talks"):
             assert page.locator("#cv-print-content .cv-talks").count()==0
         else:
@@ -793,6 +800,8 @@ def future_content_regression(browser, site):
     data["papers"].append(paper)
     activity = {"key":"regression-future-talk","date":f"Jan 2, {next_year}","event":"Regression fixture conference","title":"Regression fixture research talk","role":"speaker"}
     data["talks"].append(activity)
+    education_activity = {"key":"regression-future-education-activity","date":f"Jan {next_year}","description":"Regression fixture education activity"}
+    data["educationActivities"].append(education_activity)
     service = {"key":"regression-future-service","date":str(next_year),"description":"Regression fixture research service"}
     data["service"].append(service)
     grant = {"key":"regression-future-grant","date":f"{next_year}–{next_year+2}","description":"Regression fixture research funding"}
@@ -825,10 +834,12 @@ def future_content_regression(browser, site):
             expect(page.locator('[data-author="Regression Coauthor"]')).to_have_text("(1)")
             visit(page, base, "/profile.html")
             expect(page.locator("#academic-profile-sections")).to_contain_text(service["description"])
+            visit(page, base, "/education.html")
+            expect(page.locator("#education-activities .record-list > li").first).to_contain_text(education_activity["description"])
             visit(page, base, "/cv.html")
             page.locator("#full-cv").click()
             full = page.evaluate("window.__printed.at(-1).text")
-            for text in (paper["title"], activity["title"], service["description"], grant["description"]):
+            for text in (paper["title"], activity["title"], service["description"], grant["description"], education_activity["description"]):
                 assert text in full, f"Future Full CV did not receive {text}"
             expected_without_talks=without_talks_snapshot(page)["html"]
             page.locator("#full-cv-without-talks").click()
@@ -837,11 +848,13 @@ def future_content_regression(browser, site):
             assert paper["title"] in without_talks["text"] and service["description"] in without_talks["text"]
             assert grant["description"] in without_talks["text"]
             assert activity["title"] not in without_talks["text"]
+            assert education_activity["description"] in without_talks["text"]
             page.locator("#short-cv").click()
             short = page.evaluate("window.__printed.at(-1).text")
             assert paper["title"] not in short, "Short CV unexpectedly changed curated paper selection"
             assert service["description"] in short
             assert grant["description"] not in short
+            assert education_activity["description"] in short
 
             # An explicit future Short CV selection must propagate from the same record.
             data["shortPublicationIds"].append(next_id)

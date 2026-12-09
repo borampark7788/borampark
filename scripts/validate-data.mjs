@@ -4,7 +4,7 @@ export const MATH_TOPICS = Object.freeze([
   'Competition Graphs', 'Other Combinatorics', 'Game Theory',
 ]);
 
-const RECORD_COLLECTIONS = ['positions', 'degrees', 'awards', 'editorial', 'service', 'grants', 'seminarSeries', 'conferences', 'miniWorkshops'];
+const RECORD_COLLECTIONS = ['positions', 'degrees', 'awards', 'editorial', 'service', 'grants', 'seminarSeries', 'conferences', 'miniWorkshops', 'educationActivities'];
 const SOURCE_FIELDS = ['sourceUrls', 'verificationNote'];
 const ROOT_FIELDS = ['schemaVersion', 'papers', 'education', 'profiles', ...RECORD_COLLECTIONS, 'links', 'textbooks', 'talks', 'shortPublicationIds', 'thesis', 'institutions', 'people', 'studentInstitutionKey', 'enrollments', 'projectMemberships'];
 const PAPER_FIELDS = ['key', 'id', 'year', 'month', 'authors', 'title', 'title_ko', 'venue', 'detail', 'tags', 'arxiv', 'arxivPending', 'doi', 'url', 'publishedDate', 'firstSubmitted', ...SOURCE_FIELDS];

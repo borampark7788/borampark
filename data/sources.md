@@ -43,3 +43,10 @@ committees. The latest list identifies her affiliation as Seoul National
 University. The combined service range is therefore recorded as `2022 – 2027`.
 The source gives years only; exact start/end months or days are not asserted.
 
+
+### December 2025 mathematics presentations and 2026 education activity
+
+- [5th East Asia Workshop](https://dimag.ibs.re.kr/event/2025-east-asia-graph-theory/), Nov 30, 2025: official invited speaker and schedule, title recorded verbatim.
+- [Communications in Combinatorics Workshop](https://www.ibs.re.kr/ecopro/communications-in-combinatorics-workshop-2025/), Dec 13, 2025: official program booklet, Problem 13B-3; label as problem presentation rather than invited lecture.
+- [35th KIAS Combinatorics Workshop](https://events.kias.re.kr/h/combinatorics/?pageNo=6104), Dec 23, 2025: official invited speaker schedule.
+- KAST policy research project, June 1–December 31, 2026: owner confirmed advisory participation; official project correspondence dated July 1, 2026 identifies the owner as a member of the ongoing working research team as well as an expert adviser. English project title is a descriptive translation; no private email links are published.

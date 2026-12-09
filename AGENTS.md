@@ -394,3 +394,18 @@ cards only. Keep stable paper keys, paperUrl, and direct ?paper=KEY routing
 and refresh behavior; never delete or change existing paper addresses.
 Keep other publication controls (including Copy BibTeX, arXiv and DOI).
 Test absence of the visible control and direct URL navigation independently.
+
+## Activities in Mathematics Education (owner decision, 2026-12-09)
+
+Use `educationActivities` (dated records, same contract as service) for mathematics
+education research projects, advisory roles, editorial activities and research
+presentations. Render directly after Publications in Mathematics Education in
+Education and all three CV modes, website newest-first and CV oldest-first.
+Do not duplicate new records in general mathematics service, grants or talks.
+For education presentations, omit them in the Without Talks/Short modes if
+specifically classified as presentations; add the classification and tests
+before introducing such records. The current initial KAST project is not a talk.
+Do not preemptively add the future editorial appointment or relocate existing
+education-related activities without owner instruction. Mathematics presentations
+remain in `talks`, Full CV only. Store only public source URLs or non-sensitive
+verification notes, never private email links or private message contents.

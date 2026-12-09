@@ -211,6 +211,7 @@ function renderAlumni() {
 
 function renderEducation() {
  $('education-research').innerHTML = edu.map(p => paperCard(p, true)).join('');
+ $('education-activities').innerHTML = listRecords(newestProfileRecords(D.educationActivities));
  $('student-institution').textContent = institutionsByKey.get(D.studentInstitutionKey).name;
 
  const currentEnrollments = D.enrollments.filter(record =>
@@ -290,6 +291,9 @@ function educationPublicationsHtml() {
   'Jihaksa (지학사): ' + textbooks + '.</li>' + papers + '</ul></div>';
 }
 
+function educationActivitiesHtml() {
+ return sectionsHtml([['Activities in Mathematics Education', oldestCVRecords(D.educationActivities)]]);
+}
 function talksHtml() {
  const talks = oldestCVRecords(D.talks).map(record =>
   `<li><span class="date">${esc(record.date)}</span><div>` +
@@ -332,7 +336,7 @@ function renderPrintCV() {
  printContent.innerHTML = $('cv-sections').innerHTML +
   `<div class="section cvpub"><h2>${heading}</h2>` +
   mathematicsPublicationsHtml(cvVersion) + '</div>' +
-  educationPublicationsHtml() + cvActivitiesHtml(cvVersion);
+  educationPublicationsHtml() + educationActivitiesHtml() + cvActivitiesHtml(cvVersion);
 
 }
 
@@ -347,7 +351,7 @@ function renderCV(version) {
  $('cv-sections').innerHTML = researchHtml + sectionsHtml(sections);
  const heading = isShort ? 'Selected Publications in Mathematics' : 'Publications in Mathematics';
  $('cv-papers').innerHTML = `<div class="section"><h2>${heading}</h2>` +
-  mathematicsPublicationsHtml(version) + '</div>' + educationPublicationsHtml();
+  mathematicsPublicationsHtml(version) + '</div>' + educationPublicationsHtml() + educationActivitiesHtml();
  $('cv-tail').innerHTML = cvActivitiesHtml(version);
 
  $('cv-print-ai-note').hidden = !isShort;

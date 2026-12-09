@@ -2604,6 +2604,37 @@
       "event": "SNU College of Education 교상포럼",
       "title": "그래프이론 연구와 수학교육 사이의 질문들",
       "role": "speaker"
+    },
+    {
+      "key": "talk-091",
+      "date": "Nov 30, 2025",
+      "event": "5th East Asia Workshop on Extremal and Structural Graph Theory, Seoul",
+      "title": "Graphs avoiding cycles of length 0 modulo 4",
+      "role": "invited",
+      "sourceUrls": [
+        "https://dimag.ibs.re.kr/event/2025-east-asia-graph-theory/"
+      ]
+    },
+    {
+      "key": "talk-092",
+      "date": "Dec 13, 2025",
+      "event": "Communications in Combinatorics Workshop, Shanghai, China (problem presentation)",
+      "title": "Extremal graphs avoiding cycles of length ℓ modulo k",
+      "role": "speaker",
+      "sourceUrls": [
+        "https://www.ibs.re.kr/ecopro/communications-in-combinatorics-workshop-2025/",
+        "https://www.ibs.re.kr/ecopro/wp-content/uploads/2025/12/Communications-in-Combinatorics-pamphlet-20251212-15.pdf"
+      ]
+    },
+    {
+      "key": "talk-093",
+      "date": "Dec 23, 2025",
+      "event": "35th KIAS Combinatorics Workshop, Busan",
+      "title": "On 2-limited broadcast domination problem",
+      "role": "invited",
+      "sourceUrls": [
+        "https://events.kias.re.kr/h/combinatorics/?pageNo=6104"
+      ]
     }
   ],
   "institutions": [
@@ -2806,6 +2837,13 @@
       "status": "active",
       "startDate": "2026-09",
       "endDate": null
+    }
+  ],
+  "educationActivities": [
+    {
+      "key": "education-activity-001",
+      "date": "Jun – Dec 2026",
+      "description": "Research team member and expert adviser, Korean Academy of Science and Technology (KAST) policy research project: Diagnosing the crisis in foundational academic skills of science and engineering talent in the AI era and developing measures to strengthen competencies"
     }
   ]
 }
