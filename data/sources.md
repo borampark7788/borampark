@@ -61,3 +61,10 @@ Both are preprints, not published papers; use stable keys and original submissio
 ### Chu–Kashima–Maezawa–Park preprint (2026-12-09)
 
 - https://arxiv.org/abs/2611.22346 — Minimum degree thresholds for even cycle residues; first submission 2026-11-17. Preprint, not published; day precision retained.
+
+### Coauthor homepages (2026-12-09)
+
+- Masaki Kashima: https://sites.google.com/view/masaki-kashima-webpage/home
+- Shun-ichi Maezawa: https://smaezawa.org/
+
+Link existing author names via profiles; preserve the published-only coauthor count policy.
