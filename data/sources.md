@@ -50,3 +50,10 @@ The source gives years only; exact start/end months or days are not asserted.
 - [Communications in Combinatorics Workshop](https://www.ibs.re.kr/ecopro/communications-in-combinatorics-workshop-2025/), Dec 13, 2025: official program booklet, Problem 13B-3; label as problem presentation rather than invited lecture.
 - [35th KIAS Combinatorics Workshop](https://events.kias.re.kr/h/combinatorics/?pageNo=6104), Dec 23, 2025: official invited speaker schedule.
 - KAST policy research project, June 1–December 31, 2026: owner confirmed advisory participation; official project correspondence dated July 1, 2026 identifies the owner as a member of the ongoing working research team as well as an expert adviser. English project title is a descriptive translation; no private email links are published.
+
+### Two Kwon–Park–Sano preprints (2026-12-09)
+
+- https://arxiv.org/abs/2611.00572 — Total dominating sets and four-colorings of planar triangulations; first submission 2026-10-31.
+- https://arxiv.org/abs/2610.19450 — Every cubic graph has four total dominating sets covering each vertex at most twice; first submission 2026-10-14.
+
+Both are preprints, not published papers; use stable keys and original submission dates, not arXiv announcement month. Day precision is retained without inventing a timestamp.

@@ -1558,6 +1558,47 @@
       "doi": "",
       "firstSubmitted": "2026-12-07T12:26:28Z",
       "key": "preprint-forbidden-subgraphs-for-bounded-h-avoiding-chromatic-numbers"
+    },
+    {
+      "id": null,
+      "year": 2026,
+      "month": 10,
+      "authors": [
+        "Hyemin Kwon",
+        "Boram Park",
+        "Yoshio Sano"
+      ],
+      "title": "Total dominating sets and four-colorings of planar triangulations",
+      "venue": "arXiv preprint",
+      "detail": "",
+      "tags": [
+        "Domination",
+        "Graph Coloring"
+      ],
+      "arxiv": "2611.00572",
+      "doi": "",
+      "firstSubmitted": "2026-10-31",
+      "key": "preprint-total-dominating-sets-and-four-colorings-of-planar-triangulations"
+    },
+    {
+      "id": null,
+      "year": 2026,
+      "month": 10,
+      "authors": [
+        "Hyemin Kwon",
+        "Boram Park",
+        "Yoshio Sano"
+      ],
+      "title": "Every cubic graph has four total dominating sets covering each vertex at most twice",
+      "venue": "arXiv preprint",
+      "detail": "",
+      "tags": [
+        "Domination"
+      ],
+      "arxiv": "2610.19450",
+      "doi": "",
+      "firstSubmitted": "2026-10-14",
+      "key": "preprint-every-cubic-graph-has-four-total-dominating-sets-covering-each-vertex-at-most-twice"
     }
   ],
   "education": [
